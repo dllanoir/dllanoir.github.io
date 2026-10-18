@@ -1,0 +1,16 @@
+{
+  "name": "diogo-e-bethania-universo-em-detalhes",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Diogo & Bethânia — O universo em detalhes. Livro-arte interativo, memorial afetivo e experiência cinematográfica.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "test": "node tests/verify-project.mjs"
+  },
+  "devDependencies": {
+    "vite": "^5.4.11"
+  }
+}

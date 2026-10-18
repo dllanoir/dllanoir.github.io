@@ -1,0 +1,249 @@
+/**
+ * Dados de Domínio — Galeria de Momentos ("04 / O que a gente guarda — Pequenos instantes. Nosso mundo inteiro.")
+ * Todas as 32 fotografias com legendas originais, textos alt e categorias afetivas.
+ */
+
+import { normalizeSearchText } from '../utils/text.js';
+
+export const GALLERY_SECTION_META = Object.freeze({
+  eyebrow: '04 / O QUE A GENTE GUARDA',
+  titleHtml: 'Pequenos instantes.<br><em>Nosso mundo inteiro.</em>',
+  subtitle: 'Toque em uma fotografia para ficar um pouco mais, filtrar por memória ou assistir em modo cinema.'
+});
+
+const RAW_MOMENTS = [
+  {
+    id: 1,
+    caption: 'De olhos fechados, só existíamos nós dois',
+    alt: 'Casal se abraçando embaixo de árvores, de olhos fechados sob o sol',
+    categories: ['nos-dois', 'sol-rotina']
+  },
+  {
+    id: 2,
+    caption: 'Em qualquer canto vira o nosso lar',
+    alt: 'Casal sorridente em uma mesa de restaurante',
+    categories: ['nos-dois', 'sorrisos']
+  },
+  {
+    id: 3,
+    caption: 'Um buquê pra provar o quanto eu penso em você',
+    alt: 'Casal sorrindo com um buquê de flores rosas',
+    categories: ['nos-dois', 'sorrisos']
+  },
+  {
+    id: 4,
+    caption: 'Nem o buquê esconde esse sorriso todo seu',
+    alt: 'Selfie no espelho com buquê de girassóis',
+    categories: ['nos-dois', 'sorrisos']
+  },
+  {
+    id: 5,
+    caption: 'Nossa família, entre pelos e bagunça',
+    alt: 'Casal sorrindo no sofá com dois cachorros',
+    categories: ['familia-pets', 'nos-dois']
+  },
+  {
+    id: 6,
+    caption: 'A leveza de sermos bobos e felizes juntos',
+    alt: 'Diogo e Bethânia mostrando a língua de forma descontraída e divertida',
+    categories: ['sorrisos', 'nos-dois']
+  },
+  {
+    id: 7,
+    caption: 'Um dengo desses desmonta qualquer rotina',
+    alt: 'Diogo sorrindo com ternura e Bethânia fazendo um biquinho carinhoso para a câmera',
+    categories: ['sorrisos', 'nos-dois']
+  },
+  {
+    id: 8,
+    caption: 'Areia branca, sol e a paz de estar com você',
+    alt: 'Diogo e Bethânia relaxando na areia branca da praia em um dia de sol',
+    categories: ['sol-rotina', 'nos-dois']
+  },
+  {
+    id: 9,
+    caption: 'Parceria até no treino e no suor da rotina',
+    alt: 'Diogo e Bethânia sorridentes na academia após o treino',
+    categories: ['sol-rotina', 'nos-dois']
+  },
+  {
+    id: 10,
+    caption: 'Quatro versões da nossa melhor palhaçada',
+    alt: 'Colagem com quatro fotos de Diogo e Bethânia fazendo caretas e mostrando a língua',
+    categories: ['sorrisos', 'nos-dois']
+  },
+  {
+    id: 11,
+    caption: 'Gente querida ao redor pra celebrar a vida',
+    alt: 'Diogo reunido com amigos na mesa com bolo de aniversário',
+    categories: ['familia-pets', 'sorrisos']
+  },
+  {
+    id: 12,
+    caption: 'Mais um ano bem vivido e bem acompanhado',
+    alt: 'Diogo sorrindo ao lado de amigo em frente ao bolo de aniversário de 33 anos',
+    categories: ['familia-pets', 'sorrisos']
+  },
+  {
+    id: 13,
+    caption: 'A alegria pura de quem comemora junto',
+    alt: 'Diogo e menino sorridentes na mesa do bolo de aniversário',
+    categories: ['familia-pets', 'sorrisos']
+  },
+  {
+    id: 14,
+    caption: 'Um beijo que cabe em qualquer cantinho do dia',
+    alt: 'Bethânia dando um beijinho carinhoso na bochecha de Diogo',
+    categories: ['nos-dois', 'sorrisos']
+  },
+  {
+    id: 15,
+    caption: 'Companhia garantida até na hora de se arrumar',
+    alt: 'Selfie no espelho do salão de beleza com Diogo e Bethânia se divertindo',
+    categories: ['nos-dois', 'sol-rotina']
+  },
+  {
+    id: 16,
+    caption: 'Sorrisos largos em volta da nossa mesa',
+    alt: 'Diogo celebrando aniversário de 33 anos sorrindo à mesa com bolo',
+    categories: ['familia-pets', 'sorrisos']
+  },
+  {
+    id: 17,
+    caption: 'Gosto de férias e paz debaixo do sol',
+    alt: 'Diogo saboreando água e polpa de coco verde ao ar livre',
+    categories: ['sol-rotina']
+  },
+  {
+    id: 18,
+    caption: 'Aquele sorriso iluminando o salão inteiro',
+    alt: 'Bethânia radiante sorrindo no salão de beleza acompanhada de Diogo',
+    categories: ['sorrisos', 'nos-dois']
+  },
+  {
+    id: 19,
+    caption: 'Celebrando meus 33 ao lado do meu amor',
+    alt: 'Diogo e Bethânia abraçados e sorridentes na mesa com o bolo de aniversário',
+    categories: ['nos-dois', 'familia-pets', 'sorrisos']
+  },
+  {
+    id: 20,
+    caption: 'Uma taça, uma risada e a melhor companhia',
+    alt: 'Diogo relaxando com uma taça de vinho e rindo descontraído',
+    categories: ['sorrisos', 'sol-rotina']
+  },
+  {
+    id: 21,
+    caption: 'Comida quentinha e palhaçadas de sempre',
+    alt: 'Diogo fazendo cara engraçada enquanto come uma tigela de lámen',
+    categories: ['sorrisos', 'sol-rotina']
+  },
+  {
+    id: 22,
+    caption: 'Na garupa da vida, indo onde o dia mandar',
+    alt: 'Diogo sorridente de capacete em cima da moto em uma rua ensolarada',
+    categories: ['sol-rotina']
+  },
+  {
+    id: 23,
+    caption: 'Paz de domingo em forma de ronrom',
+    alt: 'Gatinho cinza dormindo aconchegado no cobertor com Diogo',
+    categories: ['familia-pets']
+  },
+  {
+    id: 24,
+    caption: 'Nosso guardião de quatro patas no peito',
+    alt: 'Gatinho pousado calmamente sobre o peito de Diogo',
+    categories: ['familia-pets']
+  },
+  {
+    id: 25,
+    caption: 'A primeira vez que saímos juntos, antes de começar a namorar',
+    alt: 'Selfie de Bethânia e Diogo na primeira vez que saíram juntos, antes de começar a namorar',
+    categories: ['nos-dois', 'sorrisos']
+  },
+  {
+    id: 26,
+    caption: 'Nossos passos combinando em cada detalhe',
+    alt: 'Diogo com camisa do Mario e Bethânia encostando a cabeça com carinho',
+    categories: ['nos-dois', 'sorrisos']
+  },
+  {
+    id: 27,
+    caption: 'Abraço apertado no nosso pedacinho de nuvem',
+    alt: 'Diogo abraçando carinhosamente um gato branco peludo no colo',
+    categories: ['familia-pets']
+  },
+  {
+    id: 28,
+    caption: 'Amor que não cabe no colo de tanto dengo',
+    alt: 'Diogo segurando um cachorrinho pug nos braços com sorriso meigo',
+    categories: ['familia-pets']
+  },
+  {
+    id: 29,
+    caption: 'Bem cedinho num sábado, vendo o sol nascer com você',
+    alt: 'Diogo nas dunas de areia bem cedinho num sábado para assistir ao nascer do sol',
+    categories: ['sol-rotina', 'nos-dois']
+  },
+  {
+    id: 30,
+    caption: 'O reflexo mais doce do final do dia',
+    alt: 'Selfie no espelho onde Bethânia beija a bochecha de Diogo com luz suave',
+    categories: ['nos-dois', 'sorrisos']
+  },
+  {
+    id: 31,
+    caption: 'A bagunça boa que enche a casa de vida',
+    alt: 'Selfie espontânea e divertida de Bethânia, Diogo e criança deitados sorrindo',
+    categories: ['familia-pets', 'sorrisos']
+  },
+  {
+    id: 32,
+    caption: 'Fogo aceso, cheiro de brasa e tarde sem pressa',
+    alt: 'Diogo assando churrasco ao ar livre cercado por coqueiros e sol',
+    categories: ['sol-rotina', 'familia-pets']
+  },
+  {
+    id: 33,
+    caption: 'Sorriso de capacete e o coração leve na noite',
+    alt: 'Diogo de capacete vermelho sorrindo à noite em cima da moto',
+    categories: ['sorrisos', 'sol-rotina']
+  }
+];
+
+export const MOMENTS_DATA = Object.freeze(
+  RAW_MOMENTS.map((item) =>
+    Object.freeze({
+      ...item,
+      code: String(item.id).padStart(2, '0'),
+      thumb480: `assets/momento-${item.id}-480.webp`,
+      medium960: `assets/momento-${item.id}-960.webp`,
+      fullJpg: `assets/momento-${item.id}.jpg`,
+      searchIndex: normalizeSearchText(`${item.caption} ${item.alt}`)
+    })
+  )
+);
+
+/**
+ * Filtra os momentos de forma pura por categoria, favoritos e termo de busca.
+ * @param {object} options
+ * @param {string} [options.category='all']
+ * @param {string} [options.query='']
+ * @param {number[]} [options.favorites=[]]
+ */
+export function filterMoments({ category = 'all', query = '', favorites = [] } = {}) {
+  const normalizedQuery = normalizeSearchText(query);
+  const favSet = new Set(favorites);
+
+  return MOMENTS_DATA.filter((moment) => {
+    const matchesCategory =
+      category === 'all' ||
+      (category === 'favoritos' ? favSet.has(moment.id) : moment.categories.includes(category));
+
+    if (!matchesCategory) return false;
+    if (!normalizedQuery) return true;
+
+    return moment.searchIndex.includes(normalizedQuery);
+  });
+}

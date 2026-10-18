@@ -7,10 +7,11 @@
   <meta name="description" content="Uma lembrança que ganhou vida — uma experiência de aniversário para Bethânia.">
   <title>04.10 — Feliz aniversário, Bethânia.</title>
 
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT@9..144,300;9..144,400;9..144,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="./styles.css">
 
   <script>
     (function () {
@@ -32,7 +33,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script defer src="script.js"></script>
+  <script type="module" src="./script.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#experience">Pular para a experiência</a>
@@ -42,10 +43,13 @@
   <div class="ambient-glow glow-b" aria-hidden="true"></div>
 
   <header class="hud" aria-label="Progresso da experiência">
-    <a class="hud-brand" href="#scene-01" aria-label="Voltar ao início">
-      <span class="hud-mark">d<span>&</span>b</span>
-      <span class="hud-caption">NOSSO<br>PEQUENO<br>UNIVERSO</span>
-    </a>
+    <div class="hud-left-group">
+      <a class="hud-brand" href="#scene-01" aria-label="Voltar ao início da experiência">
+        <span class="hud-mark">d<span>&</span>b</span>
+        <span class="hud-caption">NOSSO<br>PEQUENO<br>UNIVERSO</span>
+      </a>
+      <a class="hud-album-link" href="../" aria-label="Voltar ao álbum principal">← Álbum</a>
+    </div>
 
     <div class="hud-center">
       <span class="hud-kicker" id="hud-kicker">UMA LEMBRANÇA QUE GANHOU VIDA</span>
@@ -438,6 +442,7 @@
         </div>
         <h2>O nosso universo<br><em>ainda está começando.</em></h2>
         <p class="final-sign">Feliz aniversário, meu amor.</p>
+        <a class="letter-trigger final-return-btn" href="../">← Voltar para o nosso álbum completo</a>
       </div>
     </section>
   </main>
@@ -455,7 +460,6 @@
   </div>
 
   <audio id="soundtrack" preload="auto" loop autoplay aria-hidden="true">
-    <source src="trilha.mp3" type="audio/mpeg">
     <source src="../assets/trilha.mp3" type="audio/mpeg">
   </audio>
   <div id="youtube-player" class="sound-player-hidden" aria-hidden="true"></div>
