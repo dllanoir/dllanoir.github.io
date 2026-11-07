@@ -84,10 +84,56 @@ export const SVG_ILLUSTRATIONS = Object.freeze({
       <circle class="draw-path" cx="98" cy="62" r="32"/>
       <path class="draw-path" d="M40 40c8-7 16-10 25-10M75 88c7 6 15 8 24 8" opacity=".5"/>
     </svg>
+  `,
+
+  /** Parceria de Asfalto e Estrada / Quatro Meses (07.11) */
+  roadPartnership: `
+    <svg class="draw-svg illustration-svg vignette-wide" viewBox="0 0 260 155" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <!-- Estrela / brilho guia no topo -->
+      <path class="draw-path" d="M130 9V25M122 17H138" stroke-width="1.35" opacity=".9"/>
+      <path d="M125.5 12.5L134.5 21.5M134.5 12.5L125.5 21.5" stroke-width="0.95" opacity=".55"/>
+
+      <!-- Linhas suaves de vento e horizonte -->
+      <g stroke-width="0.95" opacity=".45">
+        <path d="M36 60H58M44 71H56"/>
+        <path d="M202 60H224M204 71H216"/>
+        <path d="M30 89H60M200 89H230"/>
+      </g>
+
+      <!-- Capacete esquerdo (dele, levemente inclinado ao centro) -->
+      <g transform="translate(65, 33) rotate(-3, 30, 30)">
+        <path class="draw-path" d="M5 35C4 16 17 4 36 4C50 4 59 12 61 23L40 25C36 25 34 28 34 33C34 38 37 41 42 42L62 43C61 49 57 54 50 55.5L16 54C9 53.5 5 46 5 35Z" stroke-width="1.65"/>
+        <path class="draw-path" d="M61 23C64 29 64 37 62 43" stroke-width="1.5"/>
+        <path d="M54 27C56 31 56 36 55 39" stroke-width="0.95" opacity=".5"/>
+        <circle cx="35" cy="33.5" r="3.6" stroke-width="1.3"/>
+        <circle cx="35" cy="33.5" r="1.15" fill="currentColor" stroke="none"/>
+        <path d="M10 50.5L54 52" stroke-width="1" opacity=".55"/>
+        <path d="M12 24C16 13 26 9 39 9" stroke-width="0.95" opacity=".45"/>
+        <path d="M51 48.5H56.5" stroke-width="1.1" opacity=".7"/>
+      </g>
+
+      <!-- Capacete direito (dela, apoiado ao lado e voltado para ele) -->
+      <g transform="translate(195, 36) scale(-0.94, 0.94) rotate(-4, 30, 30)">
+        <path class="draw-path" d="M5 35C4 16 17 4 36 4C50 4 59 12 61 23L40 25C36 25 34 28 34 33C34 38 37 41 42 42L62 43C61 49 57 54 50 55.5L16 54C9 53.5 5 46 5 35Z" stroke-width="1.75"/>
+        <path class="draw-path" d="M61 23C64 29 64 37 62 43" stroke-width="1.55"/>
+        <path d="M54 27C56 31 56 36 55 39" stroke-width="1" opacity=".5"/>
+        <circle cx="35" cy="33.5" r="3.6" stroke-width="1.35"/>
+        <circle cx="35" cy="33.5" r="1.2" fill="currentColor" stroke="none"/>
+        <path d="M10 50.5L54 52" stroke-width="1.05" opacity=".55"/>
+        <path d="M12 24C16 13 26 9 39 9" stroke-width="1" opacity=".45"/>
+        <path d="M51 48.5H56.5" stroke-width="1.15" opacity=".7"/>
+      </g>
+
+      <!-- Estrada em perspectiva abrindo em curva suave -->
+      <path class="draw-path" d="M119 102C112 115 92 129 64 139" stroke-width="1.6"/>
+      <path class="draw-path" d="M141 102C148 115 168 129 196 139" stroke-width="1.6"/>
+      <path d="M130 103V107M130 113V119M130 125V133M130 139V142" stroke-width="1.15" opacity=".75"/>
+      <path d="M52 142H208" stroke-width="0.9" opacity=".4"/>
+    </svg>
   `
 });
 
-/** Ícones dos 10 marcos da Linha do Tempo (24x24) */
+/** Ícones dos marcos da Linha do Tempo (24x24) */
 export const TIMELINE_ICONS = Object.freeze({
   rose: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 13c-5-1-8-5-5-8 1-2 4-2 5-1 2-2 5-1 6 1 2 4-1 7-6 8Zm0 0v8m0-5c-3 0-5-2-5-4 3 0 5 1 5 4Zm0 2c3 0 5-2 5-4-3 0-5 1-5 4M9 6c3-1 6 2 6 4M8 9c2-1 4 0 5 2"/></svg>`,
   message: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 3 10l7 3 3 8 8-18ZM10 13 21 3"/></svg>`,
@@ -98,7 +144,8 @@ export const TIMELINE_ICONS = Object.freeze({
   calendar: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-9 4 1-1v5m-2 0h4"/></svg>`,
   umbrella: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 18 0c-2-2-4-2-6 0-2-2-4-2-6 0-2-2-4-2-6 0Zm9 0v7c0 4 5 4 5 0M12 3V1m0 2c-2 2-3 5-3 9m3-9c2 2 3 5 3 9"/></svg>`,
   star: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`,
-  home: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`
+  home: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
+  helmet: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14C3 7.5 7.5 4 13 4c4.5 0 7.5 2.5 8 6.5l-7 .7c-1.3 0-2 1-2 2.4 0 1.4.8 2.3 2.2 2.4l6.8.4c-.3 2-1.8 3.6-4 3.6H6.5C4.2 20 3 17.6 3 14Z"/><path d="M21 10.5c.8 1.8.8 4 0 5.9"/><circle cx="11.8" cy="13.6" r="1.2"/></svg>`
 });
 
 /** Ícones micro-vetoriais editoriais para a interface (substituindo emojis) */

@@ -77,7 +77,7 @@ export function renderBookReadingRoom(state) {
 
   return `
     <div class="reading-room-grid" id="reading-room-book">
-      <aside class="letters-shelf" aria-label="Índice das 7 cartas">
+      <aside class="letters-shelf" aria-label="Índice das ${LETTERS_DATA.length} cartas">
         ${shelfHtml}
       </aside>
 
@@ -210,7 +210,7 @@ export function renderLettersSectionView(state) {
             aria-pressed="${!isBookMode ? 'true' : 'false'}"
           >
             ${UI_ICONS.album}
-            <span>Álbum Completo (Todas as 7)</span>
+            <span>Álbum Completo (Todas as ${LETTERS_DATA.length})</span>
           </button>
         </div>
       </div>

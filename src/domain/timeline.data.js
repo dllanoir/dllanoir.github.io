@@ -1,6 +1,6 @@
 /**
- * Dados de Domínio — Linha do Tempo ("02 / As Lembranças — O caminho até nós")
- * Todos os 10 marcos cronológicos de 12/06/2026 até 07/10/2026.
+ * Dados de Domínio - Linha do Tempo ("02 / As Lembranças - O caminho até nós")
+ * Todos os 11 marcos cronológicos de 12/06/2026 até 07/11/2026.
  */
 
 export const TIMELINE_SECTION_META = Object.freeze({
@@ -131,12 +131,24 @@ export const TIMELINE_ITEMS = Object.freeze([
     date: '07 / 10 / 2026',
     isoDate: '2026-10-07',
     icon: 'home',
-    tag: '3º Mês · Mais Recente',
-    isLatest: true,
+    tag: '3º Mês',
     title: 'Três meses: a vida com você',
     description: 'Não apenas momentos contados no relógio, mas a certeza de querer construir um lar, uma rotina e uma vida inteira ao seu lado.',
     actions: [
       { label: 'Ler a carta de três meses ↗', href: '#tres-meses', letterId: 'tres-meses', type: 'letter' }
+    ]
+  },
+  {
+    id: 'marco-quatro-meses',
+    date: '07 / 11 / 2026',
+    isoDate: '2026-11-07',
+    icon: 'helmet',
+    tag: '4º Mês · Mais Recente',
+    isLatest: true,
+    title: 'Quatro meses: minha parceira de vida',
+    description: 'A conquista do seu estágio, nossas quatro plantinhas, os fins de semana juntos, as entregas de moto lado a lado e a certeza de caminhar com você na alegria e na tristeza.',
+    actions: [
+      { label: 'Ler a carta de quatro meses ↗', href: '#quatro-meses', letterId: 'quatro-meses', type: 'letter' }
     ]
   }
 ]);

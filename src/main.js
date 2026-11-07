@@ -123,7 +123,7 @@ function setupScrollAndObservers() {
       { threshold: [0.2, 0.5] }
     );
 
-    ['aniversario', 'historia', 'caminho', 'cartas', 'momentos'].forEach((id) => {
+    ['destaque', 'historia', 'caminho', 'cartas', 'momentos'].forEach((id) => {
       const section = document.getElementById(id);
       if (section) sectionObserver.observe(section);
     });

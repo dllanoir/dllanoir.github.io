@@ -414,6 +414,12 @@
   margin: 0 auto 10px;
 }
 
+.spotlight-art svg.vignette-wide {
+  width: 192px;
+  height: 115px;
+  color: #e2cb9f;
+}
+
 .spotlight-art p {
   font: italic 16px/1.4 var(--serif) !important;
   color: #d2d8cd;
@@ -810,6 +816,13 @@
   height: 72px;
   opacity: 0.88;
   margin-bottom: 12px;
+}
+
+.letter-vignette svg.vignette-wide {
+  width: 148px;
+  height: 88px;
+  opacity: 0.96;
+  color: var(--gold);
 }
 
 .vignette-quote {

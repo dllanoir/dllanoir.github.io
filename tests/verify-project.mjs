@@ -46,25 +46,26 @@ check('1. Constantes do casal e datas fundamentais estão íntegras', () => {
   assert.equal(GALLERY_CATEGORIES.length, 6);
 });
 
-check('2. Seção 01 (A História) e Destaques (3 Meses + Aniversário 04.10) estão completos', () => {
+check('2. Seção 01 (A História) e Destaque de 4 Meses estão completos', () => {
   assert.equal(STORY_DATA.paragraphs.length, 8);
   assert.ok(STORY_DATA.paragraphs.some((p) => p.type === 'highlight'));
-  assert.equal(MILESTONES_SPOTLIGHT.threeMonths.number, '03');
-  assert.equal(MILESTONES_SPOTLIGHT.birthday.number, '04.10');
+  assert.equal(MILESTONES_SPOTLIGHT.fourMonths.number, '04');
+  assert.equal(MILESTONES_SPOTLIGHT.birthday, undefined);
 });
 
-check('3. Linha do Tempo possui exatamente os 10 marcos cronológicos (12/06 a 07/10)', () => {
-  assert.equal(TIMELINE_ITEMS.length, 10);
+check('3. Linha do Tempo possui exatamente os 11 marcos cronológicos (12/06 a 07/11)', () => {
+  assert.equal(TIMELINE_ITEMS.length, 11);
   assert.equal(TIMELINE_ITEMS[0].date, '12 / 06 / 2026');
-  assert.equal(TIMELINE_ITEMS[9].date, '07 / 10 / 2026');
+  assert.equal(TIMELINE_ITEMS[10].date, '07 / 11 / 2026');
   TIMELINE_ITEMS.forEach((item) => {
     assert.ok(TIMELINE_ICONS[item.icon], `Ícone ausente para ${item.icon}`);
   });
 });
 
-check('4. Acervo de Cartas possui todas as 7 cartas completas e sem parágrafos vazios', () => {
-  assert.equal(LETTERS_DATA.length, 7);
+check('4. Acervo de Cartas possui todas as 8 cartas completas e sem parágrafos vazios', () => {
+  assert.equal(LETTERS_DATA.length, 8);
   const expectedIds = [
+    'quatro-meses',
     'tres-meses',
     'carta-aniversario',
     'dois-meses',

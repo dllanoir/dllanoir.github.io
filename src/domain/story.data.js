@@ -7,14 +7,11 @@ export const HERO_DATA = Object.freeze({
   titleHtml: 'O universo<br>mora nos<br><em>detalhes.</em>',
   descriptionHtml: 'Uma rosa branca. Uma conversa sem fim.<br>E a vida ficando mais bonita com você.',
   primaryCta: {
-    label: 'Ler a carta de três meses',
-    href: '#tres-meses',
-    letterId: 'tres-meses'
+    label: 'Ler a carta de quatro meses',
+    href: '#quatro-meses',
+    letterId: 'quatro-meses'
   },
-  secondaryCta: {
-    label: 'Experiência de aniversário (04.10)',
-    href: 'birthday/'
-  },
+  secondaryCta: null,
   togetherNote: 'e tanta vida pela frente.',
   heroPhoto: {
     src960: 'assets/momento-1-960.webp',
@@ -27,31 +24,17 @@ export const HERO_DATA = Object.freeze({
 });
 
 export const MILESTONES_SPOTLIGHT = Object.freeze({
-  threeMonths: {
-    id: 'tres-meses-spotlight',
-    number: '03',
+  fourMonths: {
+    id: 'quatro-meses-spotlight',
+    number: '04',
     numberLabel: 'MESES DE NÓS',
-    eyebrow: 'NOSSO CAPÍTULO MAIS RECENTE · 07 OUT 2026',
-    titleHtml: 'Não apenas momentos.<br><em>Uma vida com você.</em>',
-    description: 'O sonho de um dia em que nove e meia da noite seja só o começo de estar em casa, construindo juntos o nosso lugar no mundo.',
-    ctaLabel: 'Abrir a carta de três meses',
-    ctaHref: '#tres-meses',
-    letterId: 'tres-meses',
-    artCaptionHtml: 'um lugar para voltar,<br>sem precisar ir embora.'
-  },
-  birthday: {
-    id: 'aniversario-spotlight',
-    number: '04.10',
-    numberLabel: 'ANIVERSÁRIO',
-    eyebrow: 'ESPECIAL · 04 DE OUTUBRO DE 2026',
-    titleHtml: 'Feliz aniversário,<br><em>Bethânia.</em>',
-    description: 'Hoje eu não conto apenas os meses que temos. Hoje eu celebro o dia em que você chegou ao mundo — em uma rota cinematográfica inteira com trilha sonora e 17 cenas interativas.',
-    experienceHref: 'birthday/',
-    experienceLabel: 'Abrir experiência interativa',
-    letterHref: '#carta-aniversario',
-    letterId: 'carta-aniversario',
-    letterLabel: 'Ler a carta de aniversário',
-    artCaptionHtml: 'o nosso universo<br>em festa por você.'
+    eyebrow: 'NOSSO CAPÍTULO MAIS RECENTE · 07 NOV 2026',
+    titleHtml: 'Minha parceira<br><em>para a vida toda.</em>',
+    description: 'Das alegrias silenciosas que preenchem a nossa rotina ao orgulho do seu estágio e ao vento no rosto nas entregas de moto: na alegria e na tristeza, onde você for, eu vou junto.',
+    ctaLabel: 'Abrir a carta de quatro meses',
+    ctaHref: '#quatro-meses',
+    letterId: 'quatro-meses',
+    artCaptionHtml: 'na alegria e na tristeza,<br>onde você for, eu vou junto.'
   }
 });
 

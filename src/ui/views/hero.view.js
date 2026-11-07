@@ -6,8 +6,23 @@ import { HERO_DATA } from '../../domain/story.data.js';
 import { calculateRelationshipMetrics } from '../../utils/date.js';
 import { escapeHtml } from '../../utils/text.js';
 
+function renderMonthversaryPillContent(metrics) {
+  if (metrics.isMonthversaryToday) {
+    const label = metrics.totalMonths === 1 ? 'mês' : 'meses';
+    return `<strong id="pill-next-month">Hoje!</strong> ${metrics.totalMonths} ${label} de nós`;
+  }
+  const daysText = metrics.nextMonthversaryDays === 0 ? 'Hoje!' : `Faltam ${metrics.nextMonthversaryDays}d`;
+  return `<strong id="pill-next-month">${daysText}</strong> para ${metrics.nextMonthversaryNumber} meses`;
+}
+
 export function renderHeroView() {
   const metrics = calculateRelationshipMetrics();
+  const secondaryCtaHtml = HERO_DATA.secondaryCta
+    ? `
+          <a class="button button-outline" href="${escapeHtml(HERO_DATA.secondaryCta.href)}">
+            ${escapeHtml(HERO_DATA.secondaryCta.label)} <span aria-hidden="true">↗</span>
+          </a>`
+    : '';
 
   return `
     <section class="hero" id="inicio">
@@ -19,10 +34,7 @@ export function renderHeroView() {
         <div class="hero-actions">
           <a class="button" href="${escapeHtml(HERO_DATA.primaryCta.href)}" data-open-letter="${escapeHtml(HERO_DATA.primaryCta.letterId)}">
             ${escapeHtml(HERO_DATA.primaryCta.label)} <span aria-hidden="true">↓</span>
-          </a>
-          <a class="button button-outline" href="${escapeHtml(HERO_DATA.secondaryCta.href)}">
-            ${escapeHtml(HERO_DATA.secondaryCta.label)} <span aria-hidden="true">↗</span>
-          </a>
+          </a>${secondaryCtaHtml}
         </div>
 
         <div class="time-capsule-card" aria-label="Cápsula do tempo do casal">
@@ -39,8 +51,8 @@ export function renderHeroView() {
             <span class="capsule-pill">
               <strong id="pill-days-rose">${metrics.totalDaysSinceRose}</strong> dias desde a rosa branca
             </span>
-            <span class="capsule-pill">
-              <strong id="pill-next-month">${metrics.nextMonthversaryDays === 0 ? 'Hoje!' : `Faltam ${metrics.nextMonthversaryDays}d`}</strong> para ${metrics.nextMonthversaryNumber} meses
+            <span class="capsule-pill" id="pill-next-month-wrap">
+              ${renderMonthversaryPillContent(metrics)}
             </span>
           </div>
         </div>
@@ -88,8 +100,8 @@ export function updateHeroLiveTimer() {
   if (pillRose) {
     pillRose.textContent = String(metrics.totalDaysSinceRose);
   }
-  const pillNext = document.getElementById('pill-next-month');
-  if (pillNext) {
-    pillNext.textContent = metrics.nextMonthversaryDays === 0 ? 'Hoje!' : `Faltam ${metrics.nextMonthversaryDays}d`;
+  const pillWrap = document.getElementById('pill-next-month-wrap');
+  if (pillWrap) {
+    pillWrap.innerHTML = renderMonthversaryPillContent(metrics);
   }
 }

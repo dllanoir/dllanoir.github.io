@@ -3,6 +3,7 @@
  */
 
 import { COUPLE } from '../../config/constants.js';
+import { LETTERS_DATA } from '../../domain/letters.data.js';
 import { MOMENTS_DATA } from '../../domain/moments.data.js';
 import { UI_ICONS } from '../../utils/svg.js';
 import { escapeHtml } from '../../utils/text.js';
@@ -48,10 +49,10 @@ export function renderHeaderView(state) {
         </div>
 
         <nav class="main-nav" aria-label="Navegação principal">
-          <a href="#aniversario" data-section="aniversario">Os capítulos</a>
+          <a href="#destaque" data-section="destaque">O capítulo</a>
           <a href="#historia" data-section="historia">A história</a>
           <a href="#caminho" data-section="caminho">O caminho</a>
-          <a href="#cartas" data-section="cartas">As cartas (7)</a>
+          <a href="#cartas" data-section="cartas">As cartas (${LETTERS_DATA.length})</a>
           <a href="#momentos" data-section="momentos">Os momentos (${MOMENTS_DATA.length})</a>
         </nav>
       </div>
