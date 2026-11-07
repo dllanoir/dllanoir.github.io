@@ -43,6 +43,6 @@ export const GALLERY_CATEGORIES = Object.freeze([
 export const STORAGE_KEYS = Object.freeze({
   THEME: 'db_universo_theme_v2',
   FAVORITES: 'db_universo_favorites_v2',
-  ACTIVE_LETTER: 'db_universo_active_letter_04m',
+  ACTIVE_LETTER: 'db_universo_active_letter_04m_v2',
   LETTER_VIEW_MODE: 'db_universo_letter_mode_v2'
 });

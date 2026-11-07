@@ -158,7 +158,8 @@ check('9. Todas as Views e Componentes renderizam HTML limpo sem valores undefin
   });
 });
 
-check('10. Store reativa (appState) alterna temas, cartas, modos de leitura, favoritos e lightbox', () => {
+check('10. Store reativa (appState) inicia na carta de 4 meses e alterna temas, cartas, modos e lightbox', () => {
+  assert.equal(appState.getState().activeLetterId, 'quatro-meses');
   const initialTheme = appState.getState().theme;
   const toggled = appState.toggleTheme();
   assert.notEqual(toggled, initialTheme);
