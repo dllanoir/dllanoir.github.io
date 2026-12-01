@@ -453,6 +453,12 @@
   color: #e2cb9f;
 }
 
+.spotlight-art svg.symbol-stack-svg {
+  width: 152px;
+  height: 164px;
+  color: #f0ebe0;
+}
+
 .spotlight-art p {
   font: italic 16px/1.4 var(--serif) !important;
   color: #d2d8cd;

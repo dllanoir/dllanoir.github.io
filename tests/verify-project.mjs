@@ -195,6 +195,16 @@ check('9. Experiência /birthday/ existe e usa GSAP/Lenis empacotados (sem CDN e
   assert.ok(!bdayHtml.includes('cdn.jsdelivr.net'), 'birthday/index.html não deve depender de CDN externa');
   assert.ok(bdayHtml.includes('id="route-curtain"'), 'birthday/index.html deve incluir a cortina de transição');
   assert.ok(bdayHtml.includes('data-curtain-nav="paper"'), 'birthday/index.html deve usar transição no retorno');
+
+  const mainHtml = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
+  assert.ok(mainHtml.includes('id="intro-splash"'), 'index.html deve incluir a abertura #intro-splash');
+  assert.ok(mainHtml.includes('class="intro-circle draw-path"'), 'Abertura deve animar o círculo');
+  assert.ok(mainHtml.includes('class="intro-rose-path draw-path"'), 'Abertura deve animar a rosa branca');
+  assert.ok(mainHtml.includes('class="intro-light-ray draw-path"'), 'Abertura deve animar os raios do ponto de luz');
+  assert.ok(SVG_ILLUSTRATIONS.symbolStack.includes('symbol-stack-svg'), 'symbolStack deve ser 100% SVG animável');
+
+  const animCss = fs.readFileSync(path.join(ROOT_DIR, 'src', 'styles', 'animations.css'), 'utf8');
+  assert.ok(animCss.includes('html.is-intro-active #app'), 'Abertura deve ocultar #app para fundo 100% opaco');
 });
 
 check('10. Todas as Views e Componentes (incluindo Toast e Destaque 04.10) renderizam HTML limpo', () => {

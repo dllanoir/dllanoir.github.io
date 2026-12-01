@@ -242,7 +242,170 @@ function setupSectionRevealsAndDrawings() {
 }
 
 /**
- * Inicializa Lenis, barra de progresso, scroll-spy e coreografia editorial do álbum.
+ * Executa a abertura cinematográfica com o Símbolo Tríplice (Círculo + Rosa Branca + Ponto de Luz)
+ * sobre fundo escuro 100% opaco antes de revelar o Hero com fade suave. Interrompível por clique ou Esc.
+ */
+function playIntroSplash(onRevealHero) {
+  const splash = document.getElementById('intro-splash');
+  const root = document.documentElement;
+
+  const completeImmediately = () => {
+    root.classList.remove('is-intro-active');
+    if (splash) splash.classList.add('is-done');
+    onRevealHero();
+  };
+
+  if (!splash || root.classList.contains('is-intro-skipped') || prefersReducedMotion()) {
+    completeImmediately();
+    return;
+  }
+
+  smoothScrollController?.stop();
+
+  const emblemSvg = document.getElementById('intro-emblem-svg');
+  const circlePath = splash.querySelector('.intro-circle');
+  const rosePaths = [...splash.querySelectorAll('.intro-rose-path')];
+  const lightRays = [...splash.querySelectorAll('.intro-light-ray')];
+  const lightCore = splash.querySelector('.intro-light-core');
+  const lightHalo = splash.querySelector('.intro-light-halo');
+  const whisper = splash.querySelector('.intro-whisper');
+  const stage = splash.querySelector('.intro-stage');
+
+  if (emblemSvg) {
+    prepareDrawPaths('.draw-path', emblemSvg);
+    if (lightRays.length) {
+      gsap.set(lightRays, { opacity: 0 });
+    }
+    gsap.set(emblemSvg, { opacity: 1 });
+  }
+
+  let finished = false;
+  let heroTriggered = false;
+  const tl = gsap.timeline();
+
+  const triggerHeroOnce = () => {
+    if (heroTriggered) return;
+    heroTriggered = true;
+    root.classList.remove('is-intro-active');
+    smoothScrollController?.start();
+    onRevealHero();
+  };
+
+  const cleanupListeners = () => {
+    splash.removeEventListener('click', onSkip);
+    document.removeEventListener('keydown', onKeySkip);
+  };
+
+  const finishIntro = (fast = false) => {
+    if (finished) return;
+    finished = true;
+    cleanupListeners();
+    tl.kill();
+
+    const exitDuration = fast ? 0.34 : 0.72;
+    const stageDuration = fast ? 0.24 : 0.44;
+
+    // Libera o #app por baixo enquanto a tela escura ainda está 100% opaca
+    triggerHeroOnce();
+
+    if (stage) {
+      gsap.to(stage, {
+        opacity: 0,
+        scale: 1.03,
+        duration: stageDuration,
+        ease: 'power2.out'
+      });
+    }
+
+    gsap.to(splash, {
+      opacity: 0,
+      duration: exitDuration,
+      delay: fast ? 0.04 : 0.12,
+      ease: 'power2.out',
+      onComplete: () => {
+        splash.classList.add('is-done');
+      }
+    });
+  };
+
+  const onSkip = () => finishIntro(true);
+  const onKeySkip = (e) => {
+    if (e.key === 'Escape') finishIntro(true);
+  };
+
+  splash.addEventListener('click', onSkip);
+  document.addEventListener('keydown', onKeySkip);
+
+  // 1. O Círculo (o infinito / as alianças) se desenha com calma em 360°
+  if (circlePath) {
+    tl.to(
+      circlePath,
+      {
+        strokeDashoffset: 0,
+        duration: 1.35,
+        ease: 'power2.inOut'
+      },
+      0.18
+    );
+  }
+
+  // 2. A Rosa Branca se desenha em sobreposição suave (caule/folhas -> contorno -> pétalas)
+  if (rosePaths.length) {
+    tl.to(
+      rosePaths,
+      {
+        strokeDashoffset: 0,
+        duration: 1.45,
+        stagger: 0.24,
+        ease: 'power1.inOut'
+      },
+      0.7
+    );
+  }
+
+  // 3. O Pontinho de Luz chega em trajetória curta e PARA no lugar (sem ir e voltar)
+  if (lightCore) {
+    tl.fromTo(
+      lightCore,
+      { x: -16, y: 12, opacity: 0, scale: 0.88 },
+      { x: 0, y: 0, opacity: 1, scale: 1, duration: 0.62, ease: 'power3.out' },
+      2.12
+    );
+  }
+  if (lightHalo) {
+    tl.fromTo(
+      lightHalo,
+      { x: -16, y: 12, opacity: 0, scale: 0.88 },
+      { x: 0, y: 0, opacity: 0.82, scale: 1, duration: 0.62, ease: 'power3.out' },
+      2.12
+    );
+  }
+
+  // 4. Somente DEPOIS que o pontinho para (2.78s), o brilho/raios ao redor dele se desenham
+  if (lightRays.length) {
+    tl.set(lightRays, { opacity: 1 }, 2.78).to(
+      lightRays,
+      {
+        strokeDashoffset: 0,
+        duration: 0.64,
+        stagger: 0.14,
+        ease: 'power2.out'
+      },
+      2.78
+    );
+  }
+
+  // 5. Assinatura discreta (apenas fade, sem deslocamento)
+  if (whisper) {
+    tl.to(whisper, { opacity: 0.8, duration: 0.5, ease: 'power2.out' }, 3.12);
+  }
+
+  // 6. Respiro final para contemplar o símbolo completo e fade suave para a página principal
+  tl.call(() => finishIntro(false), null, 3.85);
+}
+
+/**
+ * Inicializa Lenis, barra de progresso, scroll-spy, abertura e coreografia editorial do álbum.
  */
 export function initAlbumMotion() {
   if (typeof window === 'undefined') return;
@@ -253,6 +416,8 @@ export function initAlbumMotion() {
   setupSectionSpy();
 
   if (prefersReducedMotion()) {
+    document.documentElement.classList.remove('is-intro-active');
+    document.getElementById('intro-splash')?.classList.add('is-done');
     revealAllImmediately();
     return;
   }
@@ -262,8 +427,10 @@ export function initAlbumMotion() {
     wheelMultiplier: 0.88
   });
 
-  setupHeroChoreography();
   setupSectionRevealsAndDrawings();
+  playIntroSplash(() => {
+    setupHeroChoreography();
+  });
 
   window.addEventListener(
     'load',

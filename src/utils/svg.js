@@ -13,19 +13,19 @@ export const SVG_ILLUSTRATIONS = Object.freeze({
     </svg>
   `,
 
-  /** Símbolo tríplice (Rosa + Ponto de Luz + Círculo) do Aniversário 04.10 */
+  /** Símbolo tríplice (Círculo + Rosa Branca + Ponto de Luz) do Aniversário 04.10 — 100% animável em SVG */
   symbolStack: `
-    <div class="symbol-stack" aria-hidden="true">
-      <div class="final-rose">
-        <svg class="draw-svg" viewBox="0 0 160 220" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-          <path class="draw-path" stroke-width="1.4" d="M81 93c-3 37 12 77-1 108M80 142c-26-2-39-17-42-34 25 0 39 12 42 34Zm4-30c22-5 32-18 33-32-22 3-31 15-33 32Z"/>
-          <path class="draw-path" stroke-width="1.4" d="M80 95C53 86 41 59 53 38c7-12 20-16 30-10 10-13 29-11 37 2 20 4 28 25 14 41-11 19-29 28-54 24Z"/>
-          <path class="draw-path" stroke-width="1.1" d="M80 95C61 67 62 45 78 31m2 64c25-19 40-40 31-61M63 43c18-5 40 10 43 26M55 59c12-4 27 0 35 13m-7-22c12-7 23-5 32 0"/>
-        </svg>
-      </div>
-      <div class="final-light"></div>
-      <div class="final-circle"></div>
-    </div>
+    <svg class="draw-svg symbol-stack-svg" viewBox="0 0 220 240" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle class="draw-path" cx="112" cy="148" r="52" transform="rotate(-90 112 148)" stroke-width="1.45" opacity=".52"/>
+      <g transform="translate(22, 14)">
+        <path class="draw-path" stroke-width="1.5" d="M81 93c-3 37 12 77-1 108M80 142c-26-2-39-17-42-34 25 0 39 12 42 34Zm4-30c22-5 32-18 33-32-22 3-31 15-33 32Z"/>
+        <path class="draw-path" stroke-width="1.5" d="M80 95C53 86 41 59 53 38c7-12 20-16 30-10 10-13 29-11 37 2 20 4 28 25 14 41-11 19-29 28-54 24Z"/>
+        <path class="draw-path" stroke-width="1.15" opacity=".88" d="M80 95C61 67 62 45 78 31m2 64c25-19 40-40 31-61M63 43c18-5 40 10 43 26M55 59c12-4 27 0 35 13m-7-22c12-7 23-5 32 0"/>
+      </g>
+      <path class="draw-path" d="M168 43V77M151 60H185" stroke="#eadfbe" stroke-width="1.15" opacity=".78"/>
+      <path class="draw-path" d="M159 51L177 69M177 51L159 69" stroke="#e2cb9f" stroke-width="0.9" opacity=".48"/>
+      <circle class="draw-path" cx="168" cy="60" r="4" fill="#eadfbe" stroke="#eadfbe" stroke-width="1"/>
+    </svg>
   `,
 
   /** Pôr do sol na Lagoa (Três Meses — 07.10) */
