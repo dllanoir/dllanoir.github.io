@@ -1,16 +1,77 @@
 /**
- * Dados de Domínio — Hero, Destaques Comemorativos e Seção 01 (A História)
+ * Dados de Domínio — Hero, Capítulos Dinâmicos em Destaque, Especial 04.10 e Seção 01 (A História)
  */
+
+export const CHAPTER_SPOTLIGHTS = Object.freeze([
+  Object.freeze({
+    id: 'quatro-meses-spotlight',
+    isoDate: '2026-11-07',
+    isLatest: true,
+    number: '04',
+    numberLabel: 'MESES DE NÓS',
+    eyebrow: 'NOSSO CAPÍTULO MAIS RECENTE · 07 NOV 2026',
+    titleHtml: 'Minha parceira<br><em>para a vida toda.</em>',
+    description:
+      'Das alegrias silenciosas que preenchem a nossa rotina ao orgulho do seu estágio e ao vento no rosto nas entregas de moto: na alegria e na tristeza, onde você for, eu vou junto.',
+    heroCtaLabel: 'Ler a carta de quatro meses',
+    ctaLabel: 'Abrir a carta de quatro meses',
+    ctaHref: '#quatro-meses',
+    letterId: 'quatro-meses',
+    illustrationType: 'roadPartnership',
+    artCaptionHtml: 'na alegria e na tristeza,<br>onde você for, eu vou junto.'
+  })
+]);
+
+export const SPECIAL_EXPERIENCE_SPOTLIGHT = Object.freeze({
+  id: 'aniversario-0410-spotlight',
+  isBirthday: true,
+  number: '04.10',
+  numberLabel: 'EXPERIÊNCIA CINEMATOGRÁFICA',
+  eyebrow: 'CAPÍTULO ESPECIAL · ANIVERSÁRIO DA BETHÂNIA',
+  titleHtml: 'Uma lembrança que<br><em>ganhou vida.</em>',
+  description:
+    'Dezessete cenas noturnas guiadas pela rolagem, do encontro inesperado à rosa branca, celebrando o dia em que você nasceu — com trilha sonora e carta reservada.',
+  ctaLabel: 'Entrar na experiência 04.10',
+  ctaHref: 'birthday/',
+  secondaryLabel: 'Ler a carta de aniversário',
+  secondaryHref: '#carta-aniversario',
+  secondaryLetterId: 'carta-aniversario',
+  illustrationType: 'symbolStack',
+  artCaptionHtml: 'a rosa, o ponto de luz<br>e o círculo do nosso infinito.'
+});
+
+/**
+ * Retorna automaticamente o capítulo mais recente (prioriza isLatest ou maior isoDate).
+ */
+export function getLatestChapterSpotlight(chapters = CHAPTER_SPOTLIGHTS) {
+  if (!Array.isArray(chapters) || chapters.length === 0) return null;
+  const explicitlyLatest = chapters.find((ch) => ch.isLatest);
+  if (explicitlyLatest) return explicitlyLatest;
+
+  return [...chapters].sort((a, b) => String(b.isoDate || '').localeCompare(String(a.isoDate || '')))[0];
+}
+
+/**
+ * Retorna os destaques exibidos na vitrine (#destaque): capítulo mais recente + especial 04.10.
+ */
+export function getFeaturedSpotlights() {
+  return Object.freeze({
+    latest: getLatestChapterSpotlight(),
+    special: SPECIAL_EXPERIENCE_SPOTLIGHT
+  });
+}
+
+const LATEST_CHAPTER = getLatestChapterSpotlight();
 
 export const HERO_DATA = Object.freeze({
   eyebrow: 'DIOGO & BETHÂNIA · DESDE 07.07.2026',
   titleHtml: 'O universo<br>mora nos<br><em>detalhes.</em>',
   descriptionHtml: 'Uma rosa branca. Uma conversa sem fim.<br>E a vida ficando mais bonita com você.',
-  primaryCta: {
-    label: 'Ler a carta de quatro meses',
-    href: '#quatro-meses',
-    letterId: 'quatro-meses'
-  },
+  primaryCta: Object.freeze({
+    label: LATEST_CHAPTER.heroCtaLabel || LATEST_CHAPTER.ctaLabel,
+    href: LATEST_CHAPTER.ctaHref,
+    letterId: LATEST_CHAPTER.letterId
+  }),
   secondaryCta: null,
   togetherNote: 'e tanta vida pela frente.',
   heroPhoto: {
@@ -21,21 +82,6 @@ export const HERO_DATA = Object.freeze({
     caption: 'meu lugar favorito é com você.'
   },
   scrollCue: 'UM ÁLBUM DO QUE A GENTE É'
-});
-
-export const MILESTONES_SPOTLIGHT = Object.freeze({
-  fourMonths: {
-    id: 'quatro-meses-spotlight',
-    number: '04',
-    numberLabel: 'MESES DE NÓS',
-    eyebrow: 'NOSSO CAPÍTULO MAIS RECENTE · 07 NOV 2026',
-    titleHtml: 'Minha parceira<br><em>para a vida toda.</em>',
-    description: 'Das alegrias silenciosas que preenchem a nossa rotina ao orgulho do seu estágio e ao vento no rosto nas entregas de moto: na alegria e na tristeza, onde você for, eu vou junto.',
-    ctaLabel: 'Abrir a carta de quatro meses',
-    ctaHref: '#quatro-meses',
-    letterId: 'quatro-meses',
-    artCaptionHtml: 'na alegria e na tristeza,<br>onde você for, eu vou junto.'
-  }
 });
 
 export const STORY_DATA = Object.freeze({

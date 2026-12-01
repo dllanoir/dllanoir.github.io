@@ -30,6 +30,9 @@ export function renderTimelineView() {
                 if (act.type === 'letter') {
                   return `<a class="text-link" href="${escapeHtml(act.href)}" data-open-letter="${escapeHtml(act.letterId)}">${escapeHtml(act.label)}</a>`;
                 }
+                if (act.type === 'external-route') {
+                  return `<a class="text-link" href="${escapeHtml(act.href)}" data-curtain-nav="night">${escapeHtml(act.label)}</a>`;
+                }
                 return `<a class="text-link" href="${escapeHtml(act.href)}">${escapeHtml(act.label)}</a>`;
               })
               .join('')}
@@ -70,7 +73,8 @@ export function renderTimelineView() {
         <p class="section-subtitle">${escapeHtml(TIMELINE_SECTION_META.subtitle)}</p>
       </div>
 
-      <div class="timeline">
+      <div class="timeline" id="timeline-track">
+        <div class="timeline-progress-line" id="timeline-progress-line" aria-hidden="true"></div>
         ${itemsHtml}
       </div>
     </section>

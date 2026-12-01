@@ -2,10 +2,11 @@
 <html lang="pt-BR" data-theme="paper">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Diogo &amp; Bethânia — O universo em detalhes</title>
   <meta name="description" content="Nossa história, nossas cartas, nossos 33 momentos e a beleza de construir uma vida juntos. Diogo Leonardo e Bethânia Melquiades.">
-  <meta name="theme-color" content="#1e332b">
+  <meta name="theme-color" id="meta-theme-color" content="#f7f5ed">
+  <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,13 +19,18 @@
   <link rel="stylesheet" href="./src/styles/components.css">
   <link rel="stylesheet" href="./src/styles/animations.css">
 
-  <!-- Inicialização síncrona do tema para evitar flash visual -->
+  <!-- Inicialização síncrona do tema e theme-color para evitar flash visual -->
   <script>
     (function () {
       try {
-        var savedTheme = localStorage.getItem('db_universo_theme_v2');
-        if (savedTheme === 'night' || savedTheme === 'paper') {
-          document.documentElement.setAttribute('data-theme', savedTheme);
+        var savedTheme =
+          localStorage.getItem('db_universo_theme_v3') ||
+          localStorage.getItem('db_universo_theme_v2');
+        var theme = savedTheme === 'night' || savedTheme === 'paper' ? savedTheme : 'paper';
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('meta-theme-color');
+        if (meta) {
+          meta.setAttribute('content', theme === 'night' ? '#0c1310' : '#f7f5ed');
         }
       } catch (e) {}
     })();
@@ -32,6 +38,10 @@
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="editorial-grain" aria-hidden="true"></div>
+  <div class="ambient-aura aura-a" aria-hidden="true"></div>
+  <div class="ambient-aura aura-b" aria-hidden="true"></div>
+  <div class="route-curtain" id="route-curtain" aria-hidden="true"></div>
   <div id="app"></div>
   <noscript>
     <p style="padding: 24px; text-align: center;">Ative o JavaScript para explorar o álbum interativo de Diogo &amp; Bethânia.</p>

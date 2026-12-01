@@ -1,0 +1,389 @@
+/**
+ * Controller de Coreografia e Movimento do Álbum Principal (GSAP + ScrollTrigger + Lenis)
+ * Mantém contenção editorial: anima apenas os pontos de foco e honra prefers-reduced-motion.
+ */
+
+import {
+  gsap,
+  ScrollTrigger,
+  createSmoothScroll,
+  prepareDrawPaths,
+  redrawDrawPaths,
+  prefersReducedMotion
+} from '../../services/motion.service.js';
+
+let smoothScrollController = null;
+let activeSheetAnimation = null;
+
+function updateReadingProgress() {
+  const progressBar = document.getElementById('reading-progress-bar');
+  if (!progressBar) return;
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+  progressBar.style.transform = `scaleX(${ratio})`;
+}
+
+function setupSectionSpy() {
+  if (!('IntersectionObserver' in window)) return;
+
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.18) {
+          const id = entry.target.getAttribute('id');
+          document.querySelectorAll('.main-nav a[data-section]').forEach((link) => {
+            link.classList.toggle('is-active', link.getAttribute('data-section') === id);
+          });
+        }
+      });
+    },
+    { threshold: [0.18, 0.45] }
+  );
+
+  ['destaque', 'historia', 'caminho', 'cartas', 'momentos'].forEach((id) => {
+    const section = document.getElementById(id);
+    if (section) sectionObserver.observe(section);
+  });
+}
+
+function revealAllImmediately() {
+  document.querySelectorAll('.reveal-item').forEach((el) => {
+    el.classList.add('is-visible');
+  });
+  const line = document.getElementById('timeline-progress-line');
+  if (line) {
+    line.style.transform = 'scaleY(1)';
+  }
+}
+
+function isElementInFocusZone(el) {
+  if (!el || typeof window === 'undefined') return false;
+  const rect = el.getBoundingClientRect();
+  return rect.width > 0 && rect.height > 0 && rect.top < window.innerHeight * 0.85 && rect.bottom > 40;
+}
+
+/**
+ * Observa um container SVG usando geometria real do viewport (imune a mudanças de altura
+ * acima na página, como abertura/fechamento de acordeões e troca de cartas).
+ */
+function observeDrawOnVisible(container, options = {}) {
+  if (!container || prefersReducedMotion()) return;
+
+  prepareDrawPaths('.draw-path', container);
+
+  const play = () => {
+    redrawDrawPaths('.draw-path', {
+      scope: container,
+      duration: options.duration ?? 1.75,
+      stagger: options.stagger ?? 0.14,
+      ease: options.ease ?? 'power1.inOut'
+    });
+  };
+
+  if (!('IntersectionObserver' in window)) {
+    play();
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          observer.disconnect();
+          play();
+        }
+      });
+    },
+    {
+      rootMargin: options.rootMargin ?? '0px 0px -18% 0px',
+      threshold: options.threshold ?? 0.28
+    }
+  );
+
+  observer.observe(container);
+}
+
+function setupHeroChoreography() {
+  const hero = document.querySelector('.hero');
+  if (!hero) return;
+
+  const h1 = hero.querySelector('h1');
+  const eyebrow = hero.querySelector('.eyebrow');
+  const desc = hero.querySelector('.hero-description');
+  const actions = hero.querySelector('.hero-actions');
+  const capsule = hero.querySelector('.time-capsule-card');
+  const photo = hero.querySelector('.hero-photo');
+  const bottom = hero.querySelector('.hero-bottom');
+
+  const tl = gsap.timeline({ defaults: { ease: 'power3.out', clearProps: 'transform,opacity' } });
+
+  if (eyebrow) {
+    tl.from(eyebrow, { opacity: 0, duration: 0.42 }, 0);
+  }
+  if (h1) {
+    tl.from(h1, { opacity: 0, y: 16, duration: 0.65 }, 0);
+  }
+  if (photo) {
+    tl.from(photo, { opacity: 0, scale: 0.96, y: 14, duration: 0.72 }, 0.06);
+  }
+  if (desc) {
+    tl.from(desc, { opacity: 0, y: 10, duration: 0.52 }, 0.1);
+  }
+  if (actions) {
+    tl.from(actions, { opacity: 0, y: 8, duration: 0.48 }, 0.15);
+  }
+  if (capsule) {
+    tl.from(capsule, { opacity: 0, y: 10, duration: 0.52 }, 0.2);
+  }
+  if (bottom) {
+    tl.from(bottom, { opacity: 0, duration: 0.4 }, 0.22);
+  }
+
+  // Parallax sutil na polaroid principal durante a rolagem do Hero
+  const photoWrap = hero.querySelector('.hero-photo-wrap');
+  if (photoWrap) {
+    gsap.to(photoWrap, {
+      y: -26,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: hero,
+        start: 'top top',
+        end: 'bottom top',
+        scrub: 0.8
+      }
+    });
+  }
+}
+
+function setupSectionRevealsAndDrawings() {
+  // Usa IntersectionObserver nativo para .reveal-item: sempre preciso mesmo quando
+  // cartas/acordeões mudam a altura do documento acima da Seção 04 (#momentos).
+  const revealTargets = [...document.querySelectorAll('.reveal-item:not(.is-visible)')];
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight * 0.92) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -6% 0px', threshold: 0.01 }
+    );
+
+    revealTargets.forEach((el) => revealObserver.observe(el));
+  } else {
+    revealTargets.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  // Ilustração da rosa branca (Seção 01 - A História): dispara somente quando a própria rosa entra em foco
+  const flowerArt = document.querySelector('#historia .flower-art');
+  if (flowerArt) {
+    observeDrawOnVisible(flowerArt, {
+      duration: 2.1,
+      stagger: 0.22,
+      rootMargin: '0px 0px -20% 0px',
+      threshold: 0.35
+    });
+  }
+
+  // Ilustrações dos Destaques (Capítulo Mais Recente + Especial 04.10)
+  document.querySelectorAll('#destaque .spotlight-art').forEach((artEl) => {
+    observeDrawOnVisible(artEl, {
+      duration: 1.85,
+      stagger: 0.14,
+      rootMargin: '0px 0px -16% 0px',
+      threshold: 0.3
+    });
+  });
+
+  // Vinheta da carta inicial aberta (Modo Livro ou Modo Acordeão)
+  const initialVignette =
+    document.querySelector('#active-manuscript-sheet .letter-vignette') ||
+    document.querySelector('details.letter[open] .letter-vignette');
+  if (initialVignette) {
+    observeDrawOnVisible(initialVignette, {
+      duration: 1.75,
+      stagger: 0.14,
+      rootMargin: '0px 0px -18% 0px',
+      threshold: 0.35
+    });
+  }
+
+  // Linha viva de progresso da Timeline (#caminho) sincronizada com o acendimento dos ícones
+  const timelineTrack = document.getElementById('timeline-track');
+  const timelineLine = document.getElementById('timeline-progress-line');
+  if (timelineTrack && timelineLine) {
+    gsap.fromTo(
+      timelineLine,
+      { scaleY: 0 },
+      {
+        scaleY: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: timelineTrack,
+          start: 'top 60%',
+          end: 'bottom 60%',
+          scrub: 0.45
+        }
+      }
+    );
+
+    timelineTrack.querySelectorAll('.timeline-item').forEach((item) => {
+      ScrollTrigger.create({
+        trigger: item,
+        start: 'top 60%',
+        onEnter: () => item.classList.add('is-reached'),
+        onLeaveBack: () => item.classList.remove('is-reached')
+      });
+    });
+  }
+}
+
+/**
+ * Inicializa Lenis, barra de progresso, scroll-spy e coreografia editorial do álbum.
+ */
+export function initAlbumMotion() {
+  if (typeof window === 'undefined') return;
+
+  window.addEventListener('scroll', updateReadingProgress, { passive: true });
+  window.addEventListener('resize', updateReadingProgress, { passive: true });
+  updateReadingProgress();
+  setupSectionSpy();
+
+  if (prefersReducedMotion()) {
+    revealAllImmediately();
+    return;
+  }
+
+  smoothScrollController = createSmoothScroll({
+    duration: 1.05,
+    wheelMultiplier: 0.88
+  });
+
+  setupHeroChoreography();
+  setupSectionRevealsAndDrawings();
+
+  window.addEventListener(
+    'load',
+    () => {
+      ScrollTrigger.refresh();
+      updateReadingProgress();
+    },
+    { once: true }
+  );
+}
+
+/**
+ * Redesenha o SVG (.letter-vignette) de uma carta aberta (Livro ou Acordeão).
+ * Se a vinheta ainda estiver fora da tela (ex.: rolando a partir do Hero),
+ * aguarda ela entrar no viewport para desenhar ao vivo.
+ */
+export function redrawLetterVignette(container, options = {}) {
+  if (!container || prefersReducedMotion()) return;
+  const vignette = container.matches('.letter-vignette')
+    ? container
+    : container.querySelector('.letter-vignette');
+  if (!vignette) return;
+
+  if (options.immediate || isElementInFocusZone(vignette)) {
+    redrawDrawPaths('.draw-path', {
+      scope: vignette,
+      duration: options.duration ?? 1.65,
+      stagger: options.stagger ?? 0.13,
+      ease: 'power1.inOut'
+    });
+  } else {
+    observeDrawOnVisible(vignette, {
+      duration: options.duration ?? 1.65,
+      stagger: options.stagger ?? 0.13,
+      rootMargin: '0px 0px -15% 0px',
+      threshold: 0.25
+    });
+  }
+}
+
+/**
+ * Prepara/reseta os traços SVG de uma carta ao fechá-la, evitando flash antes do próximo redesenho.
+ */
+export function prepareLetterVignette(container) {
+  if (!container || prefersReducedMotion()) return;
+  const vignette = container.matches('.letter-vignette')
+    ? container
+    : container.querySelector('.letter-vignette');
+  if (!vignette) return;
+  prepareDrawPaths('.draw-path', vignette);
+}
+
+/**
+ * Anima suavemente a troca de carta na Sala de Leitura ("folhear página"),
+ * interrompendo animações em andamento caso o usuário clique rapidamente.
+ * @param {'next' | 'prev' | 'direct'} [direction='direct']
+ */
+export function animateActiveLetterTransition(direction = 'direct') {
+  const sheet = document.getElementById('active-manuscript-sheet');
+  if (!sheet || prefersReducedMotion()) return;
+
+  if (activeSheetAnimation) {
+    activeSheetAnimation.kill();
+    activeSheetAnimation = null;
+  }
+
+  const yOffset = direction === 'prev' ? -8 : 8;
+  activeSheetAnimation = gsap.fromTo(
+    sheet,
+    {
+      opacity: 0.35,
+      y: yOffset,
+      filter: 'blur(2px)'
+    },
+    {
+      opacity: 1,
+      y: 0,
+      filter: 'blur(0px)',
+      duration: 0.24,
+      ease: 'power2.out',
+      clearProps: 'transform,opacity,filter',
+      onComplete: () => {
+        activeSheetAnimation = null;
+      }
+    }
+  );
+
+  redrawLetterVignette(sheet, { duration: 1.65, stagger: 0.13 });
+}
+
+export function pauseSmoothScroll() {
+  smoothScrollController?.stop();
+}
+
+export function resumeSmoothScroll() {
+  smoothScrollController?.start();
+}
+
+export function refreshScrollTriggers() {
+  if (typeof window === 'undefined' || prefersReducedMotion()) return;
+  requestAnimationFrame(() => {
+    ScrollTrigger.refresh();
+    updateReadingProgress();
+  });
+}
+
+/**
+ * Rola suavemente até um elemento ou seletor integrando-se ao Lenis quando ativo.
+ */
+export function scrollToTarget(target, offset = -92) {
+  if (!target) return;
+  const el = typeof target === 'string' ? document.querySelector(target) : target;
+  if (!el) return;
+
+  if (smoothScrollController) {
+    smoothScrollController.scrollTo(el, { offset, duration: 0.95 });
+  } else {
+    el.scrollIntoView({
+      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+      block: 'start'
+    });
+  }
+}

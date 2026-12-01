@@ -247,3 +247,26 @@ export function filterMoments({ category = 'all', query = '', favorites = [] } =
     return moment.searchIndex.includes(normalizedQuery);
   });
 }
+
+/**
+ * Sorteia um momento ao acaso sem repetir imediatamente a fotografia atualmente aberta.
+ * Função 100% pura com gerador injetável para testes determinísticos.
+ * @param {readonly object[]} [moments=MOMENTS_DATA]
+ * @param {number|null} [excludeId=null]
+ * @param {() => number} [rng=Math.random]
+ */
+export function pickRandomMoment(moments = MOMENTS_DATA, excludeId = null, rng = Math.random) {
+  if (!Array.isArray(moments) || moments.length === 0) return null;
+  if (moments.length === 1) return moments[0];
+
+  const candidates =
+    excludeId !== null && excludeId !== undefined
+      ? moments.filter((m) => m.id !== Number(excludeId))
+      : moments;
+
+  const pool = candidates.length > 0 ? candidates : moments;
+  const raw = Number(rng());
+  const normalized = Number.isFinite(raw) ? Math.min(0.999999, Math.max(0, raw)) : 0;
+  const index = Math.floor(normalized * pool.length);
+  return pool[index];
+}

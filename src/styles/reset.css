@@ -1,5 +1,5 @@
 /**
- * Reset e Normalização Base
+ * Reset, Acessibilidade e Base Mobile-Native (v3.0)
  */
 
 *,
@@ -11,6 +11,12 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 96px;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+html.lenis-smooth {
+  scroll-behavior: auto;
 }
 
 body {
@@ -20,8 +26,8 @@ body {
   font-family: var(--sans);
   font-size: 15px;
   line-height: 1.75;
-  transition: background-color 0.45s var(--ease-out), color 0.45s var(--ease-out);
-  overflow-x: hidden;
+  transition: background-color 0.45s var(--ease-editorial), color 0.45s var(--ease-editorial);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -51,8 +57,29 @@ button {
 
 a,
 button,
-summary {
+summary,
+[role="button"] {
+  touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
+}
+
+button,
+[role="button"],
+summary,
+.filter-pill,
+.mode-btn,
+.icon-pill-btn {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
 }
 
 a:focus-visible,
@@ -108,13 +135,13 @@ article[id] {
   color: var(--paper);
   padding: 12px 18px;
   font-size: 12px;
-  z-index: 200;
+  z-index: 250;
   border-radius: 4px;
-  transition: top 0.2s;
+  transition: top 0.2s var(--ease-out);
 }
 
 .skip-link:focus {
-  top: 14px;
+  top: calc(14px + env(safe-area-inset-top, 0px));
 }
 
 @media (max-width: 650px) {
@@ -145,6 +172,10 @@ article[id] {
   .site-header,
   .floating-player,
   .lightbox-backdrop,
+  .editorial-toast-region,
+  .editorial-grain,
+  .ambient-aura,
+  .route-curtain,
   .gallery-toolbar,
   .reading-mode-switch,
   .soundtrack-actions,

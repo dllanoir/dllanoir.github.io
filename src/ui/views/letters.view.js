@@ -41,7 +41,7 @@ function renderInviteBanner(letter) {
       <span class="invite-badge">${escapeHtml(inv.badge)}</span>
       <h4>${escapeHtml(inv.title)}</h4>
       <p>${escapeHtml(inv.description)}</p>
-      <a class="button" href="${escapeHtml(inv.ctaHref)}">
+      <a class="button" href="${escapeHtml(inv.ctaHref)}" data-curtain-nav="night">
         ${escapeHtml(inv.ctaLabel)} <span aria-hidden="true">↗</span>
       </a>
     </div>
@@ -84,6 +84,7 @@ export function renderBookReadingRoom(state) {
       <article
         class="manuscript-sheet ${activeLetter.isBethania ? 'is-bethania' : ''}"
         id="active-manuscript-sheet"
+        data-letter-id="${escapeHtml(activeLetter.id)}"
         aria-live="polite"
       >
         <div class="manuscript-top-meta">

@@ -1,5 +1,5 @@
 /**
- * Design Tokens — Diogo & Bethânia: O Universo em Detalhes
+ * Design Tokens — Diogo & Bethânia: O Universo em Detalhes (v3.0)
  * Suporte nativo a duas atmosferas:
  * 1. Papel Algodão (Editorial Clássico)
  * 2. Noite & Luz de Velas (Atmosfera Cinematográfica)
@@ -36,6 +36,15 @@
   --shadow-lg: 0 28px 70px rgba(18, 32, 26, 0.16);
   --polaroid-bg: #fffdf7;
   --polaroid-ink: #263e35;
+
+  /* Atmosfera Editorial */
+  --grain-opacity: 0.028;
+  --aura-primary: rgba(154, 121, 80, 0.09);
+  --aura-secondary: rgba(104, 122, 97, 0.08);
+  --curtain-bg: #0b100e;
+  --toast-bg: rgba(24, 38, 32, 0.94);
+  --toast-ink: #f7f5ed;
+  --toast-border: rgba(226, 215, 187, 0.28);
 }
 
 [data-theme="night"] {
@@ -68,12 +77,23 @@
   --shadow-lg: 0 32px 80px rgba(0, 0, 0, 0.65);
   --polaroid-bg: #18241e;
   --polaroid-ink: #f0ede1;
+
+  /* Atmosfera Noite & Luz de Velas */
+  --grain-opacity: 0.044;
+  --aura-primary: rgba(207, 169, 118, 0.14);
+  --aura-secondary: rgba(104, 122, 97, 0.12);
+  --curtain-bg: #080d0b;
+  --toast-bg: rgba(22, 34, 28, 0.95);
+  --toast-ink: #f5f2e8;
+  --toast-border: rgba(207, 169, 118, 0.35);
 }
 
 :root {
   --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
   --sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --max-width: 1184px;
   --section-width: 1140px;
 }

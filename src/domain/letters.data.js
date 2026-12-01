@@ -308,3 +308,10 @@ export const LETTERS_DATA = Object.freeze([
     ]
   }
 ]);
+
+/**
+ * Seleciona dinamicamente a carta mais recente (marcada com isLatest ou a primeira da lista).
+ */
+export function getLatestLetter(letters = LETTERS_DATA) {
+  return letters.find((letter) => letter.isLatest) || letters[0];
+}

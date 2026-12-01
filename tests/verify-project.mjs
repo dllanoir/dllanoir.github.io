@@ -1,6 +1,5 @@
 /**
- * Suíte Automatizada de Verificação de Integridade, Domínio e Assets
- * Executa validações rigorosas sobre os dados, funções puras e arquivos de mídia.
+ * Suíte Automatizada de Verificação de Integridade, Domínio, Persistência e Views (v3.0)
  */
 
 import assert from 'node:assert/strict';
@@ -8,18 +7,45 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { COUPLE, KEY_DATES, GALLERY_CATEGORIES } from '../src/config/constants.js';
-import { STORY_DATA, MILESTONES_SPOTLIGHT } from '../src/domain/story.data.js';
+import { ENV } from '../src/config/env.js';
+import {
+  COUPLE,
+  KEY_DATES,
+  GALLERY_CATEGORIES,
+  THEME_COLORS,
+  STORAGE_KEYS,
+  LEGACY_STORAGE_KEYS
+} from '../src/config/constants.js';
+import {
+  STORY_DATA,
+  CHAPTER_SPOTLIGHTS,
+  SPECIAL_EXPERIENCE_SPOTLIGHT,
+  getLatestChapterSpotlight,
+  getFeaturedSpotlights
+} from '../src/domain/story.data.js';
 import { TIMELINE_ITEMS } from '../src/domain/timeline.data.js';
-import { LETTERS_DATA } from '../src/domain/letters.data.js';
-import { MOMENTS_DATA, filterMoments } from '../src/domain/moments.data.js';
+import { LETTERS_DATA, getLatestLetter } from '../src/domain/letters.data.js';
+import { MOMENTS_DATA, filterMoments, pickRandomMoment } from '../src/domain/moments.data.js';
+import { storageService } from '../src/services/storage.service.js';
 import { calculateRelationshipMetrics } from '../src/utils/date.js';
 import { escapeHtml, normalizeSearchText, estimateReadingTime } from '../src/utils/text.js';
-import { SVG_ILLUSTRATIONS, TIMELINE_ICONS } from '../src/utils/svg.js';
+import { SVG_ILLUSTRATIONS, TIMELINE_ICONS, UI_ICONS } from '../src/utils/svg.js';
+
+import { appState } from '../src/ui/state.js';
+import { renderHeaderView } from '../src/ui/views/header.view.js';
+import { renderHeroView } from '../src/ui/views/hero.view.js';
+import { renderMilestonesView } from '../src/ui/views/milestones.view.js';
+import { renderStoryView } from '../src/ui/views/story.view.js';
+import { renderTimelineView } from '../src/ui/views/timeline.view.js';
+import { renderLettersSectionView } from '../src/ui/views/letters.view.js';
+import { renderGalleryAndFooterView } from '../src/ui/views/gallery.view.js';
+import { renderLightboxAndPlayerShell } from '../src/ui/components/lightbox.component.js';
+import { renderToastRegion } from '../src/ui/components/toast.component.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
-const PUBLIC_ASSETS_DIR = path.join(ROOT_DIR, 'public', 'assets');
+const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
+const PUBLIC_ASSETS_DIR = path.join(PUBLIC_DIR, 'assets');
 
 let passed = 0;
 
@@ -35,35 +61,54 @@ function check(name, fn) {
   }
 }
 
-console.log('\n=== Verificando Integridade — Diogo & Bethânia (v2.0) ===\n');
+console.log('\n=== Verificando Integridade — Diogo & Bethânia (v3.0) ===\n');
 
-check('1. Constantes do casal e datas fundamentais estão íntegras', () => {
+check('1. Versão v3.0, constantes do casal, cores de tema e chaves de storage estão íntegras', () => {
+  assert.equal(ENV.APP_VERSION, '3.0.0');
   assert.equal(COUPLE.diogo, 'Diogo Leonardo');
   assert.equal(COUPLE.bethania, 'Bethânia Melquiades');
   assert.equal(KEY_DATES.relationshipStart.year, 2026);
   assert.equal(KEY_DATES.relationshipStart.month, 7);
   assert.equal(KEY_DATES.relationshipStart.day, 7);
   assert.equal(GALLERY_CATEGORIES.length, 6);
+  assert.equal(THEME_COLORS.paper, '#f7f5ed');
+  assert.equal(THEME_COLORS.night, '#0c1310');
+  assert.ok(STORAGE_KEYS.THEME.endsWith('_v3'));
+  assert.ok(LEGACY_STORAGE_KEYS.THEME.endsWith('_v2'));
 });
 
-check('2. Seção 01 (A História) e Destaque de 4 Meses estão completos', () => {
+check('2. Seção 01 (A História), Capítulo Dinâmico Mais Recente e Especial 04.10 estão completos', () => {
   assert.equal(STORY_DATA.paragraphs.length, 8);
   assert.ok(STORY_DATA.paragraphs.some((p) => p.type === 'highlight'));
-  assert.equal(MILESTONES_SPOTLIGHT.fourMonths.number, '04');
-  assert.equal(MILESTONES_SPOTLIGHT.birthday, undefined);
+  assert.ok(CHAPTER_SPOTLIGHTS.length >= 1);
+
+  const featured = getFeaturedSpotlights();
+  assert.equal(featured.latest.number, '04');
+  assert.equal(featured.special.id, SPECIAL_EXPERIENCE_SPOTLIGHT.id);
+  assert.equal(featured.special.ctaHref, 'birthday/');
+
+  // Valida seleção dinâmica ao simular adição de 5 meses sem alterar views
+  const simulatedFiveMonths = getLatestChapterSpotlight([
+    ...CHAPTER_SPOTLIGHTS.map((c) => ({ ...c, isLatest: false })),
+    { id: 'cinco-meses-spotlight', isoDate: '2026-12-07', number: '05', isLatest: true }
+  ]);
+  assert.equal(simulatedFiveMonths.number, '05');
 });
 
-check('3. Linha do Tempo possui exatamente os 11 marcos cronológicos (12/06 a 07/11)', () => {
+check('3. Linha do Tempo possui os 11 marcos (12/06 a 07/11) e rota para /birthday/', () => {
   assert.equal(TIMELINE_ITEMS.length, 11);
   assert.equal(TIMELINE_ITEMS[0].date, '12 / 06 / 2026');
   assert.equal(TIMELINE_ITEMS[10].date, '07 / 11 / 2026');
   TIMELINE_ITEMS.forEach((item) => {
     assert.ok(TIMELINE_ICONS[item.icon], `Ícone ausente para ${item.icon}`);
   });
+  const birthdayItem = TIMELINE_ITEMS.find((i) => i.id === 'marco-aniversario-bethania');
+  assert.ok(birthdayItem?.actions.some((a) => a.href === 'birthday/'));
 });
 
-check('4. Acervo de Cartas possui todas as 8 cartas completas e sem parágrafos vazios', () => {
+check('4. Acervo de Cartas possui todas as 8 cartas completas e seleção dinâmica da mais recente', () => {
   assert.equal(LETTERS_DATA.length, 8);
+  assert.equal(getLatestLetter().id, 'quatro-meses');
   const expectedIds = [
     'quatro-meses',
     'tres-meses',
@@ -85,10 +130,12 @@ check('4. Acervo de Cartas possui todas as 8 cartas completas e sem parágrafos 
   });
 });
 
-check('5. Galeria possui todas as 33 fotografias e todos os arquivos existem em public/assets/', () => {
+check('5. Galeria possui todas as 33 fotos, assets em public/ e arquivo .nojekyll', () => {
   assert.equal(MOMENTS_DATA.length, 33);
+  assert.ok(fs.existsSync(path.join(PUBLIC_DIR, '.nojekyll')), 'public/.nojekyll ausente');
   assert.ok(fs.existsSync(path.join(PUBLIC_ASSETS_DIR, 'logo-diogo-bethania.png')));
   assert.ok(fs.existsSync(path.join(PUBLIC_ASSETS_DIR, 'trilha.mp3')));
+  assert.ok(UI_ICONS.sparkle, 'Ícone sparkle ausente em UI_ICONS');
 
   MOMENTS_DATA.forEach((moment) => {
     const p480 = path.join(ROOT_DIR, 'public', moment.thumb480);
@@ -103,7 +150,6 @@ check('5. Galeria possui todas as 33 fotografias e todos os arquivos existem em 
 });
 
 check('6. Cálculo puro de tempo juntos (America/Sao_Paulo) funciona com precisão', () => {
-  // Simula 15/10/2026 às 14:30:00-03:00 (3 meses e 8 dias após 07/07/2026)
   const simDate = new Date('2026-10-15T14:30:00-03:00');
   const metrics = calculateRelationshipMetrics(simDate);
   assert.equal(metrics.isStarted, true);
@@ -113,53 +159,78 @@ check('6. Cálculo puro de tempo juntos (America/Sao_Paulo) funciona com precis�
   assert.ok(metrics.formattedSummary.includes('3 meses, 8 dias'));
 });
 
-check('7. Filtros da galeria, sanitização XSS e estimativa de leitura funcionam', () => {
+check('7. Filtros, sorteio puro pickRandomMoment(), sanitização XSS e leitura funcionam', () => {
   assert.equal(filterMoments({ category: 'all' }).length, 33);
   assert.equal(filterMoments({ category: 'favoritos', favorites: [1, 2, 3] }).length, 3);
   const searchResult = filterMoments({ category: 'all', query: 'praia' });
   assert.ok(searchResult.some((m) => m.id === 8));
+
+  const picked = pickRandomMoment(MOMENTS_DATA, 1, () => 0);
+  assert.notEqual(picked.id, 1, 'pickRandomMoment não deve repetir imediatamente excludeId');
+  assert.equal(picked.id, 2);
+
   assert.equal(escapeHtml('<script>"oi"&</script>'), '&lt;script&gt;&quot;oi&quot;&amp;&lt;/script&gt;');
   assert.equal(normalizeSearchText('Bethânia & Coração'), 'bethania & coracao');
   assert.ok(estimateReadingTime([{ text: 'palavra '.repeat(400) }]).includes('min de leitura'));
 });
 
-import { appState } from '../src/ui/state.js';
-import { renderHeaderView } from '../src/ui/views/header.view.js';
-import { renderHeroView } from '../src/ui/views/hero.view.js';
-import { renderMilestonesView } from '../src/ui/views/milestones.view.js';
-import { renderStoryView } from '../src/ui/views/story.view.js';
-import { renderTimelineView } from '../src/ui/views/timeline.view.js';
-import { renderLettersSectionView } from '../src/ui/views/letters.view.js';
-import { renderGalleryAndFooterView } from '../src/ui/views/gallery.view.js';
-import { renderLightboxAndPlayerShell } from '../src/ui/components/lightbox.component.js';
+check('8. Migração transparente de localStorage (v2 -> v3) preserva favoritos e tema', () => {
+  storageService._clearMemory();
+  storageService._setMemoryRaw(LEGACY_STORAGE_KEYS.THEME, 'night');
+  storageService._setMemoryRaw(LEGACY_STORAGE_KEYS.FAVORITES, JSON.stringify([3, 7, 12]));
 
-check('8. Experiência /birthday/ possui index.html, styles.css e script.js válidos', () => {
-  assert.ok(fs.existsSync(path.join(ROOT_DIR, 'birthday', 'index.html')));
-  assert.ok(fs.existsSync(path.join(ROOT_DIR, 'birthday', 'styles.css')));
-  assert.ok(fs.existsSync(path.join(ROOT_DIR, 'birthday', 'script.js')));
+  assert.equal(storageService.getTheme(), 'night');
+  assert.deepEqual(storageService.getFavorites(), [3, 7, 12]);
+
+  storageService._clearMemory();
 });
 
-check('9. Todas as Views e Componentes renderizam HTML limpo sem valores undefined', () => {
+check('9. Experiência /birthday/ existe e usa GSAP/Lenis empacotados (sem CDN externa)', () => {
+  const bdayHtmlPath = path.join(ROOT_DIR, 'birthday', 'index.html');
+  assert.ok(fs.existsSync(bdayHtmlPath));
+  assert.ok(fs.existsSync(path.join(ROOT_DIR, 'birthday', 'styles.css')));
+  assert.ok(fs.existsSync(path.join(ROOT_DIR, 'birthday', 'script.js')));
+
+  const bdayHtml = fs.readFileSync(bdayHtmlPath, 'utf8');
+  assert.ok(!bdayHtml.includes('cdn.jsdelivr.net'), 'birthday/index.html não deve depender de CDN externa');
+  assert.ok(bdayHtml.includes('id="route-curtain"'), 'birthday/index.html deve incluir a cortina de transição');
+  assert.ok(bdayHtml.includes('data-curtain-nav="paper"'), 'birthday/index.html deve usar transição no retorno');
+});
+
+check('10. Todas as Views e Componentes (incluindo Toast e Destaque 04.10) renderizam HTML limpo', () => {
   const st = appState.getState();
+  const milestonesHtml = renderMilestonesView();
+  const timelineHtml = renderTimelineView();
+  const galleryHtml = renderGalleryAndFooterView(st);
+  const toastHtml = renderToastRegion(st);
+
   const blocks = [
     renderHeaderView(st),
     renderHeroView(),
-    renderMilestonesView(),
+    milestonesHtml,
     renderStoryView(),
-    renderTimelineView(),
+    timelineHtml,
     renderLettersSectionView(st),
-    renderGalleryAndFooterView(st),
-    renderLightboxAndPlayerShell(st)
+    galleryHtml,
+    renderLightboxAndPlayerShell(st),
+    toastHtml
   ];
 
   blocks.forEach((html, idx) => {
     assert.ok(typeof html === 'string' && html.length > 100, `Bloco ${idx} vazio`);
     assert.ok(!html.includes('undefined'), `Bloco ${idx} contém 'undefined'`);
   });
+
+  assert.ok(milestonesHtml.includes('spotlight-banner is-birthday'), 'Card especial 04.10 ausente nos destaques');
+  assert.ok(milestonesHtml.includes('data-curtain-nav="night"'), 'Curtain nav ausente no destaque 04.10');
+  assert.ok(timelineHtml.includes('id="timeline-progress-line"'), 'Linha de progresso ausente na timeline');
+  assert.ok(galleryHtml.includes('id="random-memory-btn"'), 'Botão Lembrança ao acaso ausente na galeria');
+  assert.ok(toastHtml.includes('id="editorial-toast"'), 'Componente de Toast ausente');
 });
 
-check('10. Store reativa (appState) inicia na carta de 4 meses e alterna temas, cartas, modos e lightbox', () => {
-  assert.equal(appState.getState().activeLetterId, 'quatro-meses');
+check('11. Store reativa (appState) gerencia temas, cartas, direção, sorteio, lightbox e toasts', () => {
+  assert.equal(appState.getState().activeLetterId, getLatestLetter().id);
+
   const initialTheme = appState.getState().theme;
   const toggled = appState.toggleTheme();
   assert.notEqual(toggled, initialTheme);
@@ -167,11 +238,20 @@ check('10. Store reativa (appState) inicia na carta de 4 meses e alterna temas, 
 
   assert.equal(appState.selectLetter('carta-bethania'), true);
   assert.equal(appState.getState().activeLetterId, 'carta-bethania');
+  assert.equal(appState.getState().lastLetterDirection, 'next');
 
   appState.setLetterViewMode('accordion');
   const accordionHtml = renderLettersSectionView(appState.getState());
   assert.ok(accordionHtml.includes('id="reading-room-accordion"'));
   appState.setLetterViewMode('book');
+
+  const randomMoment = appState.openRandomMoment(() => 0.25);
+  assert.ok(randomMoment && randomMoment.id > 0);
+  assert.equal(appState.getState().lightboxMomentId, randomMoment.id);
+  assert.ok(appState.getState().toastMessage.includes(`#${randomMoment.code}`));
+
+  appState.clearToast();
+  assert.equal(appState.getState().toastMessage, null);
 
   appState.openLightbox(1, true);
   assert.equal(appState.getState().lightboxMomentId, 1);

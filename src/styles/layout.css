@@ -1,5 +1,5 @@
 /**
- * Estrutura de Layout — Cabeçalho, Hero, Seções, Grid da Sala de Leitura e Galeria
+ * Estrutura de Layout — Cabeçalho, Hero, Seções, Grid da Sala de Leitura e Galeria (v3.0)
  */
 
 .site-header {
@@ -7,11 +7,12 @@
   top: 0;
   z-index: 80;
   width: 100%;
+  padding-top: env(safe-area-inset-top, 0px);
   background: var(--header-bg);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
-  transition: background-color 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
+  transition: background-color 0.35s var(--ease-editorial), border-color 0.35s var(--ease-editorial);
 }
 
 .header-inner {
@@ -27,17 +28,20 @@
 .header-progress-bar {
   position: absolute;
   left: 0;
+  right: 0;
   bottom: -1px;
   height: 2px;
-  width: 0%;
+  width: 100%;
   background: linear-gradient(90deg, var(--olive), var(--gold));
-  transition: width 0.12s linear;
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
 }
 
 .main-content {
   position: relative;
   z-index: 1;
-  overflow: hidden;
+  overflow: clip;
 }
 
 /* Hero Section */
@@ -52,7 +56,13 @@
   padding: 58px 32px 86px;
 }
 
-/* Dual Spotlight Section (3 Meses + Aniversário 04.10) */
+@media (min-width: 981px) {
+  .hero {
+    min-height: calc(100svh - 76px);
+  }
+}
+
+/* Dual Spotlight Section (Capítulo Mais Recente + Especial 04.10) */
 .milestones-section {
   background: linear-gradient(145deg, var(--olive-deep), var(--olive-night));
   color: #f7f5ed;
@@ -65,7 +75,7 @@
   max-width: var(--max-width);
   margin: 0 auto;
   display: grid;
-  gap: 36px;
+  gap: 28px;
 }
 
 /* Generic Section Container */
@@ -103,16 +113,32 @@
   max-width: 820px;
   margin: 0 auto;
   position: relative;
+  isolation: isolate;
 }
 
 .timeline::before {
   content: '';
   position: absolute;
-  top: 18px;
+  top: 37px;
   bottom: 42px;
-  left: 19px;
+  left: 18.5px;
   width: 1px;
-  background: linear-gradient(180deg, var(--gold), var(--line) 20%, var(--line) 85%, var(--gold));
+  background: var(--line);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.timeline-progress-line {
+  position: absolute;
+  top: 37px;
+  bottom: 42px;
+  left: 18px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--gold), var(--olive));
+  transform: scaleY(0);
+  transform-origin: top center;
+  z-index: 1;
+  pointer-events: none;
 }
 
 /* 03 / Letters Reading Room Section */
@@ -122,7 +148,7 @@
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   padding: 96px max(24px, calc((100vw - 1160px) / 2));
-  transition: background-color 0.45s var(--ease-out);
+  transition: background-color 0.45s var(--ease-editorial);
 }
 
 .reading-room-grid {
@@ -143,7 +169,7 @@
 .site-footer {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 40px 32px 110px;
+  padding: 40px 32px calc(110px + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid var(--line);
   display: flex;
   align-items: center;
@@ -198,6 +224,6 @@
   }
 
   .site-footer {
-    padding: 32px 20px 110px;
+    padding: 32px 20px calc(110px + env(safe-area-inset-bottom, 0px));
   }
 }

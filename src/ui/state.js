@@ -1,23 +1,25 @@
 /**
- * Store Reativa de Estado da Interface (Pub/Sub)
+ * Store Reativa de Estado da Interface (Pub/Sub) — v3.0
  */
 
 import { storageService } from '../services/storage.service.js';
-import { LETTERS_DATA } from '../domain/letters.data.js';
-import { filterMoments } from '../domain/moments.data.js';
+import { LETTERS_DATA, getLatestLetter } from '../domain/letters.data.js';
+import { MOMENTS_DATA, filterMoments, pickRandomMoment } from '../domain/moments.data.js';
 
 class AppState {
   constructor() {
     this.listeners = new Set();
-    const initialLetterId = storageService.getActiveLetterId();
-    const validLetter = LETTERS_DATA.some((l) => l.id === initialLetterId)
-      ? initialLetterId
-      : LETTERS_DATA[0].id;
+    const defaultLetterId = getLatestLetter().id;
+    const savedLetterId = storageService.getActiveLetterId(defaultLetterId);
+    const validLetter = LETTERS_DATA.some((l) => l.id === savedLetterId)
+      ? savedLetterId
+      : defaultLetterId;
 
     this.state = {
       theme: storageService.getTheme(), // 'paper' | 'night'
       activeSection: 'inicio',
       activeLetterId: validLetter,
+      lastLetterDirection: 'direct', // 'next' | 'prev' | 'direct'
       letterViewMode: storageService.getLetterViewMode(), // 'book' | 'accordion'
       galleryCategory: 'all',
       galleryQuery: '',
@@ -26,7 +28,8 @@ class AppState {
       isSlideshowPlaying: false,
       isAudioPlaying: false,
       audioProgress: 0,
-      toastMessage: null
+      toastMessage: null,
+      toastId: 0
     };
   }
 
@@ -62,10 +65,20 @@ class AppState {
   }
 
   selectLetter(letterId) {
-    const exists = LETTERS_DATA.some((l) => l.id === letterId);
-    if (!exists) return false;
+    const nextIndex = LETTERS_DATA.findIndex((l) => l.id === letterId);
+    if (nextIndex === -1) return false;
+
+    const prevIndex = LETTERS_DATA.findIndex((l) => l.id === this.state.activeLetterId);
+    let direction = 'direct';
+    if (prevIndex !== -1 && prevIndex !== nextIndex) {
+      direction = nextIndex > prevIndex ? 'next' : 'prev';
+    }
+
     storageService.setActiveLetterId(letterId);
-    this.setState({ activeLetterId: letterId }, 'letter');
+    this.setState(
+      { activeLetterId: letterId, lastLetterDirection: direction },
+      'letter'
+    );
     return true;
   }
 
@@ -115,6 +128,17 @@ class AppState {
     );
   }
 
+  openRandomMoment(rng = Math.random) {
+    const filtered = this.getFilteredMoments();
+    const pool = filtered.length > 0 ? filtered : MOMENTS_DATA;
+    const picked = pickRandomMoment(pool, this.state.lightboxMomentId, rng);
+    if (!picked) return null;
+
+    this.openLightbox(picked.id, false);
+    this.showToast(`Memória #${picked.code} aberta ao acaso`);
+    return picked;
+  }
+
   closeLightbox() {
     this.setState(
       {
@@ -153,6 +177,23 @@ class AppState {
       },
       'audio'
     );
+  }
+
+  showToast(message) {
+    const clean = typeof message === 'string' ? message.trim() : '';
+    if (!clean) return;
+    this.setState(
+      {
+        toastMessage: clean,
+        toastId: this.state.toastId + 1
+      },
+      'toast'
+    );
+  }
+
+  clearToast() {
+    if (!this.state.toastMessage) return;
+    this.setState({ toastMessage: null }, 'toast');
   }
 }
 

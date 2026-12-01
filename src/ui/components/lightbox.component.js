@@ -1,12 +1,32 @@
 /**
- * Componentes Interativos Globais:
- * 1. Lightbox Cinema com Modo Slideshow Musical e Ken Burns
+ * Componentes Interativos Globais — v3.0:
+ * 1. Lightbox Cinema com transições fluidas, pré-carregamento de vizinhos, foco acessível e Slideshow Musical
  * 2. Vitrola Flutuante Persistente (Mini-Player)
  */
 
 import { MOMENTS_DATA } from '../../domain/moments.data.js';
 import { UI_ICONS } from '../../utils/svg.js';
 import { escapeHtml } from '../../utils/text.js';
+
+let closeTimer = null;
+let previousFocusEl = null;
+
+function preloadImage(src) {
+  if (!src || typeof Image === 'undefined') return;
+  const img = new Image();
+  img.decoding = 'async';
+  img.src = src;
+}
+
+function preloadNeighbors(activeMoment, list) {
+  if (!activeMoment || !Array.isArray(list) || list.length < 2) return;
+  const idx = list.findIndex((m) => m.id === activeMoment.id);
+  if (idx === -1) return;
+  const next = list[(idx + 1) % list.length];
+  const prev = list[(idx - 1 + list.length) % list.length];
+  preloadImage(next?.fullJpg);
+  preloadImage(prev?.fullJpg);
+}
 
 export function renderLightboxAndPlayerShell(state) {
   const isPlaying = state.isAudioPlaying;
@@ -58,7 +78,7 @@ export function renderLightboxAndPlayerShell(state) {
         </button>
 
         <figure class="lightbox-figure" id="lightbox-figure">
-          <img id="lightbox-img" src="assets/momento-1.jpg" alt="" loading="lazy">
+          <img id="lightbox-img" src="assets/momento-1.jpg" alt="" loading="lazy" decoding="async">
           <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
         </figure>
 
@@ -74,14 +94,34 @@ export function renderLightboxAndPlayerShell(state) {
   `;
 }
 
-export function syncLightboxDOM(state) {
+export function syncLightboxDOM(state, filteredMoments = MOMENTS_DATA) {
   const modal = document.getElementById('cinema-lightbox');
   if (!modal) return;
 
+  if (closeTimer) {
+    clearTimeout(closeTimer);
+    closeTimer = null;
+  }
+
   if (!state.lightboxMomentId) {
-    modal.hidden = true;
-    document.body.classList.remove('is-modal-open');
+    if (!modal.hidden) {
+      modal.classList.remove('is-open');
+      document.body.classList.remove('is-modal-open');
+      closeTimer = setTimeout(() => {
+        modal.hidden = true;
+        closeTimer = null;
+      }, 200);
+      if (previousFocusEl && typeof previousFocusEl.focus === 'function') {
+        previousFocusEl.focus({ preventScroll: true });
+      }
+      previousFocusEl = null;
+    }
     return;
+  }
+
+  const wasHidden = modal.hidden;
+  if (wasHidden && document.activeElement instanceof HTMLElement) {
+    previousFocusEl = document.activeElement;
   }
 
   const moment = MOMENTS_DATA.find((m) => m.id === state.lightboxMomentId) || MOMENTS_DATA[0];
@@ -89,6 +129,13 @@ export function syncLightboxDOM(state) {
 
   modal.hidden = false;
   document.body.classList.add('is-modal-open');
+
+  requestAnimationFrame(() => {
+    modal.classList.add('is-open');
+    if (wasHidden) {
+      document.getElementById('lightbox-close-btn')?.focus({ preventScroll: true });
+    }
+  });
 
   const img = document.getElementById('lightbox-img');
   const caption = document.getElementById('lightbox-caption');
@@ -99,8 +146,12 @@ export function syncLightboxDOM(state) {
   const progressBar = document.getElementById('lightbox-slideshow-progress');
 
   if (img && img.getAttribute('src') !== moment.fullJpg) {
+    img.classList.add('is-switching');
     img.src = moment.fullJpg;
     img.alt = moment.alt;
+    requestAnimationFrame(() => {
+      img.classList.remove('is-switching');
+    });
   }
   if (caption) {
     caption.textContent = moment.caption;
@@ -109,11 +160,15 @@ export function syncLightboxDOM(state) {
     counter.textContent = `MEMÓRIA ${moment.code} DE ${String(MOMENTS_DATA.length).padStart(2, '0')}`;
   }
   if (favBtn) {
-    favBtn.innerHTML = isFav ? `${UI_ICONS.heartFilled} <span>Guardada</span>` : `${UI_ICONS.heartOutline} <span>Favoritar</span>`;
+    favBtn.innerHTML = isFav
+      ? `${UI_ICONS.heartFilled} <span>Guardada</span>`
+      : `${UI_ICONS.heartOutline} <span>Favoritar</span>`;
     favBtn.classList.toggle('is-active', isFav);
   }
   if (slideBtn) {
-    slideBtn.innerHTML = state.isSlideshowPlaying ? `${UI_ICONS.pause} <span>Pausar</span>` : `${UI_ICONS.play} <span>Slideshow</span>`;
+    slideBtn.innerHTML = state.isSlideshowPlaying
+      ? `${UI_ICONS.pause} <span>Pausar</span>`
+      : `${UI_ICONS.play} <span>Slideshow</span>`;
     slideBtn.classList.toggle('is-active', state.isSlideshowPlaying);
   }
   if (figure) {
@@ -122,6 +177,8 @@ export function syncLightboxDOM(state) {
   if (progressBar) {
     progressBar.className = state.isSlideshowPlaying ? 'slideshow-active-bar' : '';
   }
+
+  preloadNeighbors(moment, filteredMoments);
 }
 
 export function syncAudioUI(state) {
@@ -132,6 +189,10 @@ export function syncAudioUI(state) {
   if (headerBtn) {
     headerBtn.classList.toggle('is-playing', isPlaying);
     headerBtn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
+    headerBtn.setAttribute(
+      'aria-label',
+      isPlaying ? 'Pausar nossa trilha sonora' : 'Tocar nossa trilha sonora'
+    );
   }
   if (headerLabel) {
     headerLabel.textContent = isPlaying ? 'Tocando' : 'Trilha';
@@ -141,6 +202,10 @@ export function syncAudioUI(state) {
   const floatingStatus = document.getElementById('floating-player-status');
   if (floatingDisc) {
     floatingDisc.classList.toggle('is-spinning', isPlaying);
+    floatingDisc.setAttribute(
+      'aria-label',
+      isPlaying ? 'Pausar nossa trilha sonora' : 'Tocar nossa trilha sonora'
+    );
   }
   if (floatingStatus) {
     floatingStatus.textContent = isPlaying ? 'Tocando agora' : 'Toque no disco';
@@ -152,7 +217,9 @@ export function syncAudioUI(state) {
     recordBtn.classList.toggle('is-spinning', isPlaying);
   }
   if (sectionPlayBtn) {
-    sectionPlayBtn.innerHTML = isPlaying ? `${UI_ICONS.pause} Pausar aqui no álbum` : `${UI_ICONS.play} Ouvir aqui no álbum`;
+    sectionPlayBtn.innerHTML = isPlaying
+      ? `${UI_ICONS.pause} Pausar aqui no álbum`
+      : `${UI_ICONS.play} Ouvir aqui no álbum`;
   }
 
   document.querySelectorAll('.manuscript-reading-info [data-toggle-audio]').forEach((btn) => {

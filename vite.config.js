@@ -7,6 +7,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 export default defineConfig({
   // Caminhos relativos para compatibilidade total no GitHub Pages
   base: './',
+  publicDir: 'public',
   build: {
     outDir: 'dist',
     emptyOutDir: true,
@@ -15,6 +16,13 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         birthday: resolve(__dirname, 'birthday/index.html')
+      },
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/gsap') || id.includes('node_modules/lenis')) {
+            return 'vendor-motion';
+          }
+        }
       }
     }
   },

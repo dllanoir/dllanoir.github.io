@@ -1,11 +1,12 @@
 /**
- * Serviço de Persistência Local Resiliente (LocalStorage + Fallback em Memória)
+ * Serviço de Persistência Local Resiliente (LocalStorage + Migração v2 -> v3 + Fallback em Memória)
  */
 
-import { STORAGE_KEYS } from '../config/constants.js';
+import { STORAGE_KEYS, LEGACY_STORAGE_KEYS } from '../config/constants.js';
 import { ENV } from '../config/env.js';
 
 const memoryFallback = new Map();
+const DEFAULT_FAVORITES = [1, 4, 8, 19, 25, 29];
 
 function readRaw(key) {
   try {
@@ -26,9 +27,25 @@ function writeRaw(key, value) {
   memoryFallback.set(key, value);
 }
 
+/**
+ * Lê uma chave v3; se ainda não existir, migra automaticamente o valor salvo na v2.
+ */
+export function readWithMigration(v3Key, v2Key) {
+  const current = readRaw(v3Key);
+  if (current !== null) return current;
+  if (!v2Key) return null;
+
+  const legacy = readRaw(v2Key);
+  if (legacy !== null) {
+    writeRaw(v3Key, legacy);
+    return legacy;
+  }
+  return null;
+}
+
 export const storageService = Object.freeze({
   getTheme() {
-    const saved = readRaw(STORAGE_KEYS.THEME);
+    const saved = readWithMigration(STORAGE_KEYS.THEME, LEGACY_STORAGE_KEYS.THEME);
     return saved === 'night' || saved === 'paper' ? saved : ENV.DEFAULT_THEME;
   },
 
@@ -40,12 +57,12 @@ export const storageService = Object.freeze({
 
   getFavorites() {
     try {
-      const raw = readRaw(STORAGE_KEYS.FAVORITES);
-      if (!raw) return [1, 4, 8, 19, 25, 29]; // Favoritos afetivos iniciais sugeridos
+      const raw = readWithMigration(STORAGE_KEYS.FAVORITES, LEGACY_STORAGE_KEYS.FAVORITES);
+      if (!raw) return [...DEFAULT_FAVORITES];
       const parsed = JSON.parse(raw);
       return Array.isArray(parsed) ? parsed.map(Number).filter(Boolean) : [];
     } catch (_) {
-      return [1, 4, 8, 19, 25, 29];
+      return [...DEFAULT_FAVORITES];
     }
   },
 
@@ -55,8 +72,11 @@ export const storageService = Object.freeze({
     return clean;
   },
 
-  getActiveLetterId() {
-    return readRaw(STORAGE_KEYS.ACTIVE_LETTER) || ENV.DEFAULT_LETTER_ID;
+  getActiveLetterId(fallbackId = '') {
+    return (
+      readWithMigration(STORAGE_KEYS.ACTIVE_LETTER, LEGACY_STORAGE_KEYS.ACTIVE_LETTER) ||
+      fallbackId
+    );
   },
 
   setActiveLetterId(letterId) {
@@ -65,7 +85,10 @@ export const storageService = Object.freeze({
   },
 
   getLetterViewMode() {
-    const mode = readRaw(STORAGE_KEYS.LETTER_VIEW_MODE);
+    const mode = readWithMigration(
+      STORAGE_KEYS.LETTER_VIEW_MODE,
+      LEGACY_STORAGE_KEYS.LETTER_VIEW_MODE
+    );
     return mode === 'accordion' || mode === 'book' ? mode : ENV.DEFAULT_LETTER_MODE;
   },
 
@@ -73,5 +96,14 @@ export const storageService = Object.freeze({
     const safeMode = mode === 'accordion' ? 'accordion' : 'book';
     writeRaw(STORAGE_KEYS.LETTER_VIEW_MODE, safeMode);
     return safeMode;
+  },
+
+  /** Utilitário exclusivo para testes automatizados em memória */
+  _setMemoryRaw(key, value) {
+    memoryFallback.set(key, value);
+  },
+
+  _clearMemory() {
+    memoryFallback.clear();
   }
 });

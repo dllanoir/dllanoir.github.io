@@ -1,5 +1,5 @@
 /**
- * Animações Cinematográficas, Desenho Vetorial e Micro-interações
+ * Animações Cinematográficas, Atmosfera Editorial, Desenho Vetorial e Transições (v3.0)
  */
 
 @keyframes spinVinyl {
@@ -23,11 +23,73 @@
 
 @keyframes slideshowProgress {
   from {
-    width: 0%;
+    transform: scaleX(0);
   }
   to {
-    width: 100%;
+    transform: scaleX(1);
   }
+}
+
+/* Camada sutil de papel algodão / granulação cinematográfica */
+.editorial-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 70;
+  opacity: var(--grain-opacity);
+  transition: opacity 0.45s var(--ease-editorial);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E");
+}
+
+/* Aura ambiental sutil (aquece no modo Noite & Luz de Velas) */
+.ambient-aura {
+  position: fixed;
+  width: 38vw;
+  height: 38vw;
+  max-width: 520px;
+  max-height: 520px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 1;
+  transition: opacity 0.55s var(--ease-editorial), background 0.55s var(--ease-editorial);
+}
+
+.ambient-aura.aura-a {
+  top: -8%;
+  left: -12%;
+  background: radial-gradient(circle, var(--aura-secondary) 0%, transparent 68%);
+}
+
+.ambient-aura.aura-b {
+  right: -12%;
+  bottom: -6%;
+  background: radial-gradient(circle, var(--aura-primary) 0%, transparent 68%);
+}
+
+/* Cortina de transição entre o álbum e o especial /birthday/ */
+.route-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  background: var(--curtain-bg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s var(--ease-out);
+}
+
+.route-curtain.is-to-night {
+  background: #0b100e;
+}
+
+.route-curtain.is-to-paper {
+  background: #f7f5ed;
+}
+
+.route-curtain.is-active,
+.route-curtain.is-entering {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .is-spinning {
@@ -65,8 +127,8 @@
 
 .reveal-item {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+  transform: translateY(16px);
+  transition: opacity 0.65s var(--ease-editorial), transform 0.65s var(--ease-editorial);
 }
 
 .reveal-item.is-visible {
@@ -74,12 +136,24 @@
   transform: translateY(0);
 }
 
-.draw-svg .draw-path {
-  stroke-dasharray: 420;
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 1.6s var(--ease-out);
+.draw-svg {
+  overflow: visible;
 }
 
 .slideshow-active-bar {
+  transform-origin: left center;
   animation: slideshowProgress 5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+  }
+  .route-curtain {
+    display: none !important;
+  }
+  .timeline-progress-line {
+    transform: scaleY(1) !important;
+  }
 }

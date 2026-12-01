@@ -1,5 +1,5 @@
 /**
- * View da Seção 04 — Galeria Curada de 32 Momentos, Trilha Sonora e Rodapé Editorial
+ * View da Seção 04 — Galeria Curada de 33 Momentos, Trilha Sonora e Rodapé Editorial
  */
 
 import { GALLERY_CATEGORIES, SOUNDTRACK, COUPLE } from '../../config/constants.js';
@@ -115,9 +115,20 @@ export function renderGalleryAndFooterView(state) {
             >
           </div>
 
-          <button type="button" class="gallery-cinema-btn" id="start-cinema-slideshow-btn">
-            ${UI_ICONS.play} Reproduzir Modo Cinema (${MOMENTS_DATA.length} fotos)
-          </button>
+          <div class="gallery-action-group">
+            <button
+              type="button"
+              class="gallery-random-btn"
+              id="random-memory-btn"
+              aria-label="Abrir uma lembrança ao acaso no Lightbox"
+            >
+              ${UI_ICONS.sparkle} <span>Lembrança ao acaso</span>
+            </button>
+
+            <button type="button" class="gallery-cinema-btn" id="start-cinema-slideshow-btn">
+              ${UI_ICONS.play} Modo Cinema (${MOMENTS_DATA.length})
+            </button>
+          </div>
         </div>
       </div>
 
