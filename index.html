@@ -33,6 +33,14 @@
           meta.setAttribute('content', theme === 'night' ? '#0c1310' : '#f7f5ed');
         }
 
+        if ('scrollRestoration' in history) {
+          history.scrollRestoration = 'manual';
+        }
+        if (window.location.hash) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+        window.scrollTo(0, 0);
+
         var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var skipOnce = false;
         try {
@@ -41,8 +49,7 @@
             sessionStorage.removeItem('db_skip_intro_once');
           }
         } catch (_) {}
-        var hasDeepHash = window.location.hash && window.location.hash.length > 1 && window.location.hash !== '#inicio';
-        if (reduced || skipOnce || hasDeepHash) {
+        if (reduced || skipOnce) {
           document.documentElement.classList.add('is-intro-skipped');
         } else {
           document.documentElement.classList.add('is-intro-active');
