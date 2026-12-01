@@ -382,8 +382,16 @@ function playIntroSplash(onRevealHero) {
     if (heroTriggered) return;
     heroTriggered = true;
     root.classList.remove('is-intro-active');
+    forceScrollTop();
     smoothScrollController?.start();
+    forceScrollTop();
     onRevealHero();
+    ScrollTrigger.refresh();
+    requestAnimationFrame(() => {
+      if (window.scrollY > 0) {
+        forceScrollTop();
+      }
+    });
   };
 
   const cleanupListeners = () => {
@@ -500,19 +508,47 @@ function playIntroSplash(onRevealHero) {
 }
 
 /**
+ * Garante que a página volte exatamente ao scroll 0 (topo), sincronizando DOM e Lenis.
+ */
+export function forceScrollTop() {
+  if (typeof window === 'undefined') return;
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+  window.scrollTo(0, 0);
+  document.documentElement.scrollTop = 0;
+  if (document.body) {
+    document.body.scrollTop = 0;
+  }
+  if (smoothScrollController) {
+    smoothScrollController.scrollTo(0, { immediate: true, force: true });
+  }
+  updateReadingProgress();
+}
+
+/**
  * Inicializa Lenis, barra de progresso, scroll-spy, abertura e coreografia editorial do álbum.
  */
 export function initAlbumMotion() {
   if (typeof window === 'undefined') return;
 
+  forceScrollTop();
+
   window.addEventListener('scroll', updateReadingProgress, { passive: true });
   window.addEventListener('resize', updateReadingProgress, { passive: true });
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) {
+      forceScrollTop();
+      ScrollTrigger.refresh();
+    }
+  });
   updateReadingProgress();
   setupSectionSpy();
 
   if (prefersReducedMotion()) {
     document.documentElement.classList.remove('is-intro-active');
     document.getElementById('intro-splash')?.classList.add('is-done');
+    forceScrollTop();
     revealAllImmediately();
     return;
   }
@@ -522,6 +558,7 @@ export function initAlbumMotion() {
     wheelMultiplier: 0.88
   });
 
+  forceScrollTop();
   setupSectionRevealsAndDrawings();
   playIntroSplash(() => {
     setupHeroChoreography();
@@ -530,6 +567,9 @@ export function initAlbumMotion() {
   window.addEventListener(
     'load',
     () => {
+      if (document.documentElement.classList.contains('is-intro-active')) {
+        forceScrollTop();
+      }
       ScrollTrigger.refresh();
       updateReadingProgress();
     },
@@ -633,9 +673,21 @@ export function refreshScrollTriggers() {
 }
 
 /**
- * Rola suavemente até um elemento ou seletor integrando-se ao Lenis quando ativo.
+ * Rola suavemente até um elemento, seletor ou posição numérica (ex.: 0) integrando-se ao Lenis.
  */
 export function scrollToTarget(target, offset = -92) {
+  if (target === 0) {
+    if (smoothScrollController) {
+      smoothScrollController.scrollTo(0, { duration: 0.95 });
+    } else {
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth'
+      });
+    }
+    return;
+  }
+
   if (!target) return;
   const el = typeof target === 'string' ? document.querySelector(target) : target;
   if (!el) return;

@@ -43,7 +43,7 @@ import {
   resumeSmoothScroll,
   refreshScrollTriggers
 } from './ui/controllers/motion.controller.js';
-import { bindAlbumEvents, handleHashNavigation } from './ui/controllers/events.controller.js';
+import { bindAlbumEvents } from './ui/controllers/events.controller.js';
 
 let slideshowTimer = null;
 
@@ -174,7 +174,6 @@ function mountApp() {
   revealPageOnEnter();
   bindAlbumEvents();
   initAlbumMotion();
-  handleHashNavigation();
 
   updateHeroLiveTimer();
   setInterval(updateHeroLiveTimer, 1000);

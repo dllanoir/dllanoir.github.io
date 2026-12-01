@@ -269,15 +269,19 @@ export function bindAlbumEvents() {
       return;
     }
 
-    // 13. Âncoras internas integradas ao Lenis
+    // 13. Âncoras internas integradas ao Lenis (sem gravar #hash na URL para preservar reload/Enter no topo)
     const anchor = target.closest('a[href^="#"]');
     if (anchor && !anchor.hasAttribute('data-open-letter')) {
       const hash = anchor.getAttribute('href');
       if (hash && hash.length > 1) {
+        if (hash === '#inicio') {
+          event.preventDefault();
+          scrollToTarget(0);
+          return;
+        }
         const dest = document.getElementById(hash.slice(1));
         if (dest) {
           event.preventDefault();
-          history.replaceState(null, '', hash);
           scrollToTarget(dest);
         }
       }
