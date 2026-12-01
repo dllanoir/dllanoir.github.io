@@ -130,8 +130,8 @@ check('4. Acervo de Cartas possui todas as 8 cartas completas e seleção dinâm
   });
 });
 
-check('5. Galeria possui todas as 33 fotos, assets em public/ e arquivo .nojekyll', () => {
-  assert.equal(MOMENTS_DATA.length, 33);
+check('5. Galeria possui todas as 53 fotos, assets em public/ e arquivo .nojekyll', () => {
+  assert.equal(MOMENTS_DATA.length, 53);
   assert.ok(fs.existsSync(path.join(PUBLIC_DIR, '.nojekyll')), 'public/.nojekyll ausente');
   assert.ok(fs.existsSync(path.join(PUBLIC_ASSETS_DIR, 'logo-diogo-bethania.png')));
   assert.ok(fs.existsSync(path.join(PUBLIC_ASSETS_DIR, 'trilha.mp3')));
@@ -160,7 +160,7 @@ check('6. Cálculo puro de tempo juntos (America/Sao_Paulo) funciona com precis�
 });
 
 check('7. Filtros, sorteio puro pickRandomMoment(), sanitização XSS e leitura funcionam', () => {
-  assert.equal(filterMoments({ category: 'all' }).length, 33);
+  assert.equal(filterMoments({ category: 'all' }).length, 53);
   assert.equal(filterMoments({ category: 'favoritos', favorites: [1, 2, 3] }).length, 3);
   const searchResult = filterMoments({ category: 'all', query: 'praia' });
   assert.ok(searchResult.some((m) => m.id === 8));
