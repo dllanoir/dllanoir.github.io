@@ -33,10 +33,37 @@ export const LETTERS_DATA = Object.freeze([
     ]
   },
   {
+    id: 'carta-bethania-quarto-mes',
+    indexLabel: 'B.II',
+    dateLabel: '26 DE NOVEMBRO DE 2026',
+    badge: 'DE BETHÂNIA PARA DIOGO',
+    isLatest: false,
+    isBethania: true,
+    voice: 'bethania',
+    author: 'Bethânia Melquiades da Silva',
+    recipient: 'Para Diogo',
+    title: 'O Desafio do quarto mês',
+    subtitle: '“Que venha sol, chuva ou tempestade, o que importa é que a gente siga escolhendo ficar, sempre juntos.”',
+    vignetteType: 'chosenStay',
+    vignetteQuoteHtml: '26 de novembro · De Bethânia para Diogo<br><em>que venha sol, chuva ou tempestade, seguimos escolhendo ficar.</em>',
+    attachedMoments: [
+      { id: 47, objectPosition: '50% 58%' },
+      { id: 48, objectPosition: '50% 42%' }
+    ],
+    paragraphs: [
+      { type: 'normal', html: 'Nosso último mês não foi fácil, nós dois sabemos. Tivemos momentos de raiva, tristeza e choro, mas, olhando para tudo o que passou, consegui enxergar algo muito bonito. Como a nossa história é feita de registros, quis guardar esse capítulo também para te contar o que o meu coração sentiu e aprendeu.' },
+      { type: 'normal', html: 'Mesmo nos dias mais difíceis, não soltamos a mão um do outro. E o que mais me acalmou foram justamente os gestos simples que constroem a gente todos os dias: o cuidado em segurar a minha mão, a água do banho, o banho juntos. Foi a nossa rotina que me segurou, porque o nosso amor também mora nos dias comuns, e nós sabemos bem disso.' },
+      { type: 'highlight', html: 'Desde o início, trouxemos uma palavra muito forte para a nossa relação: escolha. Decidimos nos escolher todos os dias, nos momentos leves e nos turbulentos. Acordamos, escolhemos como agir um com o outro e, mais uma vez, o amor prevaleceu.' },
+      { type: 'normal', html: 'Esse mês intenso também me lembrou, na prática, o peso real da responsabilidade afetiva: cuidar de como falamos e de como nossas atitudes atingem quem amamos. Por isso, esta carta também é um pedido sincero de desculpas. Doeu muito em mim perceber que, em momentos de estresse e raiva, eu falhei nesse cuidado, fui grossa e usei palavras rudes com você.' },
+      { type: 'normal', html: 'Me machuca lembrar de como agi em certas horas, ainda mais sabendo de todo o amor e zelo que você tem por mim. Você é o homem que Deus colocou na minha caminhada, alguém que eu admiro e amo profundamente, e eu não quero que nada rude exista entre nós.' },
+      { type: 'highlight', html: 'Que venha sol, chuva ou tempestade, o que importa é que a gente siga escolhendo ficar, sempre juntos.' }
+    ]
+  },
+  {
     id: 'quatro-meses',
     indexLabel: '04',
     dateLabel: '07 DE NOVEMBRO DE 2026',
-    badge: 'QUARTO MÊS',
+    badge: '4 MESES',
     isLatest: false,
     voice: 'diogo',
     author: 'Diogo Leonardo',

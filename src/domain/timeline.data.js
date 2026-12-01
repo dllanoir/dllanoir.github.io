@@ -1,6 +1,6 @@
 /**
  * Dados de Domínio - Linha do Tempo ("02 / As Lembranças - O caminho até nós")
- * Todos os 11 marcos cronológicos de 12/06/2026 até 07/11/2026.
+ * Todos os 13 marcos cronológicos de 12/06/2026 até 07/12/2026.
  */
 
 export const TIMELINE_SECTION_META = Object.freeze({
@@ -149,6 +149,19 @@ export const TIMELINE_ITEMS = Object.freeze([
     description: 'A conquista do seu estágio, nossas quatro plantinhas, os fins de semana juntos, as entregas de moto lado a lado e a certeza de caminhar com você na alegria e na tristeza.',
     actions: [
       { label: 'Ler a carta de quatro meses ↗', href: '#quatro-meses', letterId: 'quatro-meses', type: 'letter' }
+    ]
+  },
+  {
+    id: 'marco-carta-bethania-quarto-mes',
+    date: '26 / 11 / 2026',
+    isoDate: '2026-11-26',
+    icon: 'letter',
+    tag: 'Voz da Bethânia',
+    isLatest: false,
+    title: 'O Desafio do quarto mês',
+    description: 'Um capítulo sincero escrito pela Bethânia sobre os gestos simples da rotina, a responsabilidade afetiva e a escolha diária de ficar juntos, faça sol, chuva ou tempestade.',
+    actions: [
+      { label: 'Ler a carta da Bethânia ↗', href: '#carta-bethania-quarto-mes', letterId: 'carta-bethania-quarto-mes', type: 'letter' }
     ]
   },
   {

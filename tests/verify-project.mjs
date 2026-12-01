@@ -99,10 +99,11 @@ check('2. Seção 01 (A História), Capítulo Dinâmico 05 Meses e Especial 04.1
   assert.equal(simulatedSixMonths.number, '06');
 });
 
-check('3. Linha do Tempo possui os 12 marcos (12/06 a 07/12), rota /birthday/ e retrospectiva', () => {
-  assert.equal(TIMELINE_ITEMS.length, 12);
+check('3. Linha do Tempo possui os 13 marcos (12/06 a 07/12), rota /birthday/ e retrospectiva', () => {
+  assert.equal(TIMELINE_ITEMS.length, 13);
   assert.equal(TIMELINE_ITEMS[0].date, '12 / 06 / 2026');
-  assert.equal(TIMELINE_ITEMS[11].date, '07 / 12 / 2026');
+  assert.equal(TIMELINE_ITEMS[11].date, '26 / 11 / 2026');
+  assert.equal(TIMELINE_ITEMS[12].date, '07 / 12 / 2026');
   TIMELINE_ITEMS.forEach((item) => {
     assert.ok(TIMELINE_ICONS[item.icon], `Ícone ausente para ${item.icon}`);
   });
@@ -112,11 +113,12 @@ check('3. Linha do Tempo possui os 12 marcos (12/06 a 07/12), rota /birthday/ e 
   assert.ok(fiveMonthsItem?.actions.some((a) => a.type === 'retrospective'));
 });
 
-check('4. Acervo de Cartas possui todas as 9 cartas completas (incl. rascunho de 5 meses) e seleção dinâmica', () => {
-  assert.equal(LETTERS_DATA.length, 9);
+check('4. Acervo de Cartas possui todas as 10 cartas completas (incl. 5 meses e 26/11 da Bethânia)', () => {
+  assert.equal(LETTERS_DATA.length, 10);
   assert.equal(getLatestLetter().id, 'cinco-meses');
   const expectedIds = [
     'cinco-meses',
+    'carta-bethania-quarto-mes',
     'quatro-meses',
     'tres-meses',
     'carta-aniversario',
@@ -131,9 +133,14 @@ check('4. Acervo de Cartas possui todas as 9 cartas completas (incl. rascunho de
     expectedIds
   );
 
+  const momentIds = new Set(MOMENTS_DATA.map((m) => m.id));
   LETTERS_DATA.forEach((letter) => {
     assert.ok(letter.paragraphs.length >= 3, `Carta ${letter.id} tem poucos parágrafos`);
     assert.ok(SVG_ILLUSTRATIONS[letter.vignetteType], `Vinheta ausente: ${letter.vignetteType}`);
+    (letter.attachedMoments || []).forEach((entry) => {
+      const id = typeof entry === 'object' ? entry.id : entry;
+      assert.ok(momentIds.has(id), `Foto anexada #${id} inexistente na carta ${letter.id}`);
+    });
   });
 });
 
@@ -234,6 +241,7 @@ check('11. Todas as Views e Componentes (Mesa 5 Meses, Retrospectiva, Toast e 04
   const retroHtml = renderRetrospectiveShell(st);
   const toastHtml = renderToastRegion(st);
 
+  const lettersHtml = renderLettersSectionView(st);
   const blocks = [
     renderHeaderView(st),
     renderHeroView(),
@@ -241,7 +249,7 @@ check('11. Todas as Views e Componentes (Mesa 5 Meses, Retrospectiva, Toast e 04
     fiveMonthsHtml,
     renderStoryView(),
     timelineHtml,
-    renderLettersSectionView(st),
+    lettersHtml,
     galleryHtml,
     renderLightboxAndPlayerShell(st),
     retroHtml,
@@ -252,6 +260,10 @@ check('11. Todas as Views e Componentes (Mesa 5 Meses, Retrospectiva, Toast e 04
     assert.ok(typeof html === 'string' && html.length > 100, `Bloco ${idx} vazio`);
     assert.ok(!html.includes('undefined'), `Bloco ${idx} contém 'undefined'`);
   });
+
+  const bethaniaLetterHtml = renderLettersSectionView({ ...st, activeLetterId: 'carta-bethania-quarto-mes' });
+  assert.ok(bethaniaLetterHtml.includes('letter-polaroid-pair'), 'Polaroids anexadas à carta da Bethânia ausentes');
+  assert.ok(bethaniaLetterHtml.includes('momento-47') && bethaniaLetterHtml.includes('momento-48'), 'Fotos #47 e #48 ausentes na carta');
 
   assert.ok(milestonesHtml.includes('spotlight-banner is-birthday'), 'Card especial 04.10 ausente nos destaques');
   assert.ok(milestonesHtml.includes('data-open-retrospective'), 'Botão da retrospectiva ausente no destaque 05 meses');
