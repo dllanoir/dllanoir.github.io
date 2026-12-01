@@ -338,7 +338,7 @@ function setupSectionRevealsAndDrawings() {
 
 /**
  * Executa a abertura cinematográfica com o Símbolo Tríplice (Círculo + Rosa Branca + Ponto de Luz)
- * sobre fundo escuro antes de revelar o Hero com fade suave. Interrompível por clique ou Esc.
+ * sobre fundo escuro 100% opaco antes de revelar o Hero com fade suave. Interrompível por clique ou Esc.
  */
 function playIntroSplash(onRevealHero) {
   const splash = document.getElementById('intro-splash');
