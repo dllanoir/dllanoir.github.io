@@ -31,7 +31,7 @@ import { calculateRelationshipMetrics } from '../src/utils/date.js';
 import { escapeHtml, normalizeSearchText, estimateReadingTime } from '../src/utils/text.js';
 import { SVG_ILLUSTRATIONS, TIMELINE_ICONS, UI_ICONS } from '../src/utils/svg.js';
 
-import { appState } from '../src/ui/state.js';
+import { appState, AppState } from '../src/ui/state.js';
 import { renderHeaderView } from '../src/ui/views/header.view.js';
 import { renderHeroView } from '../src/ui/views/hero.view.js';
 import { renderMilestonesView } from '../src/ui/views/milestones.view.js';
@@ -238,7 +238,14 @@ check('10. Todas as Views e Componentes (incluindo Toast e Destaque 04.10) rende
   assert.ok(toastHtml.includes('id="editorial-toast"'), 'Componente de Toast ausente');
 });
 
-check('11. Store reativa (appState) gerencia temas, cartas, direção, sorteio, lightbox e toasts', () => {
+check('11. Store reativa (appState) sempre abre na carta mais recente e gerencia estado completo', () => {
+  // Garante que mesmo com carta antiga no localStorage, uma nova sessão sempre abre na mais recente
+  storageService._setMemoryRaw(STORAGE_KEYS.ACTIVE_LETTER, 'carta-aniversario');
+  storageService._setMemoryRaw(LEGACY_STORAGE_KEYS.ACTIVE_LETTER, 'carta-aniversario');
+  const freshState = new AppState();
+  assert.equal(freshState.getState().activeLetterId, getLatestLetter().id);
+  storageService._clearMemory();
+
   assert.equal(appState.getState().activeLetterId, getLatestLetter().id);
 
   const initialTheme = appState.getState().theme;

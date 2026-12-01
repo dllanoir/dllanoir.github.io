@@ -81,7 +81,6 @@ export function bindAlbumEvents() {
       const letterId = openLetterLink.getAttribute('data-open-letter');
       if (letterId && appState.selectLetter(letterId)) {
         event.preventDefault();
-        history.replaceState(null, '', `#${letterId}`);
         const dest =
           document.getElementById(letterId) ||
           document.getElementById('active-manuscript-sheet') ||
@@ -96,7 +95,6 @@ export function bindAlbumEvents() {
     if (selectLetterBtn) {
       const letterId = selectLetterBtn.getAttribute('data-select-letter');
       if (letterId && appState.selectLetter(letterId)) {
-        history.replaceState(null, '', `#${letterId}`);
         const sheet = document.getElementById('active-manuscript-sheet');
         if (sheet) {
           const rect = sheet.getBoundingClientRect();

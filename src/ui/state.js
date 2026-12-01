@@ -6,19 +6,15 @@ import { storageService } from '../services/storage.service.js';
 import { LETTERS_DATA, getLatestLetter } from '../domain/letters.data.js';
 import { MOMENTS_DATA, filterMoments, pickRandomMoment } from '../domain/moments.data.js';
 
-class AppState {
+export class AppState {
   constructor() {
     this.listeners = new Set();
-    const defaultLetterId = getLatestLetter().id;
-    const savedLetterId = storageService.getActiveLetterId(defaultLetterId);
-    const validLetter = LETTERS_DATA.some((l) => l.id === savedLetterId)
-      ? savedLetterId
-      : defaultLetterId;
+    const latestLetterId = getLatestLetter().id;
 
     this.state = {
       theme: storageService.getTheme(), // 'paper' | 'night'
       activeSection: 'inicio',
-      activeLetterId: validLetter,
+      activeLetterId: latestLetterId,
       lastLetterDirection: 'direct', // 'next' | 'prev' | 'direct'
       letterViewMode: storageService.getLetterViewMode(), // 'book' | 'accordion'
       galleryCategory: 'all',
@@ -74,7 +70,6 @@ class AppState {
       direction = nextIndex > prevIndex ? 'next' : 'prev';
     }
 
-    storageService.setActiveLetterId(letterId);
     this.setState(
       { activeLetterId: letterId, lastLetterDirection: direction },
       'letter'
