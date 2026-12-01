@@ -130,6 +130,32 @@ export const SVG_ILLUSTRATIONS = Object.freeze({
       <path d="M130 103V107M130 113V119M130 125V133M130 139V142" stroke-width="1.15" opacity=".75"/>
       <path d="M52 142H208" stroke-width="0.9" opacity=".4"/>
     </svg>
+  `,
+
+  /** Sol, chuva e escolha de ficar / Carta da Bethânia — O Desafio do quarto mês (26.11) */
+  chosenStay: `
+    <svg class="draw-svg illustration-svg vignette-wide" viewBox="0 0 220 132" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <!-- Estrela guia acima da flor -->
+      <path class="draw-path" d="M110 10V22M104 16H116" stroke-width="1.2" opacity=".82"/>
+
+      <!-- Nuvem suave e chuva à esquerda (tempestade) -->
+      <path class="draw-path" d="M40 58C40 50 48 45 56 47C60 40 72 40 76 48C83 48 88 53 87 60C87 65 82 68 76 68H48C43 68 40 64 40 58Z" stroke-width="1.45" opacity=".82"/>
+      <path class="draw-path" d="M50 75L46 84M62 77L58 86M74 75L70 84" stroke-width="1.15" opacity=".55"/>
+
+      <!-- Rosa-coração central (a escolha de ficar e não soltar a mão) -->
+      <path class="draw-path" d="M110 98C110 84 110 72 110 58" stroke-width="1.5"/>
+      <path class="draw-path" d="M110 84C98 82 91 75 90 68C101 68 108 74 110 84Z" stroke-width="1.35" opacity=".88"/>
+      <path class="draw-path" d="M110 77C122 75 129 68 130 61C119 61 112 67 110 77Z" stroke-width="1.35" opacity=".88"/>
+      <path class="draw-path" d="M110 58C95 51 91 37 99 30C104 26 108 29 110 33C112 29 116 26 121 30C129 37 125 51 110 58Z" stroke-width="1.55"/>
+      <path class="draw-path" d="M104 42C107 37 113 37 116 42C116 47 110 50 107 47" stroke-width="1.15" opacity=".78"/>
+
+      <!-- Sol sereno à direita -->
+      <circle class="draw-path" cx="162" cy="54" r="14" stroke-width="1.45"/>
+      <path class="draw-path" d="M162 28V34M162 74V80M182 54H188M136 54H142M176 40L180 36M148 68L144 72M176 68L180 72M148 40L144 36" stroke-width="1.15" opacity=".68"/>
+
+      <!-- Arco do caminho comum abaixo -->
+      <path class="draw-path" d="M34 108Q110 88 186 108" stroke-width="1.35" opacity=".55"/>
+    </svg>
   `
 });
 

@@ -2,12 +2,15 @@
  * View da Seção 03 — Sala de Leitura das Cartas ("Palavras que ficam")
  * Suporta dois modos sincronizados:
  * 1. Modo Livro Editorial (Estante de cartas + Folha de manuscrito ativa com navegação entre capítulos)
- * 2. Modo Álbum Completo (Todas as 7 cartas em acordeões independentes)
+ * 2. Modo Álbum Completo (Todas as cartas em acordeões independentes)
  */
 
 import { LETTERS_SECTION_META, LETTERS_DATA } from '../../domain/letters.data.js';
+import { MOMENTS_DATA } from '../../domain/moments.data.js';
 import { SVG_ILLUSTRATIONS, UI_ICONS } from '../../utils/svg.js';
 import { escapeHtml, estimateReadingTime } from '../../utils/text.js';
+
+const MOMENTS_BY_ID = new Map(MOMENTS_DATA.map((moment) => [moment.id, moment]));
 
 function renderLetterParagraphs(paragraphs = []) {
   return paragraphs
@@ -29,6 +32,51 @@ function renderLetterVignette(letter) {
     <div class="letter-vignette" aria-hidden="true">
       ${illustration}
       <p class="vignette-quote">${letter.vignetteQuoteHtml}</p>
+    </div>
+  `;
+}
+
+function renderAttachedPolaroids(letter) {
+  if (!Array.isArray(letter.attachedMoments) || letter.attachedMoments.length === 0) return '';
+
+  const cards = letter.attachedMoments
+    .map((entry) => {
+      const id = typeof entry === 'object' ? entry.id : entry;
+      const objectPosition = typeof entry === 'object' && entry.objectPosition ? entry.objectPosition : '50% 50%';
+      const moment = MOMENTS_BY_ID.get(id);
+      if (!moment) return '';
+
+      return `
+        <figure
+          class="polaroid letter-polaroid"
+          data-moment-id="${moment.id}"
+          tabindex="0"
+          role="button"
+          aria-label="Ampliar foto da carta: ${escapeHtml(moment.caption)}"
+        >
+          <div class="polaroid-img-wrap">
+            <img
+              src="${escapeHtml(moment.thumb480)}"
+              srcset="${escapeHtml(moment.thumb480)} 480w, ${escapeHtml(moment.medium960)} 960w"
+              sizes="(max-width: 650px) 44vw, 280px"
+              style="object-position: ${escapeHtml(objectPosition)};"
+              alt="${escapeHtml(moment.alt)}"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+          <figcaption class="letter-polaroid-caption">${escapeHtml(moment.caption)}</figcaption>
+        </figure>
+      `;
+    })
+    .filter(Boolean)
+    .join('\n');
+
+  if (!cards) return '';
+
+  return `
+    <div class="letter-polaroid-pair" aria-label="Registros anexados à carta">
+      ${cards}
     </div>
   `;
 }
@@ -110,6 +158,7 @@ export function renderBookReadingRoom(state) {
 
         <div class="story-content">
           ${renderLetterParagraphs(activeLetter.paragraphs)}
+          ${renderAttachedPolaroids(activeLetter)}
           <p class="letter-signature">${escapeHtml(activeLetter.author)}</p>
           ${renderInviteBanner(activeLetter)}
         </div>
@@ -171,6 +220,7 @@ export function renderAccordionLettersList(state) {
               <div class="story-content">
                 ${renderLetterVignette(letter)}
                 ${renderLetterParagraphs(letter.paragraphs)}
+                ${renderAttachedPolaroids(letter)}
                 <p class="letter-signature">${escapeHtml(letter.author)}</p>
                 ${renderInviteBanner(letter)}
               </div>

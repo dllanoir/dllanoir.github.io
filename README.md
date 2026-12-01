@@ -38,7 +38,7 @@ Livro-arte interativo, memorial afetivo e experiência cinematográfica de **Dio
 │   └── assets/                   # 53 fotos (480w WebP, 960w WebP, JPG), logo e trilha.mp3
 ├── src/
 │   ├── config/                   # Constantes de domínio, THEME_COLORS e configuração (v3.0.0)
-│   ├── domain/                   # Dados puros (capítulos dinâmicos, linha do tempo, 8 cartas, 53 fotos)
+│   ├── domain/                   # Dados puros (capítulos dinâmicos, linha do tempo, 9 cartas, 53 fotos)
 │   ├── services/                 # motion.service (GSAP/Lenis), transition.service, audio e storage v2->v3
 │   ├── styles/                   # Design Tokens, Reset mobile-native, Layout, Componentes e Animações
 │   ├── ui/

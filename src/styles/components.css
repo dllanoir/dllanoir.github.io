@@ -886,6 +886,11 @@
   color: var(--gold);
 }
 
+.manuscript-sheet.is-bethania .letter-vignette svg.vignette-wide,
+details.letter.bethania-letter .letter-vignette svg.vignette-wide {
+  color: var(--olive);
+}
+
 .vignette-quote {
   font: italic 15.5px/1.45 var(--serif) !important;
   color: var(--muted);
@@ -902,6 +907,52 @@
   font: italic 24px var(--serif);
   color: var(--ink);
   margin-bottom: 20px;
+}
+
+.letter-polaroid-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 560px;
+  margin: 34px auto 14px;
+  padding: 6px 4px 12px;
+  align-items: start;
+}
+
+.letter-polaroid {
+  padding: 9px 9px 14px;
+  border-radius: 3px;
+  box-shadow: var(--shadow-md);
+}
+
+.letter-polaroid .polaroid-img-wrap {
+  aspect-ratio: 4 / 3;
+}
+
+.letter-polaroid:nth-child(1) {
+  transform: rotate(-2deg);
+}
+
+.letter-polaroid:nth-child(2) {
+  transform: rotate(1.8deg) translateY(10px);
+}
+
+.letter-polaroid-caption {
+  font: italic 13px/1.35 var(--serif);
+  color: var(--polaroid-ink);
+  text-align: center;
+  padding: 10px 4px 2px;
+  opacity: 0.9;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .letter-polaroid:nth-child(1):hover {
+    transform: translateY(-6px) rotate(-0.8deg);
+  }
+
+  .letter-polaroid:nth-child(2):hover {
+    transform: translateY(4px) rotate(0.6deg);
+  }
 }
 
 .letter-signature {
@@ -1776,6 +1827,28 @@ details.letter[open] .letter-action span {
   .polaroid p {
     font-size: 13px;
     padding-top: 10px;
+  }
+
+  .letter-polaroid-pair {
+    gap: 12px;
+    margin: 26px auto 10px;
+  }
+
+  .letter-polaroid {
+    padding: 6px 6px 10px;
+  }
+
+  .letter-polaroid:nth-child(1) {
+    transform: rotate(-1.4deg);
+  }
+
+  .letter-polaroid:nth-child(2) {
+    transform: rotate(1.2deg) translateY(6px);
+  }
+
+  .letter-polaroid-caption {
+    font-size: 11.5px;
+    padding-top: 8px;
   }
 
   .lightbox-nav-arrow {
