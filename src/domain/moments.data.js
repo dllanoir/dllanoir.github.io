@@ -1,6 +1,6 @@
 /**
  * Dados de Domínio — Galeria de Momentos ("04 / O que a gente guarda — Pequenos instantes. Nosso mundo inteiro.")
- * Todas as 32 fotografias com legendas originais, textos alt e categorias afetivas.
+ * Todas as 53 fotografias com legendas originais, textos alt e categorias afetivas.
  */
 
 import { normalizeSearchText } from '../utils/text.js';
@@ -209,6 +209,126 @@ const RAW_MOMENTS = [
     caption: 'Sorriso de capacete e o coração leve na noite',
     alt: 'Diogo de capacete vermelho sorrindo à noite em cima da moto',
     categories: ['sorrisos', 'sol-rotina']
+  },
+  {
+    id: 34,
+    caption: 'Um sorriso largo no espelho e o abraço mais leve',
+    alt: 'Selfie no espelho com Bethânia abraçando Diogo por trás enquanto ele sorri largo',
+    categories: ['nos-dois', 'sorrisos']
+  },
+  {
+    id: 35,
+    caption: 'No balanço da Raiz, guardando mais uma noite bonita',
+    alt: 'Bethânia sentada em um balanço de madeira sob a placa Raiz e Diogo sorrindo logo atrás',
+    categories: ['nos-dois', 'sorrisos']
+  },
+  {
+    id: 36,
+    caption: 'Preguiça boa no sofá, sem pressa para o dia passar',
+    alt: 'Bethânia e Diogo descansando juntinhos no sofá sob a janela de vitral',
+    categories: ['nos-dois', 'sol-rotina']
+  },
+  {
+    id: 37,
+    caption: 'Até a ida ao mercado vira passeio quando é com você',
+    alt: 'Selfie no espelho do mercado com Bethânia e Diogo sorrindo durante as compras',
+    categories: ['nos-dois', 'sol-rotina']
+  },
+  {
+    id: 38,
+    caption: 'Macarrão de camarão no fogão e cheiro de casa feliz',
+    alt: 'Frigideira sobre o fogão com macarrão cremoso de camarão e cheiro-verde',
+    categories: ['sol-rotina']
+  },
+  {
+    id: 39,
+    caption: 'Um pedacinho da minha infância guardado nas suas mãos',
+    alt: 'Mão de Bethânia segurando uma pequena foto antiga de infância de Diogo',
+    categories: ['familia-pets', 'sorrisos']
+  },
+  {
+    id: 40,
+    caption: 'Tábua caprichada, vinho e uma noite inteira nossa',
+    alt: 'Tábua de frios com queijos, uvas, azeitonas e salame ao lado de vinho sobre mesa floral',
+    categories: ['sol-rotina', 'nos-dois']
+  },
+  {
+    id: 41,
+    caption: 'A gente nunca perde a chance de fazer careta junto',
+    alt: 'Bethânia e Diogo fazendo caretas divertidas frente a frente em um restaurante',
+    categories: ['nos-dois', 'sorrisos']
+  },
+  {
+    id: 42,
+    caption: 'Biquinho dela, sorriso dele e a melhor mesa da noite',
+    alt: 'Selfie em restaurante com Bethânia mandando beijinho e Diogo sorrindo ao lado',
+    categories: ['nos-dois', 'sorrisos']
+  },
+  {
+    id: 43,
+    caption: 'Em volta da mesa celebrando mais um ciclo em família',
+    alt: 'Selfie à mesa com Diogo, Bethânia e familiar celebrando aniversário com bolo',
+    categories: ['familia-pets', 'sorrisos']
+  },
+  {
+    id: 44,
+    caption: 'Céu azul aberto, brisa leve e a sua companhia',
+    alt: 'Selfie sob céu azul com nuvens de Bethânia fazendo biquinho e Diogo bebendo ao lado',
+    categories: ['nos-dois', 'sol-rotina']
+  },
+  {
+    id: 45,
+    caption: 'Pizza caseira com manjericão feita a quatro mãos',
+    alt: 'Mãos segurando fatias de pizza caseira com tomate amarelo e folhas de manjericão fresco',
+    categories: ['sol-rotina']
+  },
+  {
+    id: 46,
+    caption: 'Cuidando das nossas plantinhas sob o sol do quintal',
+    alt: 'Diogo borrifando água e cuidando das plantas no quintal ensolarado',
+    categories: ['sol-rotina', 'familia-pets']
+  },
+  {
+    id: 47,
+    caption: 'Embaixo do cobertor na rede, no cantinho mais quentinho',
+    alt: 'Bethânia e Diogo aconchegados sob um cobertor xadrez na rede à noite',
+    categories: ['nos-dois', 'sorrisos']
+  },
+  {
+    id: 48,
+    caption: 'Beijo demorado no rosto e um sorriso que ilumina tudo',
+    alt: 'Diogo dando um beijo carinhoso no rosto de Bethânia enquanto ela sorri para a câmera',
+    categories: ['nos-dois', 'sorrisos']
+  },
+  {
+    id: 49,
+    caption: 'Escolhendo o jantar entre uma taça de vinho e outra',
+    alt: 'Diogo lendo o cardápio em um restaurante japonês à noite com vinho e guioza à mesa',
+    categories: ['sol-rotina']
+  },
+  {
+    id: 50,
+    caption: 'Um beijo de filme debaixo das palmeiras à beira-mar',
+    alt: 'Bethânia e Diogo trocando um beijo romântico em pé junto às palmeiras perto da praia',
+    categories: ['nos-dois', 'sol-rotina']
+  },
+  {
+    id: 51,
+    caption: 'Trilha verde, cheiro de mar e a paz de caminhar junto',
+    alt: 'Bethânia e Diogo abraçados e sorrindo em uma trilha cercada de árvores com o mar ao fundo',
+    categories: ['nos-dois', 'sol-rotina']
+  },
+  {
+    id: 52,
+    caption: 'Clima de Natal no ar e aquele bom humor de sempre',
+    alt: 'Diogo sorrindo ao lado de um urso gigante e árvores de Natal decoradas no shopping',
+    categories: ['sorrisos', 'sol-rotina']
+  },
+  {
+    id: 53,
+    caption: 'Sobre as pedras, com o mar inteiro de testemunha',
+    alt: 'Diogo e Bethânia trocando um beijo sobre as pedras à beira do mar com ondas ao fundo',
+    categories: ['nos-dois', 'sol-rotina']
   }
 ];
 
