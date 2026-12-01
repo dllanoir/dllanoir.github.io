@@ -11,11 +11,33 @@ export const LETTERS_SECTION_META = Object.freeze({
 
 export const LETTERS_DATA = Object.freeze([
   {
+    id: 'cinco-meses',
+    indexLabel: '05',
+    dateLabel: '07 DE DEZEMBRO DE 2026',
+    badge: 'CARTA MAIS RECENTE · RASCUNHO',
+    isLatest: true,
+    voice: 'diogo',
+    author: 'Diogo Leonardo',
+    recipient: 'Para Bethânia',
+    title: 'Cinco meses de nós',
+    subtitle: '“Cinco constelações desenhadas no mesmo céu: fechando o ano com a certeza tranquila de escolher você.”',
+    vignetteType: 'fiveMonthsConstellation',
+    vignetteQuoteHtml: '07 de dezembro · Cinco meses de nós<br><em>fechando o ano sob a mesma luz que começou com uma rosa branca.</em>',
+    paragraphs: [
+      { type: 'greeting', html: 'Meu amor,' },
+      { type: 'normal', html: 'Dezembro chegou e, com ele, os nossos cinco meses. Olhando para trás, parece quase impossível que tanto afeto, tanta conversa boa e tanta paz tenham cabido entre aquela primeira rosa branca em junho e o dia de hoje.' },
+      { type: 'normal', html: 'Cada mês até aqui deixou um desenho próprio na minha memória: o começo leve que virou abrigo, a chuva que ensinou cuidado, o pôr do sol e o seu aniversário que transformaram o comum em festa, e a parceria sincera que a gente construiu na rotina.' },
+      { type: 'highlight', html: 'Chegar ao último mês do ano segurando a sua mão é a prova mais bonita de que o melhor presente da vida não faz barulho — ele mora no jeito calmo como você transforma os meus dias.' },
+      { type: 'normal', html: 'Que este quinto capítulo seja apenas mais uma estrela ligada à constelação que estamos desenhando juntos. Obrigado por caminhar comigo com tanta verdade, leveza e carinho.' },
+      { type: 'normal', html: 'Feliz cinco meses, meu amor. Que o próximo ano inteiro continue tendo a nossa cara. Eu amo você.' }
+    ]
+  },
+  {
     id: 'quatro-meses',
     indexLabel: '04',
     dateLabel: '07 DE NOVEMBRO DE 2026',
-    badge: 'CARTA MAIS RECENTE',
-    isLatest: true,
+    badge: 'QUARTO MÊS',
+    isLatest: false,
     voice: 'diogo',
     author: 'Diogo Leonardo',
     recipient: 'Para Bethânia',

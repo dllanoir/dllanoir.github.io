@@ -143,12 +143,26 @@ export const TIMELINE_ITEMS = Object.freeze([
     date: '07 / 11 / 2026',
     isoDate: '2026-11-07',
     icon: 'helmet',
-    tag: '4º Mês · Mais Recente',
-    isLatest: true,
+    tag: '4º Mês',
+    isLatest: false,
     title: 'Quatro meses: minha parceira de vida',
     description: 'A conquista do seu estágio, nossas quatro plantinhas, os fins de semana juntos, as entregas de moto lado a lado e a certeza de caminhar com você na alegria e na tristeza.',
     actions: [
       { label: 'Ler a carta de quatro meses ↗', href: '#quatro-meses', letterId: 'quatro-meses', type: 'letter' }
+    ]
+  },
+  {
+    id: 'marco-cinco-meses',
+    date: '07 / 12 / 2026',
+    isoDate: '2026-12-07',
+    icon: 'constellation',
+    tag: '5º Mês · Mais Recente',
+    isLatest: true,
+    title: 'Cinco meses: cinco constelações',
+    description: 'Fechando o ano juntos com cinco capítulos entrelaçados em luz, fotografia e calma — celebrando o caminho que construímos de julho até dezembro.',
+    actions: [
+      { label: 'Ler a carta de cinco meses ↗', href: '#cinco-meses', letterId: 'cinco-meses', type: 'letter' },
+      { label: 'Assistir retrospectiva (15s) ↗', href: '#cinco-meses-galeria', type: 'retrospective' }
     ]
   }
 ]);

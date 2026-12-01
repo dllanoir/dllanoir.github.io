@@ -19,7 +19,7 @@ export const KEY_DATES = Object.freeze({
   firstMessage: { year: 2026, month: 6, day: 30, label: '30 de junho de 2026', title: 'Primeira mensagem' },
   relationshipStart: { year: 2026, month: 7, day: 7, label: '7 de julho de 2026', title: 'Pedido de namoro' },
   bethaniaBirthday: { month: 10, day: 4, label: '4 de outubro', title: 'Aniversário da Bethânia' },
-  latestMilestone: { year: 2026, month: 11, day: 7, label: '7 de novembro de 2026', title: 'Quatro meses de nós' }
+  latestMilestone: { year: 2026, month: 12, day: 7, label: '7 de dezembro de 2026', title: 'Cinco meses de nós' }
 });
 
 export const SOUNDTRACK = Object.freeze({
@@ -48,7 +48,7 @@ export const THEME_COLORS = Object.freeze({
 export const STORAGE_KEYS = Object.freeze({
   THEME: 'db_universo_theme_v3',
   FAVORITES: 'db_universo_favorites_v3',
-  ACTIVE_LETTER: 'db_universo_active_letter_v3',
+  ACTIVE_LETTER: 'db_universo_active_letter_05m_v3',
   LETTER_VIEW_MODE: 'db_universo_letter_mode_v3'
 });
 

@@ -30,6 +30,114 @@
   }
 }
 
+/* Abertura Cinematográfica — Símbolo Tríplice sobre fundo escuro 100% opaco */
+html.is-intro-active,
+html.is-intro-active body {
+  overflow: hidden;
+  background-color: #080d0b;
+}
+
+html.is-intro-active #app {
+  visibility: hidden;
+}
+
+html.is-intro-skipped .intro-splash,
+.intro-splash.is-done {
+  display: none !important;
+}
+
+.intro-splash {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 999;
+  background-color: #080d0b;
+  background-image: radial-gradient(circle at 50% 44%, #15241e 0%, #0c1310 58%, #080d0b 100%);
+  color: #f3f0e4;
+  display: grid;
+  place-items: center;
+  padding: env(safe-area-inset-top, 0px) 24px env(safe-area-inset-bottom, 0px);
+  opacity: 1;
+  cursor: pointer;
+}
+
+.intro-ambient {
+  position: absolute;
+  width: min(56vw, 440px);
+  height: min(56vw, 440px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(207, 169, 118, 0.14) 0%, rgba(104, 122, 97, 0.06) 46%, transparent 72%);
+  pointer-events: none;
+}
+
+.intro-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.intro-emblem {
+  width: min(220px, 54vw);
+  height: auto;
+  overflow: visible;
+}
+
+html.is-intro-active .intro-emblem {
+  opacity: 0;
+}
+
+.intro-light-halo,
+.intro-light-core,
+.intro-light-ray {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+
+.intro-whisper {
+  font: 400 22px/1 var(--serif);
+  letter-spacing: 0.08em;
+  color: #e4decb;
+  opacity: 0;
+}
+
+.intro-whisper em {
+  color: #cfa976;
+  font-style: italic;
+}
+
+.intro-skip-btn {
+  position: absolute;
+  right: calc(22px + env(safe-area-inset-right, 0px));
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  z-index: 3;
+  border: 1px solid rgba(243, 240, 228, 0.2);
+  background: rgba(12, 19, 16, 0.5);
+  color: rgba(243, 240, 228, 0.65);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font: 500 10.5px/1.2 var(--sans);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  transition: transform 140ms var(--ease-out), border-color 180ms ease, color 180ms ease;
+}
+
+.intro-skip-btn:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .intro-skip-btn:hover {
+    border-color: #cfa976;
+    color: #f3f0e4;
+  }
+}
+
 /* Camada sutil de papel algodão / granulação cinematográfica */
 .editorial-grain {
   position: fixed;
@@ -150,10 +258,15 @@
     opacity: 1;
     transform: none;
   }
+  .constellation-photo-mask {
+    clip-path: none !important;
+  }
+  .intro-splash,
   .route-curtain {
     display: none !important;
   }
-  .timeline-progress-line {
+  .timeline-progress-line,
+  .constellation-rail-fill {
     transform: scaleY(1) !important;
   }
 }

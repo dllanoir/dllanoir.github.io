@@ -13,6 +13,14 @@ import {
   prepareLetterVignette,
   refreshScrollTriggers
 } from './motion.controller.js';
+import {
+  openRetrospective,
+  closeRetrospective,
+  stepRetrospective,
+  jumpRetrospective,
+  toggleRetrospectivePause,
+  isRetrospectiveOpen
+} from '../components/retrospective.component.js';
 
 export function handleHashNavigation() {
   const hashId = window.location.hash.slice(1);
@@ -163,9 +171,54 @@ export function bindAlbumEvents() {
       return;
     }
 
-    // 11. Abrir foto do Hero ou da Galeria no Lightbox
+    // 10.5. Retrospectiva dos 5 Meses (15s sem vídeo)
+    if (target.closest('[data-open-retrospective]')) {
+      event.preventDefault();
+      openRetrospective(0);
+      return;
+    }
+
+    if (target.closest('#retro-close-btn')) {
+      closeRetrospective();
+      return;
+    }
+
+    if (target.closest('#retro-prev-btn')) {
+      stepRetrospective(-1);
+      return;
+    }
+
+    if (target.closest('#retro-next-btn')) {
+      stepRetrospective(1);
+      return;
+    }
+
+    if (target.closest('#retro-pause-btn')) {
+      toggleRetrospectivePause();
+      return;
+    }
+
+    if (target.closest('#retro-replay-btn')) {
+      jumpRetrospective(0);
+      return;
+    }
+
+    const retroJump = target.closest('[data-retro-jump]');
+    if (retroJump) {
+      jumpRetrospective(Number(retroJump.getAttribute('data-retro-jump')));
+      return;
+    }
+
+    // 11. Abrir foto do Hero, Mesa dos 5 Meses ou da Galeria no Lightbox
     if (target.closest('#hero-polaroid')) {
       appState.openLightbox(1, false);
+      return;
+    }
+
+    const constellationCard = target.closest('.constellation-polaroid[data-moment-id]');
+    if (constellationCard) {
+      const id = Number(constellationCard.getAttribute('data-moment-id'));
+      appState.openLightbox(id, false);
       return;
     }
 
@@ -241,8 +294,25 @@ export function bindAlbumEvents() {
     }
   });
 
-  // Teclado para acessibilidade nos cards Polaroid e navegação instantânea no Lightbox
+  // Teclado para acessibilidade nos cards Polaroid, Retrospectiva e navegação no Lightbox
   document.addEventListener('keydown', (event) => {
+    if (isRetrospectiveOpen()) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeRetrospective();
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        stepRetrospective(1);
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        stepRetrospective(-1);
+      } else if (event.key === ' ') {
+        event.preventDefault();
+        toggleRetrospectivePause();
+      }
+      return;
+    }
+
     const state = appState.getState();
 
     if (state.lightboxMomentId) {
@@ -267,7 +337,10 @@ export function bindAlbumEvents() {
       if (activeEl.id === 'hero-polaroid') {
         event.preventDefault();
         appState.openLightbox(1, false);
-      } else if (activeEl.matches('.polaroid[data-moment-id]')) {
+      } else if (
+        activeEl.matches('.polaroid[data-moment-id]') ||
+        activeEl.matches('.constellation-polaroid[data-moment-id]')
+      ) {
         event.preventDefault();
         const id = Number(activeEl.getAttribute('data-moment-id'));
         appState.openLightbox(id, false);
@@ -275,13 +348,14 @@ export function bindAlbumEvents() {
     }
   });
 
-  // Suporte a gesto de Swipe no Lightbox em celulares (com detecção de velocidade)
+  // Suporte a gesto de Swipe no Lightbox e na Retrospectiva em celulares
   let touchStartX = 0;
   let touchStartTime = 0;
   document.addEventListener(
     'touchstart',
     (e) => {
-      if (!appState.getState().lightboxMomentId || e.changedTouches.length !== 1) return;
+      const activeOverlay = Boolean(appState.getState().lightboxMomentId) || isRetrospectiveOpen();
+      if (!activeOverlay || e.changedTouches.length !== 1) return;
       touchStartX = e.changedTouches[0].screenX;
       touchStartTime = Date.now();
     },
@@ -291,13 +365,20 @@ export function bindAlbumEvents() {
   document.addEventListener(
     'touchend',
     (e) => {
-      if (!appState.getState().lightboxMomentId || e.changedTouches.length !== 1) return;
+      const retroActive = isRetrospectiveOpen();
+      const lbActive = Boolean(appState.getState().lightboxMomentId);
+      if ((!retroActive && !lbActive) || e.changedTouches.length !== 1) return;
       const deltaX = e.changedTouches[0].screenX - touchStartX;
       const elapsed = Math.max(1, Date.now() - touchStartTime);
       const velocity = Math.abs(deltaX) / elapsed;
 
       if (Math.abs(deltaX) > 48 || (Math.abs(deltaX) > 22 && velocity > 0.25)) {
-        appState.stepLightbox(deltaX < 0 ? 1 : -1);
+        const dir = deltaX < 0 ? 1 : -1;
+        if (retroActive) {
+          stepRetrospective(dir);
+        } else {
+          appState.stepLightbox(dir);
+        }
       }
     },
     { passive: true }

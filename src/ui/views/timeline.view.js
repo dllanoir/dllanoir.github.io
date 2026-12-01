@@ -33,6 +33,9 @@ export function renderTimelineView() {
                 if (act.type === 'external-route') {
                   return `<a class="text-link" href="${escapeHtml(act.href)}" data-curtain-nav="night">${escapeHtml(act.label)}</a>`;
                 }
+                if (act.type === 'retrospective') {
+                  return `<button type="button" class="text-link text-link-btn" data-open-retrospective>${escapeHtml(act.label)}</button>`;
+                }
                 return `<a class="text-link" href="${escapeHtml(act.href)}">${escapeHtml(act.label)}</a>`;
               })
               .join('')}

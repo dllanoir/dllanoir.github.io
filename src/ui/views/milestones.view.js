@@ -30,6 +30,19 @@ function renderChapterSpotlightCard(chapter) {
           >
             ${escapeHtml(chapter.ctaLabel)} <span aria-hidden="true">↓</span>
           </a>
+          ${
+            chapter.retrospectiveLabel
+              ? `
+                <button
+                  type="button"
+                  class="text-link spotlight-retro-trigger"
+                  data-open-retrospective
+                >
+                  ${escapeHtml(chapter.retrospectiveLabel)} <span aria-hidden="true">▸</span>
+                </button>
+              `
+              : ''
+          }
         </div>
       </div>
       <div class="spotlight-art" aria-hidden="true">

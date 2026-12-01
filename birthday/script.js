@@ -325,6 +325,9 @@ function bindBasicUI() {
     const href = curtainLink.getAttribute('href');
     if (href) {
       event.preventDefault();
+      try {
+        sessionStorage.setItem('db_skip_intro_once', '1');
+      } catch (_) {}
       const tone = curtainLink.getAttribute('data-curtain-nav') === 'night' ? 'night' : 'paper';
       navigateWithCurtain(href, { tone });
     }

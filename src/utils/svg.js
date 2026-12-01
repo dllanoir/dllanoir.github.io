@@ -13,19 +13,19 @@ export const SVG_ILLUSTRATIONS = Object.freeze({
     </svg>
   `,
 
-  /** Símbolo tríplice (Rosa + Ponto de Luz + Círculo) do Aniversário 04.10 */
+  /** Símbolo tríplice (Círculo + Rosa Branca + Ponto de Luz) do Aniversário 04.10 — 100% animável em SVG */
   symbolStack: `
-    <div class="symbol-stack" aria-hidden="true">
-      <div class="final-rose">
-        <svg class="draw-svg" viewBox="0 0 160 220" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-          <path class="draw-path" stroke-width="1.4" d="M81 93c-3 37 12 77-1 108M80 142c-26-2-39-17-42-34 25 0 39 12 42 34Zm4-30c22-5 32-18 33-32-22 3-31 15-33 32Z"/>
-          <path class="draw-path" stroke-width="1.4" d="M80 95C53 86 41 59 53 38c7-12 20-16 30-10 10-13 29-11 37 2 20 4 28 25 14 41-11 19-29 28-54 24Z"/>
-          <path class="draw-path" stroke-width="1.1" d="M80 95C61 67 62 45 78 31m2 64c25-19 40-40 31-61M63 43c18-5 40 10 43 26M55 59c12-4 27 0 35 13m-7-22c12-7 23-5 32 0"/>
-        </svg>
-      </div>
-      <div class="final-light"></div>
-      <div class="final-circle"></div>
-    </div>
+    <svg class="draw-svg symbol-stack-svg" viewBox="0 0 220 240" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle class="draw-path" cx="112" cy="148" r="52" transform="rotate(-90 112 148)" stroke-width="1.45" opacity=".52"/>
+      <g transform="translate(22, 14)">
+        <path class="draw-path" stroke-width="1.5" d="M81 93c-3 37 12 77-1 108M80 142c-26-2-39-17-42-34 25 0 39 12 42 34Zm4-30c22-5 32-18 33-32-22 3-31 15-33 32Z"/>
+        <path class="draw-path" stroke-width="1.5" d="M80 95C53 86 41 59 53 38c7-12 20-16 30-10 10-13 29-11 37 2 20 4 28 25 14 41-11 19-29 28-54 24Z"/>
+        <path class="draw-path" stroke-width="1.15" opacity=".88" d="M80 95C61 67 62 45 78 31m2 64c25-19 40-40 31-61M63 43c18-5 40 10 43 26M55 59c12-4 27 0 35 13m-7-22c12-7 23-5 32 0"/>
+      </g>
+      <path class="draw-path" d="M168 43V77M151 60H185" stroke="#eadfbe" stroke-width="1.15" opacity=".78"/>
+      <path class="draw-path" d="M159 51L177 69M177 51L159 69" stroke="#e2cb9f" stroke-width="0.9" opacity=".48"/>
+      <circle class="draw-path" cx="168" cy="60" r="4" fill="#eadfbe" stroke="#eadfbe" stroke-width="1"/>
+    </svg>
   `,
 
   /** Pôr do sol na Lagoa (Três Meses — 07.10) */
@@ -130,6 +130,45 @@ export const SVG_ILLUSTRATIONS = Object.freeze({
       <path d="M130 103V107M130 113V119M130 125V133M130 139V142" stroke-width="1.15" opacity=".75"/>
       <path d="M52 142H208" stroke-width="0.9" opacity=".4"/>
     </svg>
+  `,
+
+  /** Cinco Constelações / Cinco Meses de Luz (07.12 — Arco de dezembro, 5 estrelas ligadas e broto de 5 folhas) */
+  fiveMonthsConstellation: `
+    <svg class="draw-svg illustration-svg vignette-wide" viewBox="0 0 260 170" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <!-- Arco celeste de dezembro abraçando a constelação -->
+      <path class="draw-path" d="M44 108C58 44 108 18 164 26C198 31 224 54 234 86" stroke-width="1.15" opacity=".46"/>
+      <path class="draw-path" d="M208 26A18 18 0 1 0 226 48A14 14 0 1 1 208 26Z" stroke-width="1.35" opacity=".88"/>
+
+      <!-- Linha dourada conectando os 5 meses -->
+      <path class="draw-path" d="M36 96L82 64L130 82L178 46L222 72" stroke-width="1.3" opacity=".84"/>
+
+      <!-- 5 Estrelas (1 para cada mês: 01 a 05) -->
+      <path class="draw-path" d="M36 89V103M29 96H43" stroke-width="1.25" opacity=".85"/>
+      <circle cx="36" cy="96" r="2.6" fill="currentColor" stroke="none"/>
+
+      <path class="draw-path" d="M82 56V72M74 64H90" stroke-width="1.3" opacity=".88"/>
+      <circle cx="82" cy="64" r="2.8" fill="currentColor" stroke="none"/>
+
+      <path class="draw-path" d="M130 74V90M122 82H138" stroke-width="1.3" opacity=".9"/>
+      <circle cx="130" cy="82" r="3" fill="currentColor" stroke="none"/>
+
+      <path class="draw-path" d="M178 38V54M170 46H186" stroke-width="1.35" opacity=".92"/>
+      <circle cx="178" cy="46" r="3.1" fill="currentColor" stroke="none"/>
+
+      <!-- 5ª Estrela em destaque (Dezembro / 05 Meses) -->
+      <path class="draw-path" d="M222 61V83M211 72H233" stroke-width="1.5"/>
+      <path class="draw-path" d="M215 65L229 79M229 65L215 79" stroke-width="0.95" opacity=".62"/>
+      <circle cx="222" cy="72" r="3.8" fill="currentColor" stroke="none"/>
+
+      <!-- Broto botânico de 5 folhas na base (ecoando a rosa branca e as plantinhas) -->
+      <path class="draw-path" d="M130 156C130 136 130 120 130 108" stroke-width="1.35" opacity=".85"/>
+      <path class="draw-path" d="M130 144C116 142 108 134 107 125C118 126 126 133 130 144Z" stroke-width="1.2" opacity=".78"/>
+      <path class="draw-path" d="M130 140C144 138 152 130 153 121C142 122 134 129 130 140Z" stroke-width="1.2" opacity=".78"/>
+      <path class="draw-path" d="M130 128C118 125 113 118 114 110C123 113 128 119 130 128Z" stroke-width="1.15" opacity=".82"/>
+      <path class="draw-path" d="M130 124C142 121 147 114 146 106C137 109 132 115 130 124Z" stroke-width="1.15" opacity=".82"/>
+      <path class="draw-path" d="M130 112C125 104 126 98 130 94C134 98 135 104 130 112Z" stroke-width="1.2" opacity=".9"/>
+      <path d="M78 158H182" stroke-width="0.85" opacity=".35"/>
+    </svg>
   `
 });
 
@@ -145,7 +184,8 @@ export const TIMELINE_ICONS = Object.freeze({
   umbrella: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 18 0c-2-2-4-2-6 0-2-2-4-2-6 0-2-2-4-2-6 0Zm9 0v7c0 4 5 4 5 0M12 3V1m0 2c-2 2-3 5-3 9m3-9c2 2 3 5 3 9"/></svg>`,
   star: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`,
   home: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
-  helmet: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14C3 7.5 7.5 4 13 4c4.5 0 7.5 2.5 8 6.5l-7 .7c-1.3 0-2 1-2 2.4 0 1.4.8 2.3 2.2 2.4l6.8.4c-.3 2-1.8 3.6-4 3.6H6.5C4.2 20 3 17.6 3 14Z"/><path d="M21 10.5c.8 1.8.8 4 0 5.9"/><circle cx="11.8" cy="13.6" r="1.2"/></svg>`
+  helmet: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14C3 7.5 7.5 4 13 4c4.5 0 7.5 2.5 8 6.5l-7 .7c-1.3 0-2 1-2 2.4 0 1.4.8 2.3 2.2 2.4l6.8.4c-.3 2-1.8 3.6-4 3.6H6.5C4.2 20 3 17.6 3 14Z"/><path d="M21 10.5c.8 1.8.8 4 0 5.9"/><circle cx="11.8" cy="13.6" r="1.2"/></svg>`,
+  constellation: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 9 10 14 13 20 6"/><circle cx="4" cy="16" r="1.5" fill="currentColor"/><circle cx="9" cy="10" r="1.5" fill="currentColor"/><circle cx="14" cy="13" r="1.5" fill="currentColor"/><circle cx="20" cy="6" r="1.8" fill="currentColor"/></svg>`
 });
 
 /** Ícones micro-vetoriais editoriais para a interface (substituindo emojis) */

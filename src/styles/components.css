@@ -453,6 +453,12 @@
   color: #e2cb9f;
 }
 
+.spotlight-art svg.symbol-stack-svg {
+  width: 152px;
+  height: 164px;
+  color: #f0ebe0;
+}
+
 .spotlight-art p {
   font: italic 16px/1.4 var(--serif) !important;
   color: #d2d8cd;
@@ -1780,5 +1786,476 @@ details.letter[open] .letter-action span {
   .floating-player {
     right: calc(14px + env(safe-area-inset-right, 0px));
     bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+
+/* ==========================================================================
+   Edição 5 Meses — Mesa Fotográfica Viva ("Cinco Constelações") & Retrospectiva 15s
+   ========================================================================== */
+
+.spotlight-retro-trigger,
+.text-link-btn {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  padding: 4px 0;
+  color: inherit;
+  font: 500 12.5px var(--sans);
+}
+
+.five-months-section {
+  border-bottom: 1px solid var(--line);
+}
+
+.five-months-cta-row {
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.five-months-retro-btn {
+  border-radius: 999px;
+  padding: 12px 22px;
+  gap: 10px;
+}
+
+.constellation-stage {
+  position: relative;
+  max-width: 980px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  isolation: isolate;
+}
+
+.constellation-rail {
+  position: absolute;
+  left: 50%;
+  top: 44px;
+  bottom: 44px;
+  width: 1px;
+  transform: translateX(-50%);
+  background: var(--line);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.constellation-rail-fill {
+  position: absolute;
+  inset: 0;
+  width: 2px;
+  left: -0.5px;
+  background: linear-gradient(180deg, var(--gold), var(--olive));
+  transform: scaleY(0);
+  transform-origin: top center;
+  will-change: transform;
+}
+
+.constellation-item {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+}
+
+.constellation-item.is-reversed .constellation-media {
+  order: 3;
+}
+
+.constellation-item.is-reversed .constellation-axis {
+  order: 2;
+}
+
+.constellation-item.is-reversed .constellation-note {
+  order: 1;
+  text-align: right;
+  align-items: flex-end;
+}
+
+.constellation-media {
+  display: flex;
+  justify-content: center;
+}
+
+.constellation-polaroid {
+  width: min(350px, 100%);
+  padding: 11px 11px 18px;
+  background: var(--polaroid-bg);
+  color: var(--polaroid-ink);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+  cursor: zoom-in;
+  transition: transform 240ms var(--ease-out);
+}
+
+.constellation-polaroid:active {
+  transform: scale(0.985);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .constellation-polaroid:hover {
+    transform: translateY(-4px);
+  }
+}
+
+.constellation-photo-mask {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--cream);
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.85s var(--ease-editorial);
+}
+
+.constellation-photo-mask.is-revealed {
+  clip-path: inset(0 0 0 0);
+}
+
+.constellation-photo-mask img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.04);
+  transition: transform 0.9s var(--ease-editorial);
+}
+
+.constellation-photo-mask.is-revealed img {
+  transform: scale(1);
+}
+
+.constellation-photo-code {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  z-index: 2;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(12, 19, 16, 0.72);
+  color: #f7f5ed;
+  font: 600 9.5px var(--sans);
+  letter-spacing: 1.2px;
+  font-variant-numeric: tabular-nums;
+  backdrop-filter: blur(4px);
+}
+
+.constellation-polaroid figcaption {
+  font: italic 15.5px/1.45 var(--serif);
+  text-align: center;
+  padding: 14px 8px 0;
+  color: var(--polaroid-ink);
+}
+
+.constellation-axis {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.constellation-star-node {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 0 0 4px var(--paper);
+  display: grid;
+  place-items: center;
+  font: 500 13px/1 var(--serif);
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+  transition: transform 240ms var(--ease-out), border-color 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
+}
+
+.constellation-item.is-reached .constellation-star-node {
+  border-color: var(--gold);
+  background: var(--paper-elevated);
+  box-shadow: 0 0 0 4px var(--paper), 0 0 0 7px var(--gold-glow);
+  transform: scale(1.06);
+}
+
+.constellation-note {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 6px;
+}
+
+.constellation-mini-svg {
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.constellation-mini-svg svg {
+  width: 72px;
+  height: 62px;
+}
+
+.constellation-mini-svg svg.vignette-wide {
+  width: 118px;
+  height: 74px;
+}
+
+.constellation-date {
+  font: 600 9.5px var(--sans);
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.constellation-note h3 {
+  font-size: clamp(24px, 2.8vw, 31px);
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.constellation-note p {
+  font: 14.5px/1.75 var(--sans);
+  color: var(--ink-secondary);
+  max-width: 370px;
+}
+
+/* Retrospectiva Cinematográfica (5 Meses em 15 Segundos) */
+.retro-modal[hidden] {
+  display: none !important;
+}
+
+.retro-modal {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 220;
+  background-color: #080d0b;
+  color: #f4f2e8;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(18px + env(safe-area-inset-top, 0px)) clamp(16px, 4vw, 44px) calc(20px + env(safe-area-inset-bottom, 0px));
+  opacity: 0;
+  transition: opacity 240ms var(--ease-out);
+  overflow: hidden;
+}
+
+.retro-modal.is-open {
+  opacity: 1;
+}
+
+.retro-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.retro-bg-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.85) brightness(0.42);
+  will-change: transform, opacity;
+}
+
+.retro-vignette-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(12, 19, 16, 0.35) 0%, rgba(8, 13, 11, 0.88) 78%);
+}
+
+.retro-top-bar,
+.retro-stage,
+.retro-footer-bar {
+  position: relative;
+  z-index: 2;
+}
+
+.retro-segments {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.retro-segment-track {
+  position: relative;
+  height: 3px;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.retro-segment-track::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 6px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: rgba(244, 242, 232, 0.24);
+}
+
+.retro-segment-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 6px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: #e2c59b;
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.retro-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.retro-kicker {
+  font: 600 10.5px var(--sans);
+  letter-spacing: 2px;
+  color: rgba(244, 242, 232, 0.78);
+  font-variant-numeric: tabular-nums;
+}
+
+.retro-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.retro-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  touch-action: pan-y;
+}
+
+.retro-center-content {
+  max-width: min(640px, 84vw);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+}
+
+.retro-svg-frame {
+  color: #e6d2aa;
+  margin-bottom: 4px;
+}
+
+.retro-svg-frame svg {
+  width: 96px;
+  height: 88px;
+  margin: 0 auto;
+}
+
+.retro-svg-frame svg.vignette-wide {
+  width: 170px;
+  height: 106px;
+}
+
+.retro-title {
+  font-size: clamp(32px, 5vw, 54px);
+  line-height: 1.08;
+  letter-spacing: -1.5px;
+  color: #f7f5ed;
+}
+
+.retro-poetic {
+  font: 400 clamp(15px, 2vw, 18px) / 1.7 var(--sans);
+  color: rgba(244, 242, 232, 0.88);
+  max-width: 540px;
+}
+
+.retro-photo-caption {
+  font: italic clamp(15px, 2vw, 19px) / 1.45 var(--serif);
+  color: #e2c59b;
+  margin-top: 4px;
+}
+
+.retro-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+}
+
+.retro-hint {
+  font: 500 10.5px var(--sans);
+  letter-spacing: 0.8px;
+  color: rgba(244, 242, 232, 0.56);
+}
+
+@media (max-width: 850px) {
+  .constellation-stage {
+    gap: 40px;
+  }
+
+  .constellation-rail {
+    left: 22px;
+    transform: none;
+  }
+
+  .constellation-item {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+
+  .constellation-axis {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    padding-top: 8px;
+  }
+
+  .constellation-media,
+  .constellation-note,
+  .constellation-item.is-reversed .constellation-media,
+  .constellation-item.is-reversed .constellation-note {
+    order: initial;
+    grid-column: 2;
+    text-align: left;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+  .constellation-polaroid {
+    width: min(360px, 100%);
+  }
+
+  .constellation-star-node {
+    width: 38px;
+    height: 38px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 650px) {
+  .retro-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+
+  .retro-hint {
+    display: none;
   }
 }

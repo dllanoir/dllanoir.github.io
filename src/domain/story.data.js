@@ -4,12 +4,30 @@
 
 export const CHAPTER_SPOTLIGHTS = Object.freeze([
   Object.freeze({
+    id: 'cinco-meses-spotlight',
+    isoDate: '2026-12-07',
+    isLatest: true,
+    number: '05',
+    numberLabel: 'MESES DE NÓS',
+    eyebrow: 'NOSSO CAPÍTULO MAIS RECENTE · 07 DEZ 2026',
+    titleHtml: 'Cinco constelações<br><em>fechando o ano com você.</em>',
+    description:
+      'Da primeira rosa branca em junho ao abraço tranquilo de dezembro: cinco meses descobrindo que a vida inteira fica mais bonita quando a gente divide o mesmo caminho.',
+    heroCtaLabel: 'Ler a carta de cinco meses',
+    ctaLabel: 'Abrir a carta de cinco meses',
+    ctaHref: '#cinco-meses',
+    letterId: 'cinco-meses',
+    retrospectiveLabel: 'Assistir retrospectiva (15s)',
+    illustrationType: 'fiveMonthsConstellation',
+    artCaptionHtml: 'cinco meses ligados por luz, <br>fechando o ano lado a lado.'
+  }),
+  Object.freeze({
     id: 'quatro-meses-spotlight',
     isoDate: '2026-11-07',
-    isLatest: true,
+    isLatest: false,
     number: '04',
     numberLabel: 'MESES DE NÓS',
-    eyebrow: 'NOSSO CAPÍTULO MAIS RECENTE · 07 NOV 2026',
+    eyebrow: 'CAPÍTULO ANTERIOR · 07 NOV 2026',
     titleHtml: 'Minha parceira<br><em>para a vida toda.</em>',
     description:
       'Das alegrias silenciosas que preenchem a nossa rotina ao orgulho do seu estágio e ao vento no rosto nas entregas de moto: na alegria e na tristeza, onde você for, eu vou junto.',

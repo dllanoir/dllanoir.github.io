@@ -1,5 +1,5 @@
 /**
- * Suíte Automatizada de Verificação de Integridade, Domínio, Persistência e Views (v3.0)
+ * Suíte Automatizada de Verificação de Integridade, Domínio, Persistência e Views (v3.0 + Edição 5 Meses)
  */
 
 import assert from 'node:assert/strict';
@@ -23,6 +23,7 @@ import {
   getLatestChapterSpotlight,
   getFeaturedSpotlights
 } from '../src/domain/story.data.js';
+import { FIVE_MONTHS_ACTS, getFiveMonthsActsWithMoments } from '../src/domain/fiveMonths.data.js';
 import { TIMELINE_ITEMS } from '../src/domain/timeline.data.js';
 import { LETTERS_DATA, getLatestLetter } from '../src/domain/letters.data.js';
 import { MOMENTS_DATA, filterMoments, pickRandomMoment } from '../src/domain/moments.data.js';
@@ -35,11 +36,13 @@ import { appState } from '../src/ui/state.js';
 import { renderHeaderView } from '../src/ui/views/header.view.js';
 import { renderHeroView } from '../src/ui/views/hero.view.js';
 import { renderMilestonesView } from '../src/ui/views/milestones.view.js';
+import { renderFiveMonthsShowcaseView } from '../src/ui/views/fiveMonths.view.js';
 import { renderStoryView } from '../src/ui/views/story.view.js';
 import { renderTimelineView } from '../src/ui/views/timeline.view.js';
 import { renderLettersSectionView } from '../src/ui/views/letters.view.js';
 import { renderGalleryAndFooterView } from '../src/ui/views/gallery.view.js';
 import { renderLightboxAndPlayerShell } from '../src/ui/components/lightbox.component.js';
+import { renderRetrospectiveShell } from '../src/ui/components/retrospective.component.js';
 import { renderToastRegion } from '../src/ui/components/toast.component.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -61,7 +64,7 @@ function check(name, fn) {
   }
 }
 
-console.log('\n=== Verificando Integridade — Diogo & Bethânia (v3.0) ===\n');
+console.log('\n=== Verificando Integridade — Diogo & Bethânia (v3.0 · Edição 5 Meses) ===\n');
 
 check('1. Versão v3.0, constantes do casal, cores de tema e chaves de storage estão íntegras', () => {
   assert.equal(ENV.APP_VERSION, '3.0.0');
@@ -77,39 +80,43 @@ check('1. Versão v3.0, constantes do casal, cores de tema e chaves de storage e
   assert.ok(LEGACY_STORAGE_KEYS.THEME.endsWith('_v2'));
 });
 
-check('2. Seção 01 (A História), Capítulo Dinâmico Mais Recente e Especial 04.10 estão completos', () => {
+check('2. Seção 01 (A História), Capítulo Dinâmico 05 Meses e Especial 04.10 estão completos', () => {
   assert.equal(STORY_DATA.paragraphs.length, 8);
   assert.ok(STORY_DATA.paragraphs.some((p) => p.type === 'highlight'));
-  assert.ok(CHAPTER_SPOTLIGHTS.length >= 1);
+  assert.ok(CHAPTER_SPOTLIGHTS.length >= 2);
 
   const featured = getFeaturedSpotlights();
-  assert.equal(featured.latest.number, '04');
+  assert.equal(featured.latest.number, '05');
+  assert.equal(featured.latest.illustrationType, 'fiveMonthsConstellation');
   assert.equal(featured.special.id, SPECIAL_EXPERIENCE_SPOTLIGHT.id);
   assert.equal(featured.special.ctaHref, 'birthday/');
 
-  // Valida seleção dinâmica ao simular adição de 5 meses sem alterar views
-  const simulatedFiveMonths = getLatestChapterSpotlight([
+  // Valida seleção dinâmica para capítulos futuros (ex.: 06 meses) sem alterar views
+  const simulatedSixMonths = getLatestChapterSpotlight([
     ...CHAPTER_SPOTLIGHTS.map((c) => ({ ...c, isLatest: false })),
-    { id: 'cinco-meses-spotlight', isoDate: '2026-12-07', number: '05', isLatest: true }
+    { id: 'seis-meses-spotlight', isoDate: '2027-01-07', number: '06', isLatest: true }
   ]);
-  assert.equal(simulatedFiveMonths.number, '05');
+  assert.equal(simulatedSixMonths.number, '06');
 });
 
-check('3. Linha do Tempo possui os 11 marcos (12/06 a 07/11) e rota para /birthday/', () => {
-  assert.equal(TIMELINE_ITEMS.length, 11);
+check('3. Linha do Tempo possui os 12 marcos (12/06 a 07/12), rota /birthday/ e retrospectiva', () => {
+  assert.equal(TIMELINE_ITEMS.length, 12);
   assert.equal(TIMELINE_ITEMS[0].date, '12 / 06 / 2026');
-  assert.equal(TIMELINE_ITEMS[10].date, '07 / 11 / 2026');
+  assert.equal(TIMELINE_ITEMS[11].date, '07 / 12 / 2026');
   TIMELINE_ITEMS.forEach((item) => {
     assert.ok(TIMELINE_ICONS[item.icon], `Ícone ausente para ${item.icon}`);
   });
   const birthdayItem = TIMELINE_ITEMS.find((i) => i.id === 'marco-aniversario-bethania');
   assert.ok(birthdayItem?.actions.some((a) => a.href === 'birthday/'));
+  const fiveMonthsItem = TIMELINE_ITEMS.find((i) => i.id === 'marco-cinco-meses');
+  assert.ok(fiveMonthsItem?.actions.some((a) => a.type === 'retrospective'));
 });
 
-check('4. Acervo de Cartas possui todas as 8 cartas completas e seleção dinâmica da mais recente', () => {
-  assert.equal(LETTERS_DATA.length, 8);
-  assert.equal(getLatestLetter().id, 'quatro-meses');
+check('4. Acervo de Cartas possui todas as 9 cartas completas (incl. rascunho de 5 meses) e seleção dinâmica', () => {
+  assert.equal(LETTERS_DATA.length, 9);
+  assert.equal(getLatestLetter().id, 'cinco-meses');
   const expectedIds = [
+    'cinco-meses',
     'quatro-meses',
     'tres-meses',
     'carta-aniversario',
@@ -130,7 +137,18 @@ check('4. Acervo de Cartas possui todas as 8 cartas completas e seleção dinâm
   });
 });
 
-check('5. Galeria possui todas as 33 fotos, assets em public/ e arquivo .nojekyll', () => {
+check('5. Edição 5 Meses (Cinco Constelações) referencia 5 fotos válidas e 5 SVGs existentes', () => {
+  assert.equal(FIVE_MONTHS_ACTS.length, 5);
+  const actsWithMoments = getFiveMonthsActsWithMoments();
+  actsWithMoments.forEach((act) => {
+    assert.ok(act.moment && act.moment.id === act.momentId, `Momento inválido no ato ${act.id}`);
+    assert.ok(SVG_ILLUSTRATIONS[act.vignetteType], `SVG ausente no ato ${act.id}: ${act.vignetteType}`);
+    assert.ok(act.poeticLine.length > 15);
+  });
+  assert.ok(SVG_ILLUSTRATIONS.fiveMonthsConstellation.includes('draw-path'));
+});
+
+check('6. Galeria possui todas as 33 fotos, assets em public/ e arquivo .nojekyll', () => {
   assert.equal(MOMENTS_DATA.length, 33);
   assert.ok(fs.existsSync(path.join(PUBLIC_DIR, '.nojekyll')), 'public/.nojekyll ausente');
   assert.ok(fs.existsSync(path.join(PUBLIC_ASSETS_DIR, 'logo-diogo-bethania.png')));
@@ -149,7 +167,7 @@ check('5. Galeria possui todas as 33 fotos, assets em public/ e arquivo .nojekyl
   });
 });
 
-check('6. Cálculo puro de tempo juntos (America/Sao_Paulo) funciona com precisão', () => {
+check('7. Cálculo puro de tempo juntos (America/Sao_Paulo) funciona com precisão', () => {
   const simDate = new Date('2026-10-15T14:30:00-03:00');
   const metrics = calculateRelationshipMetrics(simDate);
   assert.equal(metrics.isStarted, true);
@@ -159,7 +177,7 @@ check('6. Cálculo puro de tempo juntos (America/Sao_Paulo) funciona com precis�
   assert.ok(metrics.formattedSummary.includes('3 meses, 8 dias'));
 });
 
-check('7. Filtros, sorteio puro pickRandomMoment(), sanitização XSS e leitura funcionam', () => {
+check('8. Filtros, sorteio puro pickRandomMoment(), sanitização XSS e leitura funcionam', () => {
   assert.equal(filterMoments({ category: 'all' }).length, 33);
   assert.equal(filterMoments({ category: 'favoritos', favorites: [1, 2, 3] }).length, 3);
   const searchResult = filterMoments({ category: 'all', query: 'praia' });
@@ -174,7 +192,7 @@ check('7. Filtros, sorteio puro pickRandomMoment(), sanitização XSS e leitura 
   assert.ok(estimateReadingTime([{ text: 'palavra '.repeat(400) }]).includes('min de leitura'));
 });
 
-check('8. Migração transparente de localStorage (v2 -> v3) preserva favoritos e tema', () => {
+check('9. Migração transparente de localStorage (v2 -> v3) preserva favoritos e tema', () => {
   storageService._clearMemory();
   storageService._setMemoryRaw(LEGACY_STORAGE_KEYS.THEME, 'night');
   storageService._setMemoryRaw(LEGACY_STORAGE_KEYS.FAVORITES, JSON.stringify([3, 7, 12]));
@@ -185,7 +203,7 @@ check('8. Migração transparente de localStorage (v2 -> v3) preserva favoritos 
   storageService._clearMemory();
 });
 
-check('9. Experiência /birthday/ existe e usa GSAP/Lenis empacotados (sem CDN externa)', () => {
+check('10. Abertura opaca #intro-splash e /birthday/ (sem CDN externa) estão íntegros', () => {
   const bdayHtmlPath = path.join(ROOT_DIR, 'birthday', 'index.html');
   assert.ok(fs.existsSync(bdayHtmlPath));
   assert.ok(fs.existsSync(path.join(ROOT_DIR, 'birthday', 'styles.css')));
@@ -195,24 +213,38 @@ check('9. Experiência /birthday/ existe e usa GSAP/Lenis empacotados (sem CDN e
   assert.ok(!bdayHtml.includes('cdn.jsdelivr.net'), 'birthday/index.html não deve depender de CDN externa');
   assert.ok(bdayHtml.includes('id="route-curtain"'), 'birthday/index.html deve incluir a cortina de transição');
   assert.ok(bdayHtml.includes('data-curtain-nav="paper"'), 'birthday/index.html deve usar transição no retorno');
+
+  const mainHtml = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
+  assert.ok(mainHtml.includes('id="intro-splash"'), 'index.html deve incluir a abertura #intro-splash');
+  assert.ok(mainHtml.includes('class="intro-circle draw-path"'), 'Abertura deve animar o círculo');
+  assert.ok(mainHtml.includes('class="intro-rose-path draw-path"'), 'Abertura deve animar a rosa branca');
+  assert.ok(mainHtml.includes('class="intro-light-ray draw-path"'), 'Abertura deve animar os raios do ponto de luz');
+  assert.ok(SVG_ILLUSTRATIONS.symbolStack.includes('symbol-stack-svg'), 'symbolStack deve ser 100% SVG animável');
+
+  const animCss = fs.readFileSync(path.join(ROOT_DIR, 'src', 'styles', 'animations.css'), 'utf8');
+  assert.ok(animCss.includes('html.is-intro-active #app'), 'Abertura deve ocultar #app para fundo 100% opaco');
 });
 
-check('10. Todas as Views e Componentes (incluindo Toast e Destaque 04.10) renderizam HTML limpo', () => {
+check('11. Todas as Views e Componentes (Mesa 5 Meses, Retrospectiva, Toast e 04.10) renderizam HTML limpo', () => {
   const st = appState.getState();
   const milestonesHtml = renderMilestonesView();
+  const fiveMonthsHtml = renderFiveMonthsShowcaseView();
   const timelineHtml = renderTimelineView();
   const galleryHtml = renderGalleryAndFooterView(st);
+  const retroHtml = renderRetrospectiveShell(st);
   const toastHtml = renderToastRegion(st);
 
   const blocks = [
     renderHeaderView(st),
     renderHeroView(),
     milestonesHtml,
+    fiveMonthsHtml,
     renderStoryView(),
     timelineHtml,
     renderLettersSectionView(st),
     galleryHtml,
     renderLightboxAndPlayerShell(st),
+    retroHtml,
     toastHtml
   ];
 
@@ -222,14 +254,17 @@ check('10. Todas as Views e Componentes (incluindo Toast e Destaque 04.10) rende
   });
 
   assert.ok(milestonesHtml.includes('spotlight-banner is-birthday'), 'Card especial 04.10 ausente nos destaques');
-  assert.ok(milestonesHtml.includes('data-curtain-nav="night"'), 'Curtain nav ausente no destaque 04.10');
+  assert.ok(milestonesHtml.includes('data-open-retrospective'), 'Botão da retrospectiva ausente no destaque 05 meses');
+  assert.ok(fiveMonthsHtml.includes('id="constellation-stage"'), 'Mesa fotográfica dos 5 meses ausente');
+  assert.ok(retroHtml.includes('id="retrospective-modal"'), 'Modal da retrospectiva de 15s ausente');
   assert.ok(timelineHtml.includes('id="timeline-progress-line"'), 'Linha de progresso ausente na timeline');
   assert.ok(galleryHtml.includes('id="random-memory-btn"'), 'Botão Lembrança ao acaso ausente na galeria');
   assert.ok(toastHtml.includes('id="editorial-toast"'), 'Componente de Toast ausente');
 });
 
-check('11. Store reativa (appState) gerencia temas, cartas, direção, sorteio, lightbox e toasts', () => {
+check('12. Store reativa (appState) inicia em 5 meses e gerencia temas, cartas, sorteio, lightbox e toasts', () => {
   assert.equal(appState.getState().activeLetterId, getLatestLetter().id);
+  assert.equal(appState.getState().activeLetterId, 'cinco-meses');
 
   const initialTheme = appState.getState().theme;
   const toggled = appState.toggleTheme();

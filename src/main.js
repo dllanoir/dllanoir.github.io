@@ -12,6 +12,7 @@ import { UI_ICONS } from './utils/svg.js';
 import { renderHeaderView } from './ui/views/header.view.js';
 import { renderHeroView, updateHeroLiveTimer } from './ui/views/hero.view.js';
 import { renderMilestonesView } from './ui/views/milestones.view.js';
+import { renderFiveMonthsShowcaseView } from './ui/views/fiveMonths.view.js';
 import { renderStoryView } from './ui/views/story.view.js';
 import { renderTimelineView } from './ui/views/timeline.view.js';
 import {
@@ -29,6 +30,10 @@ import {
   syncLightboxDOM,
   syncAudioUI
 } from './ui/components/lightbox.component.js';
+import {
+  renderRetrospectiveShell,
+  syncRetrospectiveAudioUI
+} from './ui/components/retrospective.component.js';
 import { renderToastRegion, syncToastDOM } from './ui/components/toast.component.js';
 import {
   initAlbumMotion,
@@ -120,12 +125,14 @@ function mountApp() {
     <main class="main-content" id="conteudo">
       ${renderHeroView()}
       ${renderMilestonesView()}
+      ${renderFiveMonthsShowcaseView()}
       ${renderStoryView()}
       ${renderTimelineView()}
       ${renderLettersSectionView(initialState)}
       ${renderGalleryAndFooterView(initialState)}
     </main>
     ${renderLightboxAndPlayerShell(initialState)}
+    ${renderRetrospectiveShell(initialState)}
     ${renderToastRegion(initialState)}
   `;
 
@@ -153,6 +160,7 @@ function mountApp() {
     }
     if (reason === 'audio') {
       syncAudioUI(state);
+      syncRetrospectiveAudioUI(state);
     }
     if (reason === 'toast') {
       syncToastDOM(state, () => appState.clearToast());
