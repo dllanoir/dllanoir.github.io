@@ -92,7 +92,7 @@ export const FIVE_MONTHS_MOVEMENTS = Object.freeze([
     stepLabel: 'MOVIMENTO I DE III · A TRAVESSIA',
     title: 'Amor real também atravessa tempestade.',
     poeticLine:
-      'Nem todo dia entre o quarto e o quinto mês foi simples — mas nunca faltou respeito, conversa e a escolha de terminar o dia em paz, do mesmo lado.',
+      'Nem todo dia entre o quarto e o quinto mês foi simples, mas nunca faltou respeito, conversa e a escolha de terminar o dia em paz, do mesmo lado.',
     momentId: 47,
     vignetteType: 'chosenStay',
     nextBtnLabel: 'Continuar para o nosso agora →'
