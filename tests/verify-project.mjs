@@ -23,7 +23,12 @@ import {
   getLatestChapterSpotlight,
   getFeaturedSpotlights
 } from '../src/domain/story.data.js';
-import { FIVE_MONTHS_ACTS, getFiveMonthsActsWithMoments } from '../src/domain/fiveMonths.data.js';
+import {
+  FIVE_MONTHS_ACTS,
+  FIVE_MONTHS_MOVEMENTS,
+  getFiveMonthsActsWithMoments,
+  getFiveMonthsMovementsWithMoments
+} from '../src/domain/fiveMonths.data.js';
 import { TIMELINE_ITEMS } from '../src/domain/timeline.data.js';
 import { LETTERS_DATA, getLatestLetter } from '../src/domain/letters.data.js';
 import { MOMENTS_DATA, filterMoments, pickRandomMoment } from '../src/domain/moments.data.js';
@@ -133,6 +138,14 @@ check('4. Acervo de Cartas possui todas as 10 cartas completas (incl. 5 meses e 
     expectedIds
   );
 
+  const fiveMonthsLetter = LETTERS_DATA.find((l) => l.id === 'cinco-meses');
+  assert.ok(fiveMonthsLetter && fiveMonthsLetter.paragraphs.length >= 12, 'Carta de 5 meses deve conter o texto definitivo completo');
+  const fiveMonthsText = fiveMonthsLetter.paragraphs.map((p) => p.html).join(' ');
+  assert.ok(fiveMonthsText.includes('Rio das Ostras'), 'Carta de 5 meses deve citar Rio das Ostras');
+  assert.ok(fiveMonthsText.includes('tulipas'), 'Carta de 5 meses deve citar o recado das tulipas');
+  const attachedIds = (fiveMonthsLetter.attachedMoments || []).map((e) => (typeof e === 'object' ? e.id : e));
+  assert.deepEqual(attachedIds, [54, 56], 'Carta de 5 meses deve anexar as fotos #54 e #56');
+
   const momentIds = new Set(MOMENTS_DATA.map((m) => m.id));
   LETTERS_DATA.forEach((letter) => {
     assert.ok(letter.paragraphs.length >= 3, `Carta ${letter.id} tem poucos parágrafos`);
@@ -144,19 +157,30 @@ check('4. Acervo de Cartas possui todas as 10 cartas completas (incl. 5 meses e 
   });
 });
 
-check('5. Edição 5 Meses (Cinco Constelações) referencia 5 fotos válidas e 5 SVGs existentes', () => {
+check('5. Edição 5 Meses (Bento 5 quadros + Cápsula 3 Movimentos e Selo) referencia fotos e SVGs válidos', () => {
   assert.equal(FIVE_MONTHS_ACTS.length, 5);
+  assert.equal(FIVE_MONTHS_ACTS[0].momentId, 54);
+  assert.equal(FIVE_MONTHS_ACTS[0].isFeature, true);
+
   const actsWithMoments = getFiveMonthsActsWithMoments();
   actsWithMoments.forEach((act) => {
-    assert.ok(act.moment && act.moment.id === act.momentId, `Momento inválido no ato ${act.id}`);
-    assert.ok(SVG_ILLUSTRATIONS[act.vignetteType], `SVG ausente no ato ${act.id}: ${act.vignetteType}`);
+    assert.ok(act.moment && act.moment.id === act.momentId, `Momento inválido no quadro ${act.id}`);
+    assert.ok(SVG_ILLUSTRATIONS[act.vignetteType], `SVG ausente no quadro ${act.id}: ${act.vignetteType}`);
     assert.ok(act.poeticLine.length > 15);
+  });
+
+  assert.equal(FIVE_MONTHS_MOVEMENTS.length, 3);
+  assert.equal(FIVE_MONTHS_MOVEMENTS[2].isFinalSeal, true);
+  const movsWithMoments = getFiveMonthsMovementsWithMoments();
+  movsWithMoments.forEach((mov) => {
+    assert.ok(mov.moment && mov.moment.id === mov.momentId, `Momento inválido no movimento ${mov.id}`);
+    assert.ok(SVG_ILLUSTRATIONS[mov.vignetteType], `SVG ausente no movimento ${mov.id}: ${mov.vignetteType}`);
   });
   assert.ok(SVG_ILLUSTRATIONS.fiveMonthsConstellation.includes('draw-path'));
 });
 
-check('6. Galeria possui todas as 53 fotos, assets em public/ e arquivo .nojekyll', () => {
-  assert.equal(MOMENTS_DATA.length, 53);
+check('6. Galeria possui todas as 57 fotos, assets em public/ e arquivo .nojekyll', () => {
+  assert.equal(MOMENTS_DATA.length, 57);
   assert.ok(fs.existsSync(path.join(PUBLIC_DIR, '.nojekyll')), 'public/.nojekyll ausente');
   assert.ok(fs.existsSync(path.join(PUBLIC_ASSETS_DIR, 'logo-diogo-bethania.png')));
   assert.ok(fs.existsSync(path.join(PUBLIC_ASSETS_DIR, 'trilha.mp3')));
@@ -185,7 +209,7 @@ check('7. Cálculo puro de tempo juntos (America/Sao_Paulo) funciona com precis�
 });
 
 check('8. Filtros, sorteio puro pickRandomMoment(), sanitização XSS e leitura funcionam', () => {
-  assert.equal(filterMoments({ category: 'all' }).length, 53);
+  assert.equal(filterMoments({ category: 'all' }).length, 57);
   assert.equal(filterMoments({ category: 'favoritos', favorites: [1, 2, 3] }).length, 3);
   const searchResult = filterMoments({ category: 'all', query: 'praia' });
   assert.ok(searchResult.some((m) => m.id === 8));
@@ -266,14 +290,20 @@ check('11. Todas as Views e Componentes (Mesa 5 Meses, Retrospectiva, Toast e 04
     assert.ok(!html.includes('undefined'), `Bloco ${idx} contém 'undefined'`);
   });
 
+  assert.ok(lettersHtml.includes('letter-polaroid-pair'), 'Polaroids anexadas à carta de 5 meses ausentes');
+  assert.ok(lettersHtml.includes('momento-54') && lettersHtml.includes('momento-56'), 'Fotos #54 e #56 ausentes na carta de 5 meses');
+
   const bethaniaLetterHtml = renderLettersSectionView({ ...st, activeLetterId: 'carta-bethania-quarto-mes' });
   assert.ok(bethaniaLetterHtml.includes('letter-polaroid-pair'), 'Polaroids anexadas à carta da Bethânia ausentes');
   assert.ok(bethaniaLetterHtml.includes('momento-47') && bethaniaLetterHtml.includes('momento-48'), 'Fotos #47 e #48 ausentes na carta');
 
   assert.ok(milestonesHtml.includes('spotlight-banner is-birthday'), 'Card especial 04.10 ausente nos destaques');
-  assert.ok(milestonesHtml.includes('data-open-retrospective'), 'Botão da retrospectiva ausente no destaque 05 meses');
-  assert.ok(fiveMonthsHtml.includes('id="constellation-stage"'), 'Mesa fotográfica dos 5 meses ausente');
-  assert.ok(retroHtml.includes('id="retrospective-modal"'), 'Modal da retrospectiva de 15s ausente');
+  assert.ok(milestonesHtml.includes('data-open-retrospective'), 'Botão da cápsula ausente no destaque 05 meses');
+  assert.ok(fiveMonthsHtml.includes('id="bento-5m-grid"'), 'Painel Bento assimétrico dos 5 meses ausente');
+  assert.ok(fiveMonthsHtml.includes('five-months-voice-bridge'), 'Ponte de diálogo entre vozes ausente');
+  assert.ok(!fiveMonthsHtml.includes('id="constellation-rail-fill"'), 'Trilho vertical legado não deve existir no novo painel Bento');
+  assert.ok(retroHtml.includes('id="retrospective-modal"'), 'Modal da Cápsula Interativa ausente');
+  assert.ok(retroHtml.includes('id="capsule-seal-btn"'), 'Selo tátil Hold-to-Seal ausente na Cápsula');
   assert.ok(timelineHtml.includes('id="timeline-progress-line"'), 'Linha de progresso ausente na timeline');
   assert.ok(galleryHtml.includes('id="random-memory-btn"'), 'Botão Lembrança ao acaso ausente na galeria');
   assert.ok(toastHtml.includes('id="editorial-toast"'), 'Componente de Toast ausente');

@@ -18,8 +18,8 @@ import {
   closeRetrospective,
   stepRetrospective,
   jumpRetrospective,
-  toggleRetrospectivePause,
-  isRetrospectiveOpen
+  isRetrospectiveOpen,
+  bindCapsuleSealEvents
 } from '../components/retrospective.component.js';
 
 export function handleHashNavigation() {
@@ -40,6 +40,24 @@ export function handleHashNavigation() {
 }
 
 export function bindAlbumEvents() {
+  bindCapsuleSealEvents({
+    onSealComplete: () => {
+      closeRetrospective();
+      appState.selectLetter('cinco-meses');
+      requestAnimationFrame(() => {
+        const dest =
+          document.getElementById('active-manuscript-sheet') ||
+          document.getElementById('cinco-meses') ||
+          document.getElementById('cartas');
+        scrollToTarget(dest);
+        if (dest) {
+          redrawLetterVignette(dest, { immediate: true, duration: 1.65, stagger: 0.13 });
+        }
+      });
+      appState.showToast('Cinco meses selados · Boa leitura, meu amor ♡');
+    }
+  });
+
   document.addEventListener('click', (event) => {
     const target = event.target;
     if (!(target instanceof Element)) return;
@@ -169,7 +187,7 @@ export function bindAlbumEvents() {
       return;
     }
 
-    // 10.5. Retrospectiva dos 5 Meses (15s sem vídeo)
+    // 10.5. Cápsula Interativa dos 5 Meses (3 Movimentos + Selo Tátil)
     if (target.closest('[data-open-retrospective]')) {
       event.preventDefault();
       openRetrospective(0);
@@ -186,18 +204,8 @@ export function bindAlbumEvents() {
       return;
     }
 
-    if (target.closest('#retro-next-btn')) {
+    if (target.closest('#retro-next-btn') || target.closest('[data-retro-next]')) {
       stepRetrospective(1);
-      return;
-    }
-
-    if (target.closest('#retro-pause-btn')) {
-      toggleRetrospectivePause();
-      return;
-    }
-
-    if (target.closest('#retro-replay-btn')) {
-      jumpRetrospective(0);
       return;
     }
 
@@ -308,9 +316,6 @@ export function bindAlbumEvents() {
       } else if (event.key === 'ArrowLeft') {
         event.preventDefault();
         stepRetrospective(-1);
-      } else if (event.key === ' ') {
-        event.preventDefault();
-        toggleRetrospectivePause();
       }
       return;
     }

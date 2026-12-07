@@ -265,8 +265,7 @@ html.is-intro-active .intro-emblem {
   .route-curtain {
     display: none !important;
   }
-  .timeline-progress-line,
-  .constellation-rail-fill {
+  .timeline-progress-line {
     transform: scaleY(1) !important;
   }
 }

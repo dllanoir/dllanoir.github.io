@@ -1864,7 +1864,7 @@ details.letter[open] .letter-action span {
 
 
 /* ==========================================================================
-   Edição 5 Meses — Mesa Fotográfica Viva ("Cinco Constelações") & Retrospectiva 15s
+   Edição 5 Meses — Painel Editorial Assimétrico ("O Nosso Agora") & Cápsula Interativa
    ========================================================================== */
 
 .spotlight-retro-trigger,
@@ -1889,99 +1889,166 @@ details.letter[open] .letter-action span {
 
 .five-months-retro-btn {
   border-radius: 999px;
-  padding: 12px 22px;
+  padding: 12px 24px;
   gap: 10px;
 }
 
-.constellation-stage {
-  position: relative;
-  max-width: 980px;
-  margin: 0 auto;
+/* Ponte de Diálogo entre as Vozes (26.11 ↔ 07.12) */
+.five-months-voice-bridge {
+  max-width: 1060px;
+  margin: 0 auto 44px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 14px;
+}
+
+.voice-bridge-card {
   display: flex;
   flex-direction: column;
-  gap: 56px;
-  isolation: isolate;
-}
-
-.constellation-rail {
-  position: absolute;
-  left: 50%;
-  top: 44px;
-  bottom: 44px;
-  width: 1px;
-  transform: translateX(-50%);
-  background: var(--line);
-  z-index: 0;
-  pointer-events: none;
-}
-
-.constellation-rail-fill {
-  position: absolute;
-  inset: 0;
-  width: 2px;
-  left: -0.5px;
-  background: linear-gradient(180deg, var(--gold), var(--olive));
-  transform: scaleY(0);
-  transform-origin: top center;
-  will-change: transform;
-}
-
-.constellation-item {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr);
-  align-items: center;
-  gap: 24px;
-}
-
-.constellation-item.is-reversed .constellation-media {
-  order: 3;
-}
-
-.constellation-item.is-reversed .constellation-axis {
-  order: 2;
-}
-
-.constellation-item.is-reversed .constellation-note {
-  order: 1;
-  text-align: right;
-  align-items: flex-end;
-}
-
-.constellation-media {
-  display: flex;
-  justify-content: center;
-}
-
-.constellation-polaroid {
-  width: min(350px, 100%);
-  padding: 11px 11px 18px;
-  background: var(--polaroid-bg);
-  color: var(--polaroid-ink);
+  gap: 8px;
+  padding: 22px 24px;
+  border-radius: 10px;
   border: 1px solid var(--line);
-  box-shadow: var(--shadow-md);
-  cursor: zoom-in;
-  transition: transform 240ms var(--ease-out);
+  background: var(--card-bg);
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow-sm);
+  transition: transform 220ms var(--ease-out), border-color 220ms ease, box-shadow 220ms ease;
 }
 
-.constellation-polaroid:active {
-  transform: scale(0.985);
+.voice-bridge-card.is-bethania {
+  background: var(--bethania-bg);
+  border-color: var(--bethania-border);
+  border-left: 3px solid var(--olive);
+}
+
+.voice-bridge-card.is-diogo {
+  border-left: 3px solid var(--gold);
+}
+
+.voice-bridge-card:active {
+  transform: scale(0.99);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .constellation-polaroid:hover {
-    transform: translateY(-4px);
+  .voice-bridge-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold);
+    box-shadow: var(--shadow-md);
   }
+}
+
+.voice-bridge-kicker {
+  font: 600 9.5px var(--sans);
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.voice-bridge-title {
+  font: 500 20px/1.2 var(--serif);
+  color: var(--ink);
+}
+
+.voice-bridge-quote {
+  font: italic 14.5px/1.55 var(--serif);
+  color: var(--ink-secondary);
+  margin-top: 2px;
+}
+
+.voice-bridge-link {
+  margin-top: auto;
+  padding-top: 8px;
+  font: 600 11px var(--sans);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.voice-bridge-card.is-bethania .voice-bridge-link {
+  color: var(--olive);
+}
+
+.voice-bridge-divider {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--gold);
+}
+
+.voice-bridge-divider span {
+  width: 1px;
+  flex: 1;
+  background: var(--line);
+  min-height: 20px;
+}
+
+.voice-bridge-divider em {
+  font: 400 15px/1 var(--serif);
+  font-style: normal;
+}
+
+/* Painel Editorial Assimétrico (Bento 3 col × 2 linhas no Desktop) */
+.bento-5m-grid {
+  max-width: 1060px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.08fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 22px;
+  align-items: stretch;
+}
+
+.bento-5m-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 240ms var(--ease-out), border-color 220ms ease, box-shadow 240ms ease;
+}
+
+.bento-5m-card.is-feature {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  border-top: 3px solid var(--gold);
+  box-shadow: var(--shadow-md);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bento-5m-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.bento-5m-media {
+  margin: 0;
+  cursor: zoom-in;
+  display: block;
+}
+
+.bento-5m-media:active {
+  transform: scale(0.99);
 }
 
 .constellation-photo-mask {
   position: relative;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   background: var(--cream);
   clip-path: inset(0 0 100% 0);
   transition: clip-path 0.85s var(--ease-editorial);
+}
+
+.bento-5m-card.is-feature .constellation-photo-mask {
+  aspect-ratio: 4 / 4.65;
 }
 
 .constellation-photo-mask.is-revealed {
@@ -2000,10 +2067,16 @@ details.letter[open] .letter-action span {
   transform: scale(1);
 }
 
-.constellation-photo-code {
+@media (hover: hover) and (pointer: fine) {
+  .bento-5m-media:hover .constellation-photo-mask.is-revealed img {
+    transform: scale(1.03);
+  }
+}
+
+.bento-5m-badge {
   position: absolute;
-  left: 10px;
-  top: 10px;
+  left: 12px;
+  top: 12px;
   z-index: 2;
   padding: 3px 9px;
   border-radius: 999px;
@@ -2015,83 +2088,70 @@ details.letter[open] .letter-action span {
   backdrop-filter: blur(4px);
 }
 
-.constellation-polaroid figcaption {
-  font: italic 15.5px/1.45 var(--serif);
-  text-align: center;
-  padding: 14px 8px 0;
-  color: var(--polaroid-ink);
+.bento-5m-body {
+  padding: 18px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
 }
 
-.constellation-axis {
+.bento-5m-card.is-feature .bento-5m-body {
+  padding: 22px 24px 26px;
+}
+
+.bento-5m-top {
   display: flex;
-  justify-content: center;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.bento-5m-tag {
+  font: 600 9px var(--sans);
+  letter-spacing: 1.8px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.bento-5m-mini-svg {
+  color: var(--olive);
+  flex-shrink: 0;
+  display: inline-flex;
   align-items: center;
 }
 
-.constellation-star-node {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  box-shadow: 0 0 0 4px var(--paper);
-  display: grid;
-  place-items: center;
-  font: 500 13px/1 var(--serif);
-  color: var(--gold);
-  font-variant-numeric: tabular-nums;
-  transition: transform 240ms var(--ease-out), border-color 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
+.bento-5m-mini-svg svg {
+  width: 38px;
+  height: 30px;
 }
 
-.constellation-item.is-reached .constellation-star-node {
-  border-color: var(--gold);
-  background: var(--paper-elevated);
-  box-shadow: 0 0 0 4px var(--paper), 0 0 0 7px var(--gold-glow);
-  transform: scale(1.06);
+.bento-5m-mini-svg svg.vignette-wide {
+  width: 56px;
+  height: 34px;
 }
 
-.constellation-note {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 8px 6px;
-}
-
-.constellation-mini-svg {
-  color: var(--gold);
-  margin-bottom: 4px;
-}
-
-.constellation-mini-svg svg {
-  width: 72px;
-  height: 62px;
-}
-
-.constellation-mini-svg svg.vignette-wide {
-  width: 118px;
-  height: 74px;
-}
-
-.constellation-date {
-  font: 600 9.5px var(--sans);
-  letter-spacing: 2px;
-  color: var(--muted);
-}
-
-.constellation-note h3 {
-  font-size: clamp(24px, 2.8vw, 31px);
-  line-height: 1.15;
+.bento-5m-body h3 {
+  font-size: clamp(19px, 2vw, 23px);
+  line-height: 1.18;
   color: var(--ink);
 }
 
-.constellation-note p {
-  font: 14.5px/1.75 var(--sans);
-  color: var(--ink-secondary);
-  max-width: 370px;
+.bento-5m-card.is-feature .bento-5m-body h3 {
+  font-size: clamp(24px, 2.5vw, 30px);
 }
 
-/* Retrospectiva Cinematográfica (5 Meses em 15 Segundos) */
+.bento-5m-body p {
+  font: 13.5px/1.68 var(--sans);
+  color: var(--ink-secondary);
+}
+
+.bento-5m-card.is-feature .bento-5m-body p {
+  font-size: 14.5px;
+  line-height: 1.72;
+}
+
+/* Cápsula Interativa dos 5 Meses (3 Movimentos + Selo Tátil) */
 .retro-modal[hidden] {
   display: none !important;
 }
@@ -2130,14 +2190,14 @@ details.letter[open] .letter-action span {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(0.85) brightness(0.42);
+  filter: saturate(0.85) brightness(0.38);
   will-change: transform, opacity;
 }
 
 .retro-vignette-scrim {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 45%, rgba(12, 19, 16, 0.35) 0%, rgba(8, 13, 11, 0.88) 78%);
+  background: radial-gradient(circle at 50% 45%, rgba(12, 19, 16, 0.38) 0%, rgba(8, 13, 11, 0.9) 78%);
 }
 
 .retro-top-bar,
@@ -2149,9 +2209,10 @@ details.letter[open] .letter-action span {
 
 .retro-segments {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
-  margin-bottom: 14px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  max-width: 460px;
+  margin: 0 auto 14px;
 }
 
 .retro-segment-track {
@@ -2171,7 +2232,7 @@ details.letter[open] .letter-action span {
   top: 6px;
   height: 2.5px;
   border-radius: 999px;
-  background: rgba(244, 242, 232, 0.24);
+  background: rgba(244, 242, 232, 0.22);
 }
 
 .retro-segment-fill {
@@ -2184,6 +2245,7 @@ details.letter[open] .letter-action span {
   background: #e2c59b;
   transform: scaleX(0);
   transform-origin: left center;
+  transition: transform 320ms var(--ease-out);
   will-change: transform;
 }
 
@@ -2230,37 +2292,158 @@ details.letter[open] .letter-action span {
 
 .retro-svg-frame {
   color: #e6d2aa;
-  margin-bottom: 4px;
+  margin-bottom: 2px;
 }
 
 .retro-svg-frame svg {
-  width: 96px;
-  height: 88px;
+  width: 92px;
+  height: 82px;
   margin: 0 auto;
 }
 
 .retro-svg-frame svg.vignette-wide {
-  width: 170px;
-  height: 106px;
+  width: 162px;
+  height: 100px;
 }
 
 .retro-title {
-  font-size: clamp(32px, 5vw, 54px);
+  font-size: clamp(30px, 4.8vw, 50px);
   line-height: 1.08;
-  letter-spacing: -1.5px;
+  letter-spacing: -1.4px;
   color: #f7f5ed;
 }
 
 .retro-poetic {
-  font: 400 clamp(15px, 2vw, 18px) / 1.7 var(--sans);
+  font: 400 clamp(14.5px, 1.9vw, 17.5px) / 1.72 var(--sans);
   color: rgba(244, 242, 232, 0.88);
   max-width: 540px;
 }
 
-.retro-photo-caption {
-  font: italic clamp(15px, 2vw, 19px) / 1.45 var(--serif);
+.retro-arrow[hidden],
+.retro-advance-btn[hidden] {
+  display: none !important;
+}
+
+.retro-advance-btn {
+  margin-top: 10px;
+  border: 1px solid rgba(226, 197, 155, 0.52);
+  background: rgba(207, 169, 118, 0.14);
+  color: #f7f5ed;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font: 500 13px/1.2 var(--sans);
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  transition: transform 150ms var(--ease-out), background-color 200ms ease, border-color 200ms ease;
+}
+
+.retro-advance-btn:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .retro-advance-btn:hover {
+    background: rgba(207, 169, 118, 0.28);
+    border-color: #e2c59b;
+  }
+}
+
+/* Clímax Tátil — Selo de 5 Meses (Hold-to-Seal) */
+.capsule-seal-wrap {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.capsule-seal-wrap[hidden] {
+  display: none !important;
+}
+
+.capsule-seal-btn {
+  position: relative;
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(207, 169, 118, 0.2) 0%, rgba(16, 26, 22, 0.78) 72%);
+  color: #f7f5ed;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  box-shadow: 0 0 0 1px rgba(226, 197, 155, 0.28), 0 14px 36px rgba(0, 0, 0, 0.42);
+  transition: box-shadow 220ms var(--ease-out), background-color 220ms ease;
+}
+
+.capsule-seal-btn.is-holding {
+  box-shadow: 0 0 0 1px rgba(226, 197, 155, 0.65), 0 0 34px rgba(207, 169, 118, 0.45);
+}
+
+.capsule-seal-btn.is-sealed {
+  background: radial-gradient(circle at 50% 45%, rgba(226, 197, 155, 0.42) 0%, rgba(30, 51, 43, 0.92) 72%);
+  box-shadow: 0 0 0 2px #e2c59b, 0 0 42px rgba(226, 197, 155, 0.6);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .capsule-seal-btn:hover {
+    box-shadow: 0 0 0 1px rgba(226, 197, 155, 0.52), 0 16px 40px rgba(0, 0, 0, 0.5);
+  }
+}
+
+.capsule-seal-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.capsule-seal-track {
+  fill: none;
+  stroke: rgba(244, 242, 232, 0.2);
+  stroke-width: 2.5;
+}
+
+.capsule-seal-progress {
+  fill: none;
+  stroke: #e2c59b;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.capsule-seal-core {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.capsule-seal-num {
+  font: 500 28px/1 var(--serif);
+  color: #f7f5ed;
+  font-variant-numeric: tabular-nums;
+}
+
+.capsule-seal-sub {
+  margin-top: 3px;
+  font: italic 11.5px/1 var(--serif);
   color: #e2c59b;
-  margin-top: 4px;
+  letter-spacing: 0.6px;
+}
+
+.capsule-seal-status {
+  font: 500 12px/1.4 var(--sans);
+  letter-spacing: 0.4px;
+  color: rgba(244, 242, 232, 0.8);
 }
 
 .retro-footer-bar {
@@ -2271,57 +2454,53 @@ details.letter[open] .letter-action span {
   min-height: 36px;
 }
 
-.retro-hint {
+.retro-hint,
+.retro-step-counter {
   font: 500 10.5px var(--sans);
   letter-spacing: 0.8px;
   color: rgba(244, 242, 232, 0.56);
+  font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 850px) {
-  .constellation-stage {
-    gap: 40px;
+@media (max-width: 919px) {
+  .bento-5m-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .constellation-rail {
-    left: 22px;
-    transform: none;
+  .bento-5m-card.is-feature {
+    grid-column: 1 / -1;
+    grid-row: auto;
   }
 
-  .constellation-item {
-    grid-template-columns: 44px minmax(0, 1fr);
-    gap: 18px;
-    align-items: start;
+  .bento-5m-card.is-feature .constellation-photo-mask {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 780px) {
+  .five-months-voice-bridge {
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 
-  .constellation-axis {
-    grid-column: 1;
-    grid-row: 1 / span 2;
-    padding-top: 8px;
+  .voice-bridge-divider {
+    flex-direction: row;
+    padding: 0 24px;
   }
 
-  .constellation-media,
-  .constellation-note,
-  .constellation-item.is-reversed .constellation-media,
-  .constellation-item.is-reversed .constellation-note {
-    order: initial;
-    grid-column: 2;
-    text-align: left;
-    align-items: flex-start;
-    justify-content: flex-start;
-  }
-
-  .constellation-polaroid {
-    width: min(360px, 100%);
-  }
-
-  .constellation-star-node {
-    width: 38px;
-    height: 38px;
-    font-size: 12px;
+  .voice-bridge-divider span {
+    width: auto;
+    height: 1px;
+    min-height: 0;
   }
 }
 
 @media (max-width: 650px) {
+  .bento-5m-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
   .retro-arrow {
     width: 36px;
     height: 36px;

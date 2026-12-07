@@ -1,5 +1,5 @@
 /**
- * View da Seção 04 — Galeria Curada de 53 Momentos, Trilha Sonora e Rodapé Editorial
+ * View da Seção 04 — Galeria Curada de 57 Momentos, Trilha Sonora e Rodapé Editorial
  */
 
 import { GALLERY_CATEGORIES, SOUNDTRACK, COUPLE } from '../../config/constants.js';

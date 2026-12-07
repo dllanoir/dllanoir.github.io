@@ -57,10 +57,6 @@ function revealAllImmediately() {
   if (line) {
     line.style.transform = 'scaleY(1)';
   }
-  const constellationRail = document.getElementById('constellation-rail-fill');
-  if (constellationRail) {
-    constellationRail.style.transform = 'scaleY(1)';
-  }
 }
 
 function isElementInFocusZone(el) {
@@ -184,91 +180,52 @@ function setupSectionRevealsAndDrawings() {
     revealTargets.forEach((el) => el.classList.add('is-visible'));
   }
 
-  // Mesa Fotográfica Viva — Edição 5 Meses (clip-path, fio dourado, mini-SVGs e micro-parallax)
-  const constellationStage = document.getElementById('constellation-stage');
-  const constellationRailFill = document.getElementById('constellation-rail-fill');
-  if (constellationStage && constellationRailFill) {
-    gsap.fromTo(
-      constellationRailFill,
-      { scaleY: 0 },
-      {
-        scaleY: 1,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: constellationStage,
-          start: 'top 64%',
-          end: 'bottom 64%',
-          scrub: 0.45
-        }
-      }
-    );
+  // Painel Editorial Assimétrico — Edição 5 Meses (clip-path em container pai + mini-SVGs desenhados)
+  const bentoGrid = document.getElementById('bento-5m-grid');
+  if (bentoGrid) {
+    const bentoCards = [...bentoGrid.querySelectorAll('.bento-5m-card')];
 
-    const isDesktop = window.matchMedia('(min-width: 851px)').matches;
-    const polaroids = [...constellationStage.querySelectorAll('.constellation-polaroid')];
-
-    const revealPolaroidMask = (polaroidEl) => {
-      polaroidEl.querySelector('.constellation-photo-mask')?.classList.add('is-revealed');
+    const revealCardMask = (cardEl) => {
+      cardEl.querySelector('.constellation-photo-mask')?.classList.add('is-revealed');
+      cardEl.classList.add('is-revealed');
     };
 
     if ('IntersectionObserver' in window) {
-      // Observa o container pai (.constellation-polaroid, sem clip-path) para que o
-      // navegador nunca calcule área de interseção 0 devido ao inset(0 0 100% 0) da máscara.
+      // Observa o container pai (.bento-5m-card, sem clip-path) para que o navegador
+      // nunca calcule área de interseção 0 devido ao inset(0 0 100% 0) da máscara.
       const maskObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight * 0.92) {
-              revealPolaroidMask(entry.target);
+              revealCardMask(entry.target);
               maskObserver.unobserve(entry.target);
             }
           });
         },
         { rootMargin: '0px 0px -6% 0px', threshold: 0.05 }
       );
-      polaroids.forEach((polaroidEl) => maskObserver.observe(polaroidEl));
+      bentoCards.forEach((cardEl) => maskObserver.observe(cardEl));
     } else {
-      polaroids.forEach(revealPolaroidMask);
+      bentoCards.forEach(revealCardMask);
     }
 
-    constellationStage.querySelectorAll('.constellation-item').forEach((item) => {
-      const miniSvg = item.querySelector('.constellation-mini-svg');
+    bentoCards.forEach((cardEl) => {
+      const miniSvg = cardEl.querySelector('.bento-5m-mini-svg');
       if (miniSvg) {
         observeDrawOnVisible(miniSvg, {
           duration: 1.55,
           stagger: 0.12,
-          rootMargin: '0px 0px -16% 0px',
-          threshold: 0.3
+          rootMargin: '0px 0px -14% 0px',
+          threshold: 0.25
         });
       }
 
       ScrollTrigger.create({
-        trigger: item,
-        start: 'top 62%',
-        onEnter: () => {
-          item.classList.add('is-reached');
-          item.querySelector('.constellation-photo-mask')?.classList.add('is-revealed');
-        },
-        onLeaveBack: () => item.classList.remove('is-reached')
+        trigger: cardEl,
+        start: 'top 82%',
+        once: true,
+        onEnter: () => revealCardMask(cardEl)
       });
-
-      if (isDesktop) {
-        const polaroid = item.querySelector('.constellation-polaroid');
-        if (polaroid) {
-          gsap.fromTo(
-            polaroid,
-            { y: 18 },
-            {
-              y: -18,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: item,
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: 0.75
-              }
-            }
-          );
-        }
-      }
     });
   }
 

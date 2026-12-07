@@ -1,6 +1,6 @@
 /**
  * Dados de Domínio — Galeria de Momentos ("04 / O que a gente guarda — Pequenos instantes. Nosso mundo inteiro.")
- * Todas as 53 fotografias com legendas originais, textos alt e categorias afetivas.
+ * Todas as 57 fotografias com legendas originais, textos alt e categorias afetivas.
  */
 
 import { normalizeSearchText } from '../utils/text.js';
@@ -329,6 +329,30 @@ const RAW_MOMENTS = [
     caption: 'Sobre as pedras, com o mar inteiro de testemunha',
     alt: 'Diogo e Bethânia trocando um beijo sobre as pedras à beira do mar com ondas ao fundo',
     categories: ['nos-dois', 'sol-rotina']
+  },
+  {
+    id: 54,
+    caption: 'Diante do espelho iluminado, o sorriso mais bonito continua sendo o nosso',
+    alt: 'Bethânia e Diogo sorrindo juntos diante de um espelho com moldura infinita de luz quente',
+    categories: ['nos-dois', 'sorrisos']
+  },
+  {
+    id: 55,
+    caption: 'Um beijo entre luzes e a paz de terminar o dia bem',
+    alt: 'Bethânia e Diogo trocando um beijo carinhoso em frente ao espelho com luzes infinitas',
+    categories: ['nos-dois', 'sorrisos']
+  },
+  {
+    id: 56,
+    caption: 'De outro ângulo na nossa mesa, em uma semana que valeu por um mês',
+    alt: 'Foto pelo espelho do teto mostrando Diogo e Bethânia sentados à mesa do restaurante com piso decorado',
+    categories: ['nos-dois', 'sol-rotina', 'sorrisos']
+  },
+  {
+    id: 57,
+    caption: 'Encostada pertinho de mim, onde qualquer dia difícil desacelera',
+    alt: 'Bethânia encostando o rosto com carinho perto de Diogo diante do espelho iluminado',
+    categories: ['nos-dois', 'sorrisos']
   }
 ];
 

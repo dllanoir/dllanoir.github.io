@@ -171,11 +171,11 @@ export const TIMELINE_ITEMS = Object.freeze([
     icon: 'constellation',
     tag: '5º Mês · Mais Recente',
     isLatest: true,
-    title: 'Cinco meses: cinco constelações',
-    description: 'Fechando o ano juntos com cinco capítulos entrelaçados em luz, fotografia e calma — celebrando o caminho que construímos de julho até dezembro.',
+    title: 'Cinco meses: escolher ficar, todos os dias',
+    description: 'Depois dos desafios que ensinaram cuidado e diálogo, celebramos cinco meses com nossa primeira viagem a Rio das Ostras, férias intensas e a certeza de acordar escolhendo um ao outro.',
     actions: [
       { label: 'Ler a carta de cinco meses ↗', href: '#cinco-meses', letterId: 'cinco-meses', type: 'letter' },
-      { label: 'Assistir retrospectiva (15s) ↗', href: '#cinco-meses-galeria', type: 'retrospective' }
+      { label: 'Abrir cápsula dos 5 meses ↗', href: '#cinco-meses-galeria', type: 'retrospective' }
     ]
   }
 ]);
